@@ -399,9 +399,19 @@ function ensureScene() {
     const img = el("img", "plane-photo");
     img.src = season.cover;
     img.alt = "";
-    img.style.objectPosition = season.coverPosition;
     img.decoding = "async";
     if (index === 0) img.fetchPriority = "high";
+    const fitPlane = () => {
+      if (!img.naturalWidth) return;
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      img.style.width = "auto";
+      img.style.height = "auto";
+      img.style.maxWidth = `min(100%, ${img.naturalWidth / dpr}px)`;
+      img.style.maxHeight = `min(100%, ${img.naturalHeight / dpr}px)`;
+      img.style.objectFit = "contain";
+    };
+    if (img.complete) fitPlane();
+    else img.addEventListener("load", fitPlane, { once: true });
 
     const copy = el("div", "plane-copy");
     copy.append(
@@ -499,21 +509,8 @@ function setMode(on) {
   }
 }
 
-function enterSeason(season, index) {
-  if (entering) return;
-  dollyTo(index);
-  if (reduced) {
-    location.hash = `#/${season.id}`;
-    return;
-  }
-  entering = true;
-  easeTilt(14, 640);
-  document.body.classList.add("is-entering");
-  window.setTimeout(() => {
-    entering = false;
-    document.body.classList.remove("is-entering");
-    location.hash = `#/${season.id}`;
-  }, 700);
+function enterSeason(season) {
+  location.href = `index.html#/${season.id}`;
 }
 
 function onWheel(event) {

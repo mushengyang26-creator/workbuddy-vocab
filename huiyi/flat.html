@@ -3,43 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="回憶。春、夏、秋、冬。" />
-    <meta name="theme-color" content="#14181b" />
     <title>回憶</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/styles.css" />
     <script>
-      (function () {
-        if (new URLSearchParams(location.search).get("mode") === "3d") {
-          location.replace("3d.html" + location.hash);
-          return;
-        }
-        var id = location.hash.replace(/^#\/?/, "");
-        if (id && id !== "seasons") document.documentElement.dataset.boot = "album";
-      })();
+      location.replace("index.html" + location.search + location.hash);
     </script>
   </head>
   <body>
-    <h1 class="sr-only">回憶</h1>
-    <a class="brand" href="#/">
-      <span class="brand-title">回憶</span>
-    </a>
-    <p class="hint" id="hint">下滑換季</p>
-    <a class="version-switch" href="3d.html">3D透視版</a>
-    <p class="pager" id="pager">01  /  04</p>
-    <nav class="rail" id="rail" aria-label="四季"></nav>
-    <main class="covers" id="covers"></main>
-    <div class="scene" id="scene" hidden></div>
-    <article class="album" id="album" aria-label="這一季的照片"></article>
-    <noscript>
-      <p class="noscript">這個回憶簿需要開啟 JavaScript，才能翻開四季。</p>
-    </noscript>
-    <script type="module" src="js/main.js"></script>
+    <p><a href="index.html">回憶</a></p>
   </body>
 </html>

@@ -18,7 +18,7 @@
       (function () {
         document.documentElement.dataset.mode = "3d";
         var id = location.hash.replace(/^#\/?/, "");
-        if (id && id !== "seasons") document.documentElement.dataset.boot = "album";
+        if (id && id !== "seasons") location.replace("index.html#/" + id);
       })();
     </script>
   </head>
@@ -28,7 +28,7 @@
       <span class="brand-title">回憶</span>
     </a>
     <p class="hint" id="hint">向前滑</p>
-    <a class="version-switch" href="flat.html">平面版</a>
+    <a class="version-switch" href="index.html">選季節</a>
     <p class="pager" id="pager">01  /  04</p>
     <nav class="rail" id="rail" aria-label="四季"></nav>
     <main class="covers" id="covers"></main>

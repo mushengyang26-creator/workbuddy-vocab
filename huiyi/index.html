@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="回憶。平面版，或 3D透視版。" />
+    <meta name="description" content="回憶。先選季節，再一張張看。" />
     <meta name="theme-color" content="#14181b" />
     <title>回憶</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -16,23 +16,34 @@
     <link rel="stylesheet" href="css/styles.css" />
     <script>
       if (new URLSearchParams(location.search).get("mode") === "3d") {
-        location.replace("3d.html" + location.hash);
+        location.replace("3d.html");
       }
     </script>
   </head>
-  <body class="chooser">
-    <main class="chooser-main">
-      <h1 class="chooser-title">回憶</h1>
-      <nav class="chooser-nav" aria-label="選擇看法">
-        <a href="flat.html">
-          <span class="chooser-name">平面版</span>
-          <span class="chooser-note">四張全幅封面，一季一季看。</span>
-        </a>
-        <a href="3d.html">
-          <span class="chooser-name">3D透視版</span>
-          <span class="chooser-note">沿著照片往前走。</span>
-        </a>
-      </nav>
+  <body>
+    <a class="brand" href="#/">
+      <span class="brand-title">回憶</span>
+    </a>
+    <a class="back" id="back" href="#/" hidden>返回</a>
+    <p class="pager" id="pager" hidden>01  /  04</p>
+    <p class="hint" id="hint" hidden>左右滑</p>
+    <nav class="rail" id="rail" aria-label="四季" hidden></nav>
+    <main class="chooser" id="picker">
+      <div class="chooser-main">
+        <h1 class="chooser-title">回憶</h1>
+        <nav class="chooser-nav" aria-label="選擇季節">
+          <a href="#/spring"><span class="chooser-name">春</span></a>
+          <a href="#/summer"><span class="chooser-name">夏</span></a>
+          <a href="#/autumn"><span class="chooser-name">秋</span></a>
+          <a href="#/winter"><span class="chooser-name">冬</span></a>
+        </nav>
+      </div>
     </main>
+    <main class="gallery" id="gallery" hidden></main>
+    <a class="version-switch" href="3d.html">3D透視版</a>
+    <noscript>
+      <p class="noscript">這個回憶簿需要開啟 JavaScript，才能一張張看。</p>
+    </noscript>
+    <script type="module" src="js/gallery.js"></script>
   </body>
 </html>
