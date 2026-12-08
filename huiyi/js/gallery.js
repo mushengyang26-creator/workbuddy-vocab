@@ -37,8 +37,11 @@ function fitSharp(img) {
   else img.addEventListener("load", apply, { once: true });
 }
 
-function pad(n) {
-  return String(n).padStart(2, "0");
+function preload(src) {
+  if (!src) return;
+  const img = new Image();
+  img.decoding = "async";
+  img.src = src;
 }
 
 function renderRail(currentId) {
@@ -60,7 +63,9 @@ function renderRail(currentId) {
 function markSlide(index) {
   if (!pager || !frameCount) return;
   const next = Math.min(frameCount, Math.max(1, index + 1));
-  pager.textContent = `${pad(next)}  /  ${pad(frameCount)}`;
+  pager.textContent = `${next} / ${frameCount}`;
+  const upcoming = gallery.querySelectorAll(".slide-photo")[next];
+  if (upcoming) preload(upcoming.getAttribute("src"));
 }
 
 function watchSlides() {
@@ -95,7 +100,7 @@ function renderGallery(season) {
     img.src = frame.src;
     img.alt = frame.alt || "";
     img.decoding = "async";
-    if (index === 0) img.fetchPriority = "high";
+    if (index < 2) img.fetchPriority = index === 0 ? "high" : "auto";
     else img.loading = "lazy";
     fitSharp(img);
 
@@ -110,6 +115,7 @@ function renderGallery(season) {
   gallery.scrollLeft = 0;
   markSlide(0);
   watchSlides();
+  preload(frames[1]?.src);
   document.title = `${site.title} — ${season.name}`;
 }
 
@@ -130,10 +136,12 @@ function show(season) {
   document.body.classList.toggle("is-gallery", open);
   if (!open) {
     document.title = site.title;
+    document.documentElement.removeAttribute("data-boot");
     gallery.replaceChildren();
     frameCount = 0;
     return;
   }
+  document.documentElement.dataset.boot = "gallery";
   renderRail(season.id);
   renderGallery(season);
 }
@@ -142,13 +150,21 @@ function sync() {
   show(seasonFromHash());
 }
 
+let wheelLock = 0;
 gallery.addEventListener(
   "wheel",
   (event) => {
     if (gallery.hidden) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    gallery.scrollLeft += event.deltaY;
     event.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock || Math.abs(event.deltaY) < 12) return;
+    const width = gallery.clientWidth || 1;
+    gallery.scrollTo({
+      left: gallery.scrollLeft + Math.sign(event.deltaY) * width,
+      behavior: "smooth",
+    });
+    wheelLock = now + 460;
   },
   { passive: false }
 );

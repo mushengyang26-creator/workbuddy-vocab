@@ -18,6 +18,10 @@
       if (new URLSearchParams(location.search).get("mode") === "3d") {
         location.replace("3d.html");
       }
+      var seasonId = location.hash.replace(/^#\/?/, "");
+      if (seasonId === "spring" || seasonId === "summer" || seasonId === "autumn" || seasonId === "winter") {
+        document.documentElement.dataset.boot = "gallery";
+      }
     </script>
   </head>
   <body>
@@ -25,7 +29,7 @@
       <span class="brand-title">回憶</span>
     </a>
     <a class="back" id="back" href="#/" hidden>返回</a>
-    <p class="pager" id="pager" hidden>01  /  04</p>
+    <p class="pager" id="pager" hidden aria-live="polite">1 / 4</p>
     <p class="hint" id="hint" hidden>左右滑</p>
     <nav class="rail" id="rail" aria-label="四季" hidden></nav>
     <main class="chooser" id="picker">
