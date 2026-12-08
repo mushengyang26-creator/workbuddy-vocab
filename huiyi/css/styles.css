@@ -737,7 +737,7 @@ body.is-3d.has-scrolled .hint {
   inset: 0;
   z-index: 2;
   overflow: hidden;
-  perspective: 680px;
+  perspective: 1500px;
   perspective-origin: 50% 0%;
   background:
     linear-gradient(180deg, #0c0d0f 0%, #141311 58%, #1b1815 100%);
@@ -761,7 +761,7 @@ body.is-3d .scene {
   bottom: 2vh;
   width: min(68vw, 860px);
   aspect-ratio: 16 / 10;
-  transform: translateX(-50%) translateY(calc(var(--i) * -118%));
+  transform: translateX(-50%) translateY(calc(var(--i) * -34%));
   transform-style: preserve-3d;
   color: var(--cream);
   text-decoration: none;
@@ -941,13 +941,13 @@ body.is-single .hint {
 
 @media (max-width: 760px) {
   .scene {
-    perspective: 520px;
+    perspective: 1100px;
   }
 
   .plane {
     width: 88vw;
-    bottom: 6vh;
-    transform: translateX(-50%) translateY(calc(var(--i) * -118%));
+    bottom: 11vh;
+    transform: translateX(-50%) translateY(calc(var(--i) * -40%));
   }
 
   .version-switch {

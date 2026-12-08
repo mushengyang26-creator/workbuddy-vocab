@@ -296,9 +296,9 @@ let worldEl = null;
 let dolly = 0;
 let dollyTarget = 0;
 let dollyVelocity = 0;
-let tilt = 62;
-let tiltFrom = 62;
-let tiltTo = 62;
+let tilt = 32;
+let tiltFrom = 32;
+let tiltTo = 32;
 let tiltStart = 0;
 let tiltMs = 0;
 let jump = null;
@@ -311,9 +311,10 @@ let dragging = false;
 let lastDrag = 0;
 
 function stepPx() {
+  const factor = window.matchMedia("(max-width: 760px)").matches ? 0.4 : 0.34;
   const plane = worldEl?.querySelector(".plane");
-  if (!plane) return window.innerHeight * 0.62;
-  return plane.offsetHeight * 1.18;
+  if (!plane) return window.innerHeight * factor;
+  return plane.offsetHeight * factor;
 }
 
 function clampDolly(value) {
@@ -382,7 +383,7 @@ function wheelImpulse(event) {
 }
 
 function resetTilt() {
-  easeTilt(62, 640);
+  easeTilt(32, 640);
 }
 
 function ensureScene() {
@@ -503,7 +504,7 @@ function setMode(on) {
     dollyVelocity = 0;
     tiltMs = 0;
     dolly = dollyTarget = index * stepPx();
-    tilt = tiltFrom = tiltTo = 62;
+    tilt = tiltFrom = tiltTo = 32;
     applyPose();
     startTick();
   }
