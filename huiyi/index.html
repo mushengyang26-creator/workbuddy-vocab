@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="回憶。平面版，或 3D透視版。" />
+    <meta name="theme-color" content="#14181b" />
+    <title>回憶</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+      if (new URLSearchParams(location.search).get("mode") === "3d") {
+        location.replace("3d.html" + location.hash);
+      }
+    </script>
+  </head>
+  <body class="chooser">
+    <main class="chooser-main">
+      <h1 class="chooser-title">回憶</h1>
+      <nav class="chooser-nav" aria-label="選擇看法">
+        <a href="flat.html">
+          <span class="chooser-name">平面版</span>
+          <span class="chooser-note">四張全幅封面，一季一季看。</span>
+        </a>
+        <a href="3d.html">
+          <span class="chooser-name">3D透視版</span>
+          <span class="chooser-note">沿著照片往前走。</span>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>
