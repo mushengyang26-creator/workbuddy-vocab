@@ -61,8 +61,11 @@ function renderRail(currentId) {
 }
 
 function markSlide(index) {
+  const slides = [...gallery.children];
+  const safe = Math.min(slides.length - 1, Math.max(0, index));
+  slides.forEach((slide, i) => slide.classList.toggle("is-current", i === safe));
   if (!pager || !frameCount) return;
-  const next = Math.min(frameCount, Math.max(1, index + 1));
+  const next = safe + 1;
   pager.textContent = `${next} / ${frameCount}`;
   const upcoming = gallery.querySelectorAll(".slide-photo")[next];
   if (upcoming) preload(upcoming.getAttribute("src"));
@@ -113,6 +116,8 @@ function renderGallery(season) {
     gallery.append(slide);
   });
   gallery.scrollLeft = 0;
+  document.body.classList.toggle("is-single", frames.length < 2);
+  if (hint) hint.hidden = frames.length < 2;
   markSlide(0);
   watchSlides();
   preload(frames[1]?.src);
@@ -137,6 +142,7 @@ function show(season) {
   if (!open) {
     document.title = site.title;
     document.documentElement.removeAttribute("data-boot");
+    document.body.classList.remove("is-single");
     gallery.replaceChildren();
     frameCount = 0;
     return;

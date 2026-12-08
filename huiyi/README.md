@@ -29,6 +29,8 @@ python3 -m http.server 4173
 
 `images/photo_02.jpg` 到 `photo_18.jpg` 是自己的照片，每張只放在一個季節。封面：春 `photo_18`、夏 `photo_03`、秋 `photo_02`、冬 `photo_06`。
 
+清晰度到此為止：這些原檔最長邊大約 1920 像素，沒有更大的檔。畫面不會把小圖硬放大來假裝更清楚。
+
 ## 檔案
 
 - `index.html` 入口，選擇平面版或 3D透視版
