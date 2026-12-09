@@ -296,9 +296,12 @@ let worldEl = null;
 let dolly = 0;
 let dollyTarget = 0;
 let dollyVelocity = 0;
-let tilt = 32;
-let tiltFrom = 32;
-let tiltTo = 32;
+function desktop3d() {
+  return window.matchMedia("(min-width: 761px)").matches;
+}
+let tilt = desktop3d() ? 62 : 32;
+let tiltFrom = tilt;
+let tiltTo = tilt;
 let tiltStart = 0;
 let tiltMs = 0;
 let jump = null;
@@ -312,7 +315,7 @@ let lastDrag = 0;
 
 function stepPx() {
   const plane = worldEl?.querySelector(".plane");
-  const factor = window.matchMedia("(max-width: 760px)").matches ? 0.40 : 0.88;
+  const factor = window.matchMedia("(max-width: 760px)").matches ? 0.40 : 1.18;
   if (!plane) return window.innerHeight * factor;
   return plane.offsetHeight * factor;
 }
@@ -404,19 +407,21 @@ function ensureScene() {
     if (index === 0) img.fetchPriority = "high";
     const fitPlane = () => {
       if (!img.naturalWidth) return;
+      plane.style.width = "";
+      if (desktop3d()) {
+        img.style.width = "";
+        img.style.height = "";
+        img.style.maxWidth = "";
+        img.style.maxHeight = "";
+        img.style.objectFit = "";
+        return;
+      }
       const dpr = Math.max(1, window.devicePixelRatio || 1);
       img.style.width = "auto";
       img.style.height = "auto";
       img.style.maxWidth = `min(100%, ${img.naturalWidth / dpr}px)`;
       img.style.maxHeight = `min(100%, ${img.naturalHeight / dpr}px)`;
       img.style.objectFit = "contain";
-      if (window.matchMedia("(min-width: 761px)").matches) {
-        const cardH = plane.offsetHeight;
-        const ratio = img.naturalWidth / img.naturalHeight;
-        plane.style.width = `${Math.round(cardH * ratio)}px`;
-      } else {
-        plane.style.width = "";
-      }
     };
     if (img.complete) fitPlane();
     else img.addEventListener("load", fitPlane, { once: true });
@@ -444,8 +449,7 @@ function ensureScene() {
 
 function applyPose() {
   if (!worldEl) return;
-  const deskScale = window.matchMedia("(max-width: 760px)").matches ? 1 : 0.66;
-  worldEl.style.transform = `rotateX(${tilt}deg) translateY(${dolly}px) scale(${deskScale})`;
+  worldEl.style.transform = `rotateX(${tilt}deg) translateY(${dolly}px)`;
   const step = stepPx();
   worldEl.querySelectorAll(".plane").forEach((plane, index) => {
     const offset = index * step - dolly;
@@ -512,7 +516,7 @@ function setMode(on) {
     dollyVelocity = 0;
     tiltMs = 0;
     dolly = dollyTarget = index * stepPx();
-    tilt = tiltFrom = tiltTo = 32;
+    tilt = tiltFrom = tiltTo = desktop3d() ? 62 : 32;
     applyPose();
     startTick();
   }
