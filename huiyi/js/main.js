@@ -311,8 +311,8 @@ let dragging = false;
 let lastDrag = 0;
 
 function stepPx() {
-  const factor = window.matchMedia("(max-width: 760px)").matches ? 0.4 : 0.34;
   const plane = worldEl?.querySelector(".plane");
+  const factor = window.matchMedia("(max-width: 760px)").matches ? 0.40 : 0.88;
   if (!plane) return window.innerHeight * factor;
   return plane.offsetHeight * factor;
 }
@@ -410,6 +410,13 @@ function ensureScene() {
       img.style.maxWidth = `min(100%, ${img.naturalWidth / dpr}px)`;
       img.style.maxHeight = `min(100%, ${img.naturalHeight / dpr}px)`;
       img.style.objectFit = "contain";
+      if (window.matchMedia("(min-width: 761px)").matches) {
+        const cardH = plane.offsetHeight;
+        const ratio = img.naturalWidth / img.naturalHeight;
+        plane.style.width = `${Math.round(cardH * ratio)}px`;
+      } else {
+        plane.style.width = "";
+      }
     };
     if (img.complete) fitPlane();
     else img.addEventListener("load", fitPlane, { once: true });
@@ -437,7 +444,8 @@ function ensureScene() {
 
 function applyPose() {
   if (!worldEl) return;
-  worldEl.style.transform = `rotateX(${tilt}deg) translateY(${dolly}px)`;
+  const deskScale = window.matchMedia("(max-width: 760px)").matches ? 1 : 0.66;
+  worldEl.style.transform = `rotateX(${tilt}deg) translateY(${dolly}px) scale(${deskScale})`;
   const step = stepPx();
   worldEl.querySelectorAll(".plane").forEach((plane, index) => {
     const offset = index * step - dolly;

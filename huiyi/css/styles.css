@@ -1011,3 +1011,24 @@ body.is-single .hint {
     animation-duration: 0s !important;
   }
 }
+
+/* desktop 3D: same card size so portrait covers cannot stretch the plane */
+@media (min-width: 761px) {
+  body.is-3d .plane {
+    height: calc(min(68vw, 860px) * 10 / 16);
+    overflow: hidden;
+    transform: translateX(-50%) translateY(calc(var(--i) * -88%));
+  }
+  body.is-3d .plane-photo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    object-position: center center;
+  }
+}
