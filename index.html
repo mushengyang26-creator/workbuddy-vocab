@@ -861,7 +861,6 @@
       { en: "deliberately", zh: "故意（adv.）", week: 10 },
       { en: "innovative", zh: "創新的（adj.）", week: 10 },
       { en: "elaborate", zh: "精美的（adj.）", week: 10 },
-      { en: "distinctive", zh: "獨特的（adj.）", week: 10 },
       { en: "broaden", zh: "拓展（v.）", week: 11 },
       { en: "undoubtedly", zh: "毫無疑問的（adv.）", week: 11 },
       { en: "destination", zh: "目的地（n.）", week: 11 },
@@ -1358,16 +1357,16 @@
       if (!word) return;
       mastery[wordKey(word)] = kind;
       saveMastery();
-      markedThisRound.add(wordKey(word));
+      markedThisRound.add(cardIndex);
       if (markedThisRound.size >= runQueue.length) {
         showCardSummary();
         return;
       }
       let next = cardIndex + 1;
-      while (next < runQueue.length && markedThisRound.has(wordKey(runQueue[next]))) next += 1;
+      while (next < runQueue.length && markedThisRound.has(next)) next += 1;
       if (next >= runQueue.length) {
         next = 0;
-        while (next < runQueue.length && markedThisRound.has(wordKey(runQueue[next]))) next += 1;
+        while (next < runQueue.length && markedThisRound.has(next)) next += 1;
       }
       cardIndex = next;
       flipped = false;
