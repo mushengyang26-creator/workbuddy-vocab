@@ -467,6 +467,142 @@
       font-weight: 650;
       cursor: pointer;
     }
+    .confused {
+      margin: 28px 0 0;
+      background: var(--paper);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 8px 16px 16px;
+    }
+    .confused > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 4px;
+      font-weight: 720;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .confused > summary::-webkit-details-marker { display: none; }
+    .confused > summary::after {
+      content: "展開";
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+    .confused[open] > summary::after { content: "收合"; }
+    .confused-lead {
+      margin: 0 4px 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .confused-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .confused-group {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.55), transparent 42%),
+        #f7f1e4;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+    }
+    .confused-label {
+      margin: 0 0 10px;
+      color: var(--accent-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .confused-pair-note,
+    .confused-split-note {
+      margin: 0 0 8px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+    .confused-pair-note { color: var(--accent-deep); }
+    .confused-split-note { color: var(--bad); }
+    .confused-words {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .confused-words li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 10px;
+    }
+    .confused-en {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      -webkit-text-fill-color: var(--ink);
+      cursor: pointer;
+    }
+    .confused-en:hover { color: var(--accent-deep); -webkit-text-fill-color: var(--accent-deep); }
+    .confused-zh {
+      color: var(--ink);
+      font-size: 0.98rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .confused-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .confused-senses {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .confused-sense {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .confused-ex {
+      margin: 6px 0 0;
+    }
+    .confused-ex .confused-en {
+      display: inline;
+      font-size: 0.98rem;
+      text-align: left;
+    }
+    .confused-ex-zh {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    @media (min-width: 800px) {
+      .confused { margin-top: 36px; padding: 10px 22px 22px; border-radius: 32px; }
+      .confused > summary { font-size: 1.12rem; padding: 14px 6px; }
+      .confused-lead { font-size: 0.95rem; }
+      .confused-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .confused-group { padding: 16px 16px 14px; }
+      .confused-en { font-size: 1.22rem; }
+    }
   </style>
 </head>
 <body>
@@ -479,6 +615,99 @@
 
     <div class="weeks" id="weeks"></div>
     <p class="week-note" id="week-note">選一週開始練習。學測必備片語為 WorkBuddy 整理，非大考中心官方詞表。</p>
+
+    <details class="confused" id="confused-words" open>
+      <summary>易混淆單字</summary>
+      <p class="confused-lead">點英文可聽發音。每一組放在同一張卡片裡，方便對照。</p>
+      <div class="confused-grid">
+        <article class="confused-group">
+          <h2 class="confused-label">第 1 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="tissue">tissue</button><span class="confused-zh">組織</span></li>
+            <li><button type="button" class="confused-en" data-speak="fibers">fibers</button><span class="confused-zh">纖維</span></li>
+          </ul>
+          <p class="confused-note">小提醒：這兩個的中文曾被對調</p>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 2 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="recent">recent</button><span class="confused-zh">最近的</span></li>
+            <li><button type="button" class="confused-en" data-speak="provoke">provoke</button><span class="confused-zh">激起</span></li>
+          </ul>
+          <p class="confused-note">小提醒：這兩個的中文曾被對調</p>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 3 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="transport">transport</button><span class="confused-zh">運送</span></li>
+            <li><button type="button" class="confused-en" data-speak="boarding">boarding</button><span class="confused-zh">登機</span></li>
+            <li><button type="button" class="confused-en" data-speak="broadly">broadly</button><span class="confused-zh">廣泛地、大致上</span></li>
+          </ul>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 4 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="through">through</button><span class="confused-zh">穿過、透過</span></li>
+            <li><button type="button" class="confused-en" data-speak="throughout">throughout</button><span class="confused-zh">從頭到尾、整個</span></li>
+            <li><button type="button" class="confused-en" data-speak="thorough">thorough</button><span class="confused-zh">徹底的</span></li>
+            <li><button type="button" class="confused-en" data-speak="though">though</button><span class="confused-zh">雖然</span></li>
+          </ul>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 5 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="oppose">oppose</button><span class="confused-zh">反對</span></li>
+            <li><button type="button" class="confused-en" data-speak="opportunity">opportunity</button><span class="confused-zh">機會</span></li>
+          </ul>
+          <p class="confused-note">都是 oppo 開頭</p>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 6 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="literal">literal</button><span class="confused-zh">字面上的</span></li>
+            <li><button type="button" class="confused-en" data-speak="literary">literary</button><span class="confused-zh">文學的</span></li>
+            <li><button type="button" class="confused-en" data-speak="literature">literature</button><span class="confused-zh">文學</span></li>
+          </ul>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 7 組 · D 開頭</h2>
+          <p class="confused-pair-note">denote／deliver 是容易混淆的一對</p>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="denote">denote</button><span class="confused-zh">指出、表示</span></li>
+            <li><button type="button" class="confused-en" data-speak="deliver">deliver</button><span class="confused-zh">遞送</span></li>
+          </ul>
+          <p class="confused-split-note">dedicated 和 disgust 意思不同，只因都以 D 開頭才放在一起</p>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="dedicated">dedicated</button><span class="confused-zh">投入的、奉獻的</span></li>
+            <li><button type="button" class="confused-en" data-speak="disgust">disgust</button><span class="confused-zh">厭惡</span></li>
+          </ul>
+        </article>
+
+        <article class="confused-group">
+          <h2 class="confused-label">第 8 組</h2>
+          <ul class="confused-words">
+            <li><button type="button" class="confused-en" data-speak="appeal">appeal</button><span class="confused-zh">同一個字有兩個意思</span></li>
+          </ul>
+          <div class="confused-senses">
+            <p class="confused-sense">appeal to 可以是「吸引」，也可以是「請求、呼籲」，要看句子。</p>
+            <p class="confused-ex">
+              <button type="button" class="confused-en" data-speak="The idea appeals to me.">The idea appeals to me.</button>
+              <span class="confused-ex-zh">這個點子吸引我。</span>
+            </p>
+            <p class="confused-ex">
+              <button type="button" class="confused-en" data-speak="They appealed to the public for help.">They appealed to the public for help.</button>
+              <span class="confused-ex-zh">他們呼籲大眾幫忙。</span>
+            </p>
+          </div>
+        </article>
+      </div>
+    </details>
 
     <div id="study" hidden>
     <div class="study-bar">
@@ -1216,6 +1445,7 @@
       $("page-header").hidden = true;
       $("weeks").hidden = true;
       $("week-note").hidden = true;
+      $("confused-words").hidden = true;
       $("study").hidden = false;
       document.body.classList.add("in-week");
       runMode = "all";
@@ -1227,6 +1457,7 @@
       $("page-header").hidden = false;
       $("weeks").hidden = false;
       $("week-note").hidden = false;
+      $("confused-words").hidden = false;
       $("study").hidden = true;
       document.body.classList.remove("in-week");
     }
@@ -1513,6 +1744,9 @@
     $("next-quiz").addEventListener("click", nextQuiz);
     $("retry-quiz").addEventListener("click", startQuiz);
     $("back-weeks").addEventListener("click", backToWeeks);
+    document.querySelectorAll("#confused-words [data-speak]").forEach((el) => {
+      el.addEventListener("click", () => speakEnglish(el.getAttribute("data-speak")));
+    });
 
     document.addEventListener("keydown", (e) => {
       if (!$("panel-card").classList.contains("active")) return;
