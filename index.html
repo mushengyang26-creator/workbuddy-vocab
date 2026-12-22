@@ -67,7 +67,7 @@
       .meta { font-size: 1rem; margin-bottom: 14px; }
       .progress { height: 5px; margin-bottom: 20px; }
       .stage { margin-bottom: 22px; }
-      body.in-week { padding: 36px 48px 48px; }
+      body.in-week, body.in-drill { padding: 36px 48px 48px; }
       .card { height: min(68vh, 640px); }
       .face { padding: 56px 64px; border-radius: 32px; }
       .card .en { font-size: clamp(3.8rem, 7vw, 5.4rem); }
@@ -104,7 +104,7 @@
       .summary h2 { font-size: 1.6rem; }
     }
     @media (max-width: 799px) {
-      body.in-week { padding: 16px 14px 32px; }
+      body.in-week, body.in-drill { padding: 16px 14px 32px; }
     }
     header { text-align: center; margin-bottom: 16px; }
     .badge {
@@ -154,6 +154,77 @@
       font-size: 0.86rem;
       margin: -6px 0 16px;
     }
+    .home-search { max-width: 720px; margin: 4px auto 18px; }
+    .search-label {
+      display: block;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+    #word-search {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 16px;
+      outline: none;
+    }
+    #word-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 106, 87, 0.15); }
+    .search-results {
+      margin-top: 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      max-height: min(52vh, 440px);
+      overflow: auto;
+    }
+    .search-hit {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .search-hit:last-child { border-bottom: 0; }
+    .search-hit:hover, .search-hit:focus { background: var(--accent-soft); }
+    .hit-main { overflow-wrap: break-word; line-height: 1.45; }
+    .hit-en {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-weight: 700;
+    }
+    .hit-zh { color: var(--muted); }
+    .hit-where {
+      color: var(--accent-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .search-empty { margin: 0; padding: 16px; text-align: center; color: var(--muted); }
+    .drill-launch { display: flex; justify-content: center; margin: 8px 0 14px; }
+    #start-confused-drill {
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 999px;
+      padding: 12px 18px;
+    }
+    #start-confused-drill:hover { background: var(--accent-deep); }
     .tabs {
       display: flex;
       background: rgba(255, 250, 242, 0.55);
@@ -221,7 +292,7 @@
     .stage { perspective: 1400px; margin-bottom: 16px; }
     .card {
       width: 100%;
-      height: 300px;
+      height: 480px;
       border: 0;
       padding: 0;
       background: transparent;
@@ -279,6 +350,9 @@
       text-align: center;
       color: var(--ink);
       -webkit-text-fill-color: var(--ink);
+      overflow-wrap: break-word;
+      max-width: 100%;
+      min-width: 0;
     }
     .zh {
       font-size: 1.85rem;
@@ -288,8 +362,11 @@
       line-height: 1.4;
       color: var(--ink);
       -webkit-text-fill-color: var(--ink);
+      overflow-wrap: break-word;
+      max-width: 100%;
+      min-width: 0;
     }
-    .ex { margin: 14px 0 0; text-align: center; max-width: 100%; }
+    .ex { margin: 14px 0 0; text-align: center; max-width: 100%; min-width: 0; }
     .ex p { margin: 0; }
     .ex-en {
       font-family: "Iowan Old Style", Palatino, Georgia, serif;
@@ -297,8 +374,11 @@
       line-height: 1.45;
       color: var(--ink);
       -webkit-text-fill-color: var(--ink);
+      cursor: pointer;
+      overflow-wrap: break-word;
     }
-    .ex-zh { margin-top: 6px !important; font-size: 0.92rem; line-height: 1.45; color: var(--muted); }
+    .ex-en:hover { color: var(--accent-deep); -webkit-text-fill-color: var(--accent-deep); }
+    .ex-zh { margin-top: 6px !important; font-size: 0.92rem; line-height: 1.45; color: var(--muted); overflow-wrap: break-word; }
     @media (min-width: 800px) {
       .ex { margin-top: 24px; max-width: 760px; }
       .ex-en { font-size: 1.5rem; }
@@ -306,9 +386,13 @@
     }
     .hint {
       position: absolute;
-      bottom: 20px;
+      left: 12px;
+      right: 12px;
+      bottom: 16px;
+      text-align: center;
       color: var(--muted);
       font-size: 0.82rem;
+      line-height: 1.4;
     }
     .nav { display: flex; gap: 10px; }
     .nav button, .next-btn, .choice { font: inherit; cursor: pointer; }
@@ -381,6 +465,7 @@
       font-weight: 700;
       flex: 0 0 auto;
     }
+    .choice .label { min-width: 0; overflow-wrap: anywhere; }
     .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
     .choice.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
     .choice.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
@@ -603,6 +688,61 @@
       .confused-group { padding: 16px 16px 14px; }
       .confused-en { font-size: 1.22rem; }
     }
+    .confused-group.jump-focus { box-shadow: 0 0 0 3px var(--accent); }
+    .choice .label.en-option {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 650;
+    }
+    .drill-kicker {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+    .drill-prompt {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      width: 100%;
+      text-align: center;
+      overflow-wrap: break-word;
+      padding: 0;
+    }
+    .drill-prompt.prompt-zh {
+      font: inherit;
+      font-weight: 720;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      cursor: default;
+    }
+    .drill-prompt.prompt-en {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-weight: 650;
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      line-height: 1.45;
+      cursor: pointer;
+      color: var(--ink);
+      -webkit-text-fill-color: var(--ink);
+    }
+    .inline-speak {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .drill-wrong-groups { text-align: left; max-width: 680px; margin: 0 auto 18px; }
+    .drill-wrong-groups h3 { text-align: center; margin: 0 0 12px; font-size: 1.15rem; }
+    .drill-wrong-group { margin: 0 0 12px; }
+    .drill-wrong-group h4 { margin: 0 0 4px; color: var(--bad); font-size: 1rem; }
+    .drill-wrong-group ul { margin: 0; padding-left: 1.2em; }
+    .drill-wrong-group li { margin: 4px 0; line-height: 1.45; overflow-wrap: anywhere; }
+    .drill-all-right { color: var(--ok); font-weight: 700; text-align: center; }
+    #drill-play.empty { display: none; }
   </style>
 </head>
 <body>
@@ -613,8 +753,18 @@
       <p class="sub">學測模擬試題必備詞彙，選一週開始刷</p>
     </header>
 
+    <div class="home-search" id="home-search">
+      <label class="search-label" for="word-search">搜尋英文或中文</label>
+      <input id="word-search" type="search" placeholder="輸入單字或片語" autocomplete="off" enterkeyhint="search">
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+
     <div class="weeks" id="weeks"></div>
     <p class="week-note" id="week-note">選一週開始練習。學測必備片語為 WorkBuddy 整理，非大考中心官方詞表。</p>
+
+    <div class="drill-launch" id="drill-launch">
+      <button type="button" id="start-confused-drill">開始易混淆單字練習</button>
+    </div>
 
     <details class="confused" id="confused-words" open>
       <summary>易混淆單字</summary>
@@ -775,7 +925,7 @@
               <span class="lang">中文</span>
               <p class="zh" id="card-zh"></p>
               <div class="ex" id="card-ex" hidden><p class="ex-en" id="card-ex-en"></p><p class="ex-zh" id="card-ex-zh"></p></div>
-              <span class="hint">再點一下翻回英文</span>
+              <span class="hint">點例句聽發音，點其他地方翻回英文</span>
             </div>
           </div>
         </button>
@@ -817,511 +967,538 @@
       </div>
     </section>
     </div>
+
+    <div id="drill" hidden>
+      <div class="study-bar">
+        <button type="button" class="ghost" id="drill-back">← 回單字表</button>
+        <span class="week-now">易混淆單字練習</span>
+      </div>
+      <section id="drill-play">
+        <div class="meta">
+          <span id="drill-progress">第 1 / 1 題</span>
+          <span id="drill-score">答對 0</span>
+        </div>
+        <div class="progress"><span id="drill-bar"></span></div>
+        <p class="drill-kicker" id="drill-kicker"></p>
+        <div class="quiz-word">
+          <button type="button" class="drill-prompt prompt-zh" id="drill-prompt"></button>
+        </div>
+        <div class="choices" id="drill-choices"></div>
+        <p class="feedback" id="drill-feedback"></p>
+        <button type="button" class="next-btn" id="drill-next" disabled>下一題</button>
+      </section>
+      <div class="summary" id="drill-summary">
+        <h2>這一輪做完了</h2>
+        <p id="drill-summary-score"></p>
+        <div class="drill-wrong-groups" id="drill-wrong-groups"></div>
+        <button type="button" class="next-btn" id="drill-retry">再練一輪</button>
+      </div>
+    </div>
   </div>
 
   <script>
     // ========== 單字表：之後把新單字加在這裡 ==========
-    // 格式：{ en: "英文", zh: "中文意思", week: 第幾週 },
-    // 之後每週大約五個單字；選擇題每一組出五題，干擾項會優先從同一週抽取。
+    // 格式：{ en: "英文", zh: "中文意思", ex: "例句", exzh: "例句中文", week: 第幾週 },
+    // 選擇題每一組出五題，干擾項會優先從同一週抽取。第 1–16 週與第 17 週都有例句。
     const WORDS = [
-      { en: "assist", zh: "協助（v.）", week: 1 },
-      { en: "direction", zh: "方向（n.；複數：指示）", week: 1 },
-      { en: "symptom", zh: "症狀（n.）", week: 1 },
-      { en: "awake", zh: "甦醒（v.）", week: 1 },
-      { en: "identity", zh: "身分（n.）", week: 1 },
-      { en: "struggle", zh: "掙扎（n./v.）", week: 1 },
-      { en: "confirm", zh: "確認（v.）", week: 1 },
-      { en: "demand", zh: "要求（n./v.）", week: 1 },
-      { en: "engage", zh: "使投入（v.）", week: 1 },
-      { en: "interact", zh: "互動（v.）", week: 1 },
-      { en: "recall", zh: "回憶；撤回（n./v.）", week: 1 },
-      { en: "distract", zh: "使分心（v.）", week: 1 },
-      { en: "approach", zh: "靠近；方法（n./v.）", week: 1 },
-      { en: "conserve", zh: "保育；節約（v.）", week: 1 },
-      { en: "recognize", zh: "認出（v.）", week: 1 },
-      { en: "strengthen", zh: "強化（v.）", week: 1 },
-      { en: "maintain", zh: "保持（v.）", week: 1 },
-      { en: "enhance", zh: "改善（v.）", week: 1 },
-      { en: "optimistic", zh: "樂觀的（adj.）", week: 1 },
-      { en: "pessimistic", zh: "悲觀的（adj.）", week: 1 },
-      { en: "cautious", zh: "小心的（adj.）", week: 1 },
-      { en: "specific", zh: "明確的（adj.）", week: 1 },
-      { en: "passionate", zh: "熱情的（adj.）", week: 1 },
-      { en: "critical", zh: "重要的（adj.）", week: 1 },
-      { en: "impressive", zh: "令人印象深刻的（adj.）", week: 1 },
-      { en: "hesitate", zh: "猶豫（v.）", week: 1 },
-      { en: "concern", zh: "顧慮（n./v.）", week: 1 },
-      { en: "feature", zh: "特色（n./v.）", week: 1 },
-      { en: "necessity", zh: "必要性；必需品（n.）", week: 1 },
-      { en: "spot", zh: "地點（n.）；看到（v.）", week: 1 },
-      { en: "access", zh: "取得；進入（n.）", week: 2 },
-      { en: "device", zh: "裝置（n.）", week: 2 },
-      { en: "degree", zh: "程度；文憑（n.）", week: 2 },
-      { en: "apply", zh: "申請；應用；塗抹（v.）", week: 2 },
-      { en: "capture", zh: "捕獲（v.）", week: 2 },
-      { en: "credible", zh: "可信的（adj.）", week: 2 },
-      { en: "application", zh: "申請（n.）", week: 2 },
-      { en: "ditch", zh: "拋棄（v.）", week: 2 },
-      { en: "permit", zh: "允許（v.）", week: 2 },
-      { en: "determine", zh: "決定；判定（v.）", week: 2 },
-      { en: "intention", zh: "意圖（n.）", week: 2 },
-      { en: "exception", zh: "例外（n.）", week: 2 },
-      { en: "dull", zh: "鈍的；笨的（adj.）", week: 2 },
-      { en: "scarce", zh: "稀少的（adj.）", week: 2 },
-      { en: "faithful", zh: "忠誠的（adj.）", week: 2 },
-      { en: "hospitable", zh: "好客的（adj.）", week: 2 },
-      { en: "expression", zh: "表達（n.）", week: 2 },
-      { en: "appliance", zh: "家電（n.）", week: 2 },
-      { en: "formal", zh: "正式的（adj.）", week: 2 },
-      { en: "classical", zh: "古典的（adj.）", week: 2 },
-      { en: "efficient", zh: "有效率的（adj.）", week: 2 },
-      { en: "expectation", zh: "期待（n.）", week: 2 },
-      { en: "effective", zh: "有效果的（adj.）", week: 2 },
-      { en: "consistent", zh: "始終如一的（adj.）", week: 2 },
-      { en: "historical", zh: "歷史（相關）的（adj.）", week: 2 },
-      { en: "boast", zh: "擁有（v.）", week: 2 },
-      { en: "content", zh: "內容物（n.）", week: 2 },
-      { en: "available", zh: "可取得的（adj.）", week: 3 },
-      { en: "burden", zh: "重擔（n.）", week: 3 },
-      { en: "comparison", zh: "比較（n.）", week: 3 },
-      { en: "criminal", zh: "犯人（n.）", week: 3 },
-      { en: "decade", zh: "十年（n.）", week: 3 },
-      { en: "detail", zh: "細節（n.）", week: 3 },
-      { en: "disappointment", zh: "失望（n.）", week: 3 },
-      { en: "drain", zh: "使流出（v.）", week: 3 },
-      { en: "employee", zh: "員工（n.）", week: 3 },
-      { en: "expense", zh: "費用（n.）", week: 3 },
-      { en: "extremely", zh: "非常（adv.）", week: 3 },
-      { en: "feature", zh: "特色（n.）", week: 3 },
-      { en: "image", zh: "形象（n.）", week: 3 },
-      { en: "import", zh: "進口（v.）", week: 3 },
-      { en: "impress", zh: "使……印象深刻（v.）", week: 3 },
-      { en: "instead", zh: "取代（adv.）", week: 3 },
-      { en: "occasion", zh: "場合（n.）", week: 3 },
-      { en: "opposite", zh: "相反的（adj.）", week: 3 },
-      { en: "origin", zh: "起源（n.）", week: 3 },
-      { en: "perform", zh: "演出（v.）", week: 3 },
-      { en: "practical", zh: "實用的（adj.）", week: 3 },
-      { en: "prevent", zh: "妨礙（v.）", week: 3 },
-      { en: "primary", zh: "主要的（adj.）", week: 3 },
-      { en: "process", zh: "處理（v.）", week: 3 },
-      { en: "rate", zh: "比率（n.）", week: 3 },
-      { en: "reduce", zh: "減少（v.）", week: 3 },
-      { en: "schedule", zh: "預定（v.）", week: 3 },
-      { en: "shadow", zh: "影子（n.）", week: 3 },
-      { en: "sufficient", zh: "足夠的（adj.）", week: 3 },
-      { en: "suggest", zh: "建議（v.）", week: 3 },
-      { en: "brutal", zh: "暴虐的（adj.）", week: 4 },
-      { en: "require", zh: "要求；需求（v.）", week: 4 },
-      { en: "wilderness", zh: "野外（n.）", week: 4 },
-      { en: "indigenous", zh: "原生的（adj.）", week: 4 },
-      { en: "estimate", zh: "估計（v.）", week: 4 },
-      { en: "inevitably", zh: "無可避免地（adv.）", week: 4 },
-      { en: "diminish", zh: "降低（v.）", week: 4 },
-      { en: "countless", zh: "無數的（adj.）", week: 4 },
-      { en: "accompany", zh: "陪伴；伴隨（v.）", week: 4 },
-      { en: "indicate", zh: "顯示（v.）", week: 4 },
-      { en: "merit", zh: "優點；價值（n.）", week: 4 },
-      { en: "regulation", zh: "規則（n.）", week: 4 },
-      { en: "medieval", zh: "中世紀的（adj.）", week: 4 },
-      { en: "desperately", zh: "絕望地（adv.）", week: 4 },
-      { en: "retain", zh: "保留（v.）", week: 4 },
-      { en: "approximately", zh: "大約（adv.）", week: 4 },
-      { en: "supplement", zh: "補充（n.）", week: 4 },
-      { en: "preventive", zh: "預防的（adj.）", week: 4 },
-      { en: "controversial", zh: "具爭議的（adj.）", week: 4 },
-      { en: "swap", zh: "交換（v.）", week: 4 },
-      { en: "awareness", zh: "意識（n.）", week: 4 },
-      { en: "vicious", zh: "凶暴的（adj.）", week: 4 },
-      { en: "minus", zh: "負的（adj.）", week: 4 },
-      { en: "eccentric", zh: "古怪的（adj.）", week: 4 },
-      { en: "relatively", zh: "相對地（adv.）", week: 4 },
-      { en: "distinguish", zh: "辨別（v.）", week: 4 },
-      { en: "prejudice", zh: "偏見（n.）", week: 4 },
-      { en: "discrimination", zh: "歧視（n.）", week: 4 },
-      { en: "unpredictable", zh: "不可預測的（adj.）", week: 4 },
-      { en: "composer", zh: "作曲家（n.）", week: 5 },
-      { en: "critic", zh: "評論家（n.）", week: 5 },
-      { en: "entertainment", zh: "娛樂（n.）", week: 5 },
-      { en: "investment", zh: "投資（n.）", week: 5 },
-      { en: "emphasis", zh: "重視（n.）", week: 5 },
-      { en: "resident", zh: "居民（n.）", week: 5 },
-      { en: "slogan", zh: "口號（n.）", week: 5 },
-      { en: "destination", zh: "目的地（n.）", week: 5 },
-      { en: "nasty", zh: "討厭的（adj.）", week: 5 },
-      { en: "modify", zh: "更改（v.）", week: 5 },
-      { en: "procession", zh: "隊伍（n.）", week: 5 },
-      { en: "disciple", zh: "信徒（n.）", week: 5 },
-      { en: "worship", zh: "敬奉（v.）", week: 5 },
-      { en: "academic", zh: "學術的（adj.）", week: 5 },
-      { en: "charity", zh: "慈善機構（n.）", week: 5 },
-      { en: "vague", zh: "含糊的（adj.）", week: 5 },
-      { en: "undoubtedly", zh: "毫無疑問地（adv.）", week: 5 },
-      { en: "architect", zh: "建築師（n.）", week: 5 },
-      { en: "intelligent", zh: "智能的（adj.）", week: 5 },
-      { en: "adjust", zh: "調整（v.）", week: 5 },
-      { en: "maintenance", zh: "保養（n.）", week: 5 },
-      { en: "commit", zh: "犯（錯、罪）；致力於（v.）", week: 5 },
-      { en: "competitor", zh: "參賽者（n.）", week: 5 },
-      { en: "intentionally", zh: "有意地（adv.）", week: 5 },
-      { en: "indignant", zh: "憤怒的（adj.）", week: 5 },
-      { en: "abolish", zh: "廢除（v.）", week: 5 },
-      { en: "tendency", zh: "傾向（n.）", week: 5 },
-      { en: "authority", zh: "當局（n.）", week: 5 },
-      { en: "inflation", zh: "通貨膨脹（n.）", week: 5 },
-      { en: "vomit", zh: "嘔吐（v.）", week: 5 },
-      { en: "anxious", zh: "焦慮的（adj.）", week: 6 },
-      { en: "attempt", zh: "試圖（v.）", week: 6 },
-      { en: "attract", zh: "吸引（v.）", week: 6 },
-      { en: "candidate", zh: "候選人（n.）", week: 6 },
-      { en: "commercial", zh: "商業的（adj.）", week: 6 },
-      { en: "commit", zh: "犯罪（v.）", week: 6 },
-      { en: "complain", zh: "抱怨（v.）", week: 6 },
-      { en: "consume", zh: "消耗；吃喝（v.）", week: 6 },
-      { en: "contact", zh: "接觸；聯絡（n.）", week: 6 },
-      { en: "emphasis", zh: "強調（n.）", week: 6 },
-      { en: "entertainment", zh: "娛樂（n.）", week: 6 },
-      { en: "eventually", zh: "最後（adv.）", week: 6 },
-      { en: "ignorance", zh: "無知（n.）", week: 6 },
-      { en: "impulse", zh: "衝動（n.）", week: 6 },
-      { en: "infect", zh: "感染（v.）", week: 6 },
-      { en: "influential", zh: "有影響力的（adj.）", week: 6 },
-      { en: "install", zh: "安裝（v.）", week: 6 },
-      { en: "isolate", zh: "隔離（v.）", week: 6 },
-      { en: "luxurious", zh: "奢侈的（adj.）", week: 6 },
-      { en: "manufacture", zh: "生產（n.）", week: 6 },
-      { en: "mysterious", zh: "神祕的（adj.）", week: 6 },
-      { en: "occupation", zh: "職業（n.）", week: 6 },
-      { en: "originate", zh: "起源（v.）", week: 6 },
-      { en: "possess", zh: "擁有（v.）", week: 6 },
-      { en: "potential", zh: "可能的；潛在的（adj.）", week: 6 },
-      { en: "symbolize", zh: "象徵（v.）", week: 6 },
-      { en: "transform", zh: "轉變（v.）", week: 6 },
-      { en: "vehicle", zh: "車輛；交通工具（n.）", week: 6 },
-      { en: "vividly", zh: "生動地（adv.）", week: 6 },
-      { en: "welfare", zh: "福利（n.）", week: 6 },
-      { en: "deprive", zh: "剝奪（v.）", week: 7 },
-      { en: "boast", zh: "誇耀（v.）", week: 7 },
-      { en: "oppression", zh: "壓迫（n.）", week: 7 },
-      { en: "reward", zh: "報答；獎賞（v.）", week: 7 },
-      { en: "captivity", zh: "囚禁（n.）", week: 7 },
-      { en: "approach", zh: "接近（v.）", week: 7 },
-      { en: "tolerable", zh: "可忍受的（adj.）", week: 7 },
-      { en: "ambitious", zh: "有野心的（adj.）", week: 7 },
-      { en: "arise", zh: "出現（v.）", week: 7 },
-      { en: "confrontation", zh: "對抗；衝突（n.）", week: 7 },
-      { en: "resemble", zh: "像（v.）", week: 7 },
-      { en: "indicate", zh: "指出（v.）", week: 7 },
-      { en: "launch", zh: "開啟（v.）", week: 7 },
-      { en: "encounter", zh: "遇到（v.）", week: 7 },
-      { en: "originate", zh: "起源（v.）", week: 7 },
-      { en: "journalist", zh: "記者（n.）", week: 7 },
-      { en: "founder", zh: "創辦人（n.）", week: 7 },
-      { en: "iconic", zh: "代表性的（adj.）", week: 7 },
-      { en: "standard", zh: "標準（n.）", week: 7 },
-      { en: "offer", zh: "提供（v.）", week: 7 },
-      { en: "gamble", zh: "賭博（v.）", week: 7 },
-      { en: "random", zh: "隨機的（adj.）", week: 7 },
-      { en: "various", zh: "各種的（adj.）", week: 7 },
-      { en: "assistance", zh: "協助（n.）", week: 7 },
-      { en: "fertile", zh: "肥沃的（adj.）", week: 7 },
-      { en: "harvest", zh: "豐收（n.）", week: 7 },
-      { en: "astonishing", zh: "驚人的（adj.）", week: 7 },
-      { en: "distinguish", zh: "區分（v.）", week: 7 },
-      { en: "enhance", zh: "加強（v.）", week: 7 },
-      { en: "privileged", zh: "享有特權的（adj.）", week: 7 },
-      { en: "resource", zh: "資源（n.）", week: 8 },
-      { en: "colony", zh: "殖民地（n.）", week: 8 },
-      { en: "compose", zh: "組成；編曲（v.）", week: 8 },
-      { en: "embrace", zh: "擁抱；欣然接受（v.）", week: 8 },
-      { en: "arouse", zh: "激起；引起（v.）", week: 8 },
-      { en: "intimate", zh: "親密的（adj.）", week: 8 },
-      { en: "extreme", zh: "極端的（adj.）；極端（n.）", week: 8 },
-      { en: "isolate", zh: "使……孤立（v.）", week: 8 },
-      { en: "operation", zh: "手術；運作（n.）", week: 8 },
-      { en: "fundamental", zh: "基本的（adj.）", week: 8 },
-      { en: "adequate", zh: "足夠的（adj.）", week: 8 },
-      { en: "sustain", zh: "維持；承受（v.）", week: 8 },
-      { en: "substitute", zh: "代替品（n.）；代替（v.）", week: 8 },
-      { en: "conventional", zh: "傳統的（adj.）", week: 8 },
-      { en: "massively", zh: "巨大地（adv.）", week: 8 },
-      { en: "respectively", zh: "分別地（adv.）", week: 8 },
-      { en: "thoroughly", zh: "徹底地（adv.）", week: 8 },
-      { en: "acquisition", zh: "得到；習得（n.）", week: 8 },
-      { en: "prediction", zh: "預測（n.）", week: 8 },
-      { en: "invention", zh: "發明（n.）", week: 8 },
-      { en: "destination", zh: "目的地（n.）", week: 8 },
-      { en: "attach", zh: "附著、附加（v.）", week: 8 },
-      { en: "connect", zh: "連結（v.）", week: 8 },
-      { en: "resolve", zh: "下定決心；解決（v.）", week: 8 },
-      { en: "relate", zh: "相關（v.）", week: 8 },
-      { en: "publish", zh: "出版（v.）", week: 8 },
-      { en: "apparently", zh: "明顯地（adv.）", week: 8 },
-      { en: "distribute", zh: "分發；分配（v.）", week: 8 },
-      { en: "emphasize", zh: "強調（v.）", week: 8 },
-      { en: "declare", zh: "宣告（v.）", week: 8 },
-      { en: "approximately", zh: "大約（adv.）", week: 8 },
-      { en: "undergo", zh: "經歷（v.）", week: 8 },
-      { en: "arguably", zh: "可以說是（adv.）", week: 8 },
-      { en: "tolerance", zh: "容忍（n.）", week: 9 },
-      { en: "impulse", zh: "衝動（n.）", week: 9 },
-      { en: "prosperity", zh: "繁榮（n.）", week: 9 },
-      { en: "insult", zh: "侮辱（n.）", week: 9 },
-      { en: "garment", zh: "衣服（n.）", week: 9 },
-      { en: "urgency", zh: "緊急（n.）", week: 9 },
-      { en: "recognition", zh: "辨識（n.）", week: 9 },
-      { en: "population", zh: "人口（n.）", week: 9 },
-      { en: "conflict", zh: "衝突（n.）", week: 9 },
-      { en: "civilization", zh: "文明（n.）", week: 9 },
-      { en: "approve", zh: "允許，贊同（v.；用法 approve of）", week: 9 },
-      { en: "impose", zh: "強行實施（v.；用法 impose sth. on sb.）", week: 9 },
-      { en: "implement", zh: "實施（v.）", week: 9 },
-      { en: "flee", zh: "逃走（v.；flee-fled-fled）", week: 9 },
-      { en: "pioneer", zh: "作為……的先鋒（v.）", week: 9 },
-      { en: "establish", zh: "創立（v.）", week: 9 },
-      { en: "overlook", zh: "眺望（v.）", week: 9 },
-      { en: "specialize", zh: "專精於（v.；用法 specialize in sth.）", week: 9 },
-      { en: "evolve", zh: "演化（v.）", week: 9 },
-      { en: "monitor", zh: "監控（v.）", week: 9 },
-      { en: "trivial", zh: "微不足道的（adj.）", week: 9 },
-      { en: "excessive", zh: "過量的（adj.）", week: 9 },
-      { en: "vacant", zh: "空的（adj.）", week: 9 },
-      { en: "profound", zh: "深刻的（adj.）", week: 9 },
-      { en: "reckless", zh: "輕率的（adj.）", week: 9 },
-      { en: "fertile", zh: "肥沃的（adj.）", week: 9 },
-      { en: "independent", zh: "獨立的（adj.）", week: 9 },
-      { en: "barely", zh: "幾乎不（adv.）", week: 9 },
-      { en: "readily", zh: "便利地，爽快地（adv.；readily available／accessible：隨時都可以取得）", week: 9 },
-      { en: "constantly", zh: "不斷地（adv.）", week: 9 },
-      { en: "awkward", zh: "尷尬的（adj.）", week: 10 },
-      { en: "facilitate", zh: "促進（v.）", week: 10 },
-      { en: "establish", zh: "建立（v.）", week: 10 },
-      { en: "surroundings", zh: "環境（n.）", week: 10 },
-      { en: "reluctant", zh: "不情願的（adj.；be reluctant to）", week: 10 },
-      { en: "immense", zh: "巨大的（adj.）", week: 10 },
-      { en: "venture", zh: "冒險（v.）", week: 10 },
-      { en: "hazard", zh: "危險（n.）", week: 10 },
-      { en: "demonstrate", zh: "顯現（v.）", week: 10 },
-      { en: "cognitive", zh: "認知的（adj.）", week: 10 },
-      { en: "derive", zh: "起源於（v.）", week: 10 },
-      { en: "continental", zh: "大陸的（adj.）", week: 10 },
-      { en: "accumulate", zh: "積聚（v.）", week: 10 },
-      { en: "concept", zh: "概念（n.）", week: 10 },
-      { en: "accurately", zh: "準確地（adv.）", week: 10 },
-      { en: "maximum", zh: "最大的（adj.）", week: 10 },
-      { en: "particular", zh: "特別的（adj.）", week: 10 },
-      { en: "adopt", zh: "採用（v.）", week: 10 },
-      { en: "foster", zh: "培養（v.）", week: 10 },
-      { en: "distinctive", zh: "獨特的（adj.）", week: 10 },
-      { en: "texture", zh: "質地（n.）", week: 10 },
-      { en: "alternative", zh: "替代品（n.）", week: 10 },
-      { en: "neutral", zh: "中性的（adj.）", week: 10 },
-      { en: "consumer", zh: "消費者（n.）", week: 10 },
-      { en: "workplace", zh: "工作場所（n.）", week: 10 },
-      { en: "certified", zh: "認證的（adj.）", week: 10 },
-      { en: "deliberately", zh: "故意（adv.）", week: 10 },
-      { en: "innovative", zh: "創新的（adj.）", week: 10 },
-      { en: "elaborate", zh: "精美的（adj.）", week: 10 },
-      { en: "broaden", zh: "拓展（v.）", week: 11 },
-      { en: "undoubtedly", zh: "毫無疑問的（adv.）", week: 11 },
-      { en: "destination", zh: "目的地（n.）", week: 11 },
-      { en: "initial", zh: "一開始的（adj.）", week: 11 },
-      { en: "substantial", zh: "大（量）的；多的（adj.）", week: 11 },
-      { en: "opponent", zh: "對手（n.）", week: 11 },
-      { en: "estimate", zh: "估計（v.）", week: 11 },
-      { en: "enforcement", zh: "（法律的）執行（n.）", week: 11 },
-      { en: "architecture", zh: "建築（物）（n.）", week: 11 },
-      { en: "compromise", zh: "妥協（v.）", week: 11 },
-      { en: "measurement", zh: "測量（n.）", week: 11 },
-      { en: "astronaut", zh: "太空人（n.）", week: 11 },
-      { en: "inspirational", zh: "具啟發性的；令人興奮的（adj.）", week: 11 },
-      { en: "conserve", zh: "保護；保有（v.）", week: 11 },
-      { en: "elaborate", zh: "精緻的；複雜的（adj.）", week: 11 },
-      { en: "depict", zh: "描寫（v.）", week: 11 },
-      { en: "inevitable", zh: "無可避免的（adj.）", week: 11 },
-      { en: "permanent", zh: "永久的（adj.）", week: 11 },
-      { en: "advocate", zh: "倡導者（n.）", week: 11 },
-      { en: "merchandise", zh: "商品（n.）", week: 11 },
-      { en: "eliminate", zh: "消除；淘汰（v.）", week: 11 },
-      { en: "inaccurate", zh: "不準確的（adj.）", week: 11 },
-      { en: "regulation", zh: "規則；調節（n.）", week: 11 },
-      { en: "civilization", zh: "文明（n.）", week: 11 },
-      { en: "heritage", zh: "遺產（n.）", week: 11 },
-      { en: "slaughter", zh: "宰殺（v.）", week: 11 },
-      { en: "abstract", zh: "抽象的（adj.）", week: 11 },
-      { en: "composition", zh: "作文；作曲；組成；構圖（n.）", week: 11 },
-      { en: "documentary", zh: "紀錄片（n.）", week: 11 },
-      { en: "reluctant", zh: "不情願的（adj.）", week: 11 },
-      { en: "separation", zh: "分離；分開（n.）", week: 12 },
-      { en: "separate", zh: "分開（v./n.）", week: 12 },
-      { en: "instantly", zh: "立即地（adv.）", week: 12 },
-      { en: "instance", zh: "例子（n.）", week: 12 },
-      { en: "insistence", zh: "堅持（n.）", week: 12 },
-      { en: "(in)sincere", zh: "（不）真誠的（adj.）", week: 12 },
-      { en: "criterion", zh: "標準（n.；複數 criteria）", week: 12 },
-      { en: "(in)adequate", zh: "（不）足夠的（adj.）", week: 12 },
-      { en: "highlight", zh: "強調；凸顯（v.）", week: 12 },
-      { en: "simplicity", zh: "簡單；樸素（n.）", week: 12 },
-      { en: "diversity", zh: "多樣性（n.）", week: 12 },
-      { en: "diverse", zh: "多樣的（adj.）", week: 12 },
-      { en: "diversify", zh: "使……多樣化（v.）", week: 12 },
-      { en: "reliance", zh: "依賴（n.）", week: 12 },
-      { en: "dependence", zh: "依賴（n.）", week: 12 },
-      { en: "confession", zh: "自白（n.）", week: 12 },
-      { en: "preference", zh: "偏好（n.）", week: 12 },
-      { en: "scarce", zh: "稀少的（adj.）", week: 12 },
-      { en: "scarcity", zh: "缺乏（n.）", week: 12 },
-      { en: "atmosphere", zh: "大氣；氣氛（n.）", week: 12 },
-      { en: "substance", zh: "物質（n.）", week: 12 },
-      { en: "condense", zh: "凝結（v.）", week: 12 },
-      { en: "feasible", zh: "可行的（adj.）", week: 12 },
-      { en: "sustainable", zh: "永續的（adj.）", week: 12 },
-      { en: "interpret", zh: "解釋；口譯（v.）", week: 12 },
-      { en: "extravagant", zh: "誇張的；奢侈的（adj.）", week: 12 },
-      { en: "excessive", zh: "過度的（adj.）", week: 12 },
-      { en: "literal", zh: "字面上的（adj.）", week: 12 },
-      { en: "literary", zh: "文學的（adj.）", week: 12 },
-      { en: "literate", zh: "識字的（adj.）", week: 12 },
-      { en: "subtle", zh: "微妙的（adj.）", week: 12 },
-      { en: "resilience", zh: "韌性；復原力（n.）", week: 12 },
-      { en: "resilient", zh: "有韌性的（adj.）", week: 12 },
-      { en: "vigorous", zh: "強健的（adj.）", week: 12 },
-      { en: "suppress", zh: "抑制（v.）", week: 12 },
-      { en: "vertical", zh: "垂直的（adj.）", week: 12 },
-      { en: "horizontal", zh: "水平的（adj.）", week: 12 },
-      { en: "drain", zh: "消耗；使流失（v.）", week: 12 },
-      { en: "disturb", zh: "干擾；擾亂（v.）", week: 12 },
-      { en: "confine", zh: "限制；侷限（v.）", week: 12 },
-      { en: "authentic", zh: "真實的；道地的（adj.）", week: 13 },
-      { en: "civil", zh: "有禮貌的；人民的（adj.）", week: 13 },
-      { en: "compose", zh: "構成；作曲（v.）", week: 13 },
-      { en: "concrete", zh: "具體的（adj.）", week: 13 },
-      { en: "confront", zh: "面對（v.）", week: 13 },
-      { en: "conserve", zh: "保育；節約（v.）", week: 13 },
-      { en: "compel", zh: "強迫；迫使（v.）", week: 13 },
-      { en: "discarded", zh: "被丟棄的（adj.）", week: 13 },
-      { en: "dignity", zh: "尊嚴（n.）", week: 13 },
-      { en: "durable", zh: "耐用的（adj.）", week: 13 },
-      { en: "empathy", zh: "同理心（n.）", week: 13 },
-      { en: "execute", zh: "執行（v.）", week: 13 },
-      { en: "flattering", zh: "討好的；奉承的（adj.）", week: 13 },
-      { en: "genuine", zh: "真誠的（adj.）", week: 13 },
-      { en: "hygiene", zh: "（個人）衛生（n.）", week: 13 },
-      { en: "sanitation", zh: "（環境）衛生（n.）", week: 13 },
-      { en: "integrate", zh: "融合；整合（v.）", week: 13 },
-      { en: "integrity", zh: "誠信（n.）", week: 13 },
-      { en: "manual", zh: "手工的（adj.）；手冊（n.）", week: 13 },
-      { en: "marginalized", zh: "邊緣化的（adj.）", week: 13 },
-      { en: "migrant", zh: "移工；移民（n.）", week: 13 },
-      { en: "notion", zh: "觀念（n.）", week: 13 },
-      { en: "prejudice", zh: "偏見（n.）", week: 13 },
-      { en: "psychological", zh: "心理的（adj.）", week: 13 },
-      { en: "ratio", zh: "比率（n.）", week: 13 },
-      { en: "resilient", zh: "有彈性的；能復原的（adj.）", week: 13 },
-      { en: "subsequent", zh: "隨後的（adj.）", week: 13 },
-      { en: "substantial", zh: "大量的；重要的（adj.）", week: 13 },
-      { en: "undermine", zh: "逐漸削弱（v.）", week: 13 },
-      { en: "allocate", zh: "分配（v.）", week: 13 },
-      { en: "articulate", zh: "清楚表達（v.）", week: 13 },
-      { en: "attribute", zh: "歸因於（v.）", week: 13 },
-      { en: "bias", zh: "偏見；成見（n.）", week: 13 },
-      { en: "divine", zh: "神聖的（adj.）", week: 13 },
-      { en: "manifest", zh: "表現；顯示（v.）", week: 13 },
-      { en: "parallel", zh: "平行的；相似的（adj.）", week: 13 },
-      { en: "allergy", zh: "過敏（n.）", week: 14 },
-      { en: "brochure", zh: "手冊（n.）", week: 14 },
-      { en: "manual", zh: "手冊（n.）；手動的（adj.）", week: 14 },
-      { en: "distant", zh: "遙遠的；疏遠的（adj.）", week: 14 },
-      { en: "compulsory", zh: "強制的（adj.）", week: 14 },
-      { en: "blunt", zh: "鈍的；直接了當的（adj.）", week: 14 },
-      { en: "sharp", zh: "銳利的；機智的（adj.）", week: 14 },
-      { en: "compile", zh: "彙整（v.）", week: 14 },
-      { en: "compel", zh: "迫使（v.）", week: 14 },
-      { en: "compelling", zh: "使人信服的（adj.）", week: 14 },
-      { en: "accommodate", zh: "住宿；容納（v.）", week: 14 },
-      { en: "accumulate", zh: "累積（v.）", week: 14 },
-      { en: "means", zh: "方式；財力（n.）", week: 14 },
-      { en: "compromise", zh: "妥協；傷害（n./v.）", week: 14 },
-      { en: "patriot", zh: "愛國者（n.）", week: 14 },
-      { en: "courteous", zh: "有禮貌的（adj.）", week: 14 },
-      { en: "commitment", zh: "投入；承諾（n.）", week: 14 },
-      { en: "initial", zh: "起初的（adj.）", week: 14 },
-      { en: "alternatively", zh: "替代地；或者（adv.）", week: 14 },
-      { en: "radically", zh: "根本地；徹底（adv.）", week: 14 },
-      { en: "anonymous", zh: "匿名的（adj.）", week: 14 },
-      { en: "evident", zh: "顯著的（adj.）", week: 14 },
-      { en: "toil", zh: "辛苦工作（n./v.）", week: 14 },
-      { en: "inherent", zh: "生來就有的（adj.）", week: 14 },
-      { en: "coherent", zh: "前後連貫的（adj.）", week: 14 },
-      { en: "imperial", zh: "帝國的（adj.）", week: 14 },
-      { en: "grant", zh: "給予（v.）", week: 14 },
-      { en: "compensation", zh: "補償（n.）", week: 14 },
-      { en: "cultivate", zh: "耕種；培養（v.）", week: 14 },
-      { en: "descendant", zh: "後代（n.）", week: 14 },
-      { en: "intensive", zh: "密集的（adj.）", week: 14 },
-      { en: "resemble", zh: "長得像（v.）", week: 14 },
-      { en: "outbreak", zh: "爆發（n.）", week: 15 },
-      { en: "isolation", zh: "孤立（n.）", week: 15 },
-      { en: "regulation", zh: "規則；規範（n.）", week: 15 },
-      { en: "enforce", zh: "執行（v.）", week: 15 },
-      { en: "distribute", zh: "分配（v.）", week: 15 },
-      { en: "violate", zh: "違反（v.）", week: 15 },
-      { en: "approach", zh: "方法（n.）；接近（v.）", week: 15 },
-      { en: "competent", zh: "有能力的（adj.）", week: 15 },
-      { en: "privately", zh: "私底下地（adv.）", week: 15 },
-      { en: "illegally", zh: "非法地（adv.；相對：legally 合法地）", week: 15 },
-      { en: "site", zh: "地點（n.）", week: 15 },
-      { en: "ensure", zh: "確保（v.）", week: 15 },
-      { en: "construction", zh: "建築（n.）", week: 15 },
-      { en: "complexity", zh: "複雜性（n.）", week: 15 },
-      { en: "accessibility", zh: "可親近性；可取得性（n.；accessible adj. 可親近的）", week: 15 },
-      { en: "potentiality", zh: "潛力；潛能（n.；potential adj./n.）", week: 15 },
-      { en: "responsibility", zh: "責任（n.）", week: 15 },
-      { en: "luxurious", zh: "豪華的（adj.）", week: 15 },
-      { en: "dilemma", zh: "兩難的困境（n.）", week: 15 },
-      { en: "elevation", zh: "高度，提升（n.；elevator n. 電梯）", week: 15 },
-      { en: "lush", zh: "翠綠的（adj.）", week: 15 },
-      { en: "spectacular", zh: "壯麗的（adj.）", week: 15 },
-      { en: "permanently", zh: "永久地（adv.）", week: 15 },
-      { en: "boost", zh: "提振（v./n.）", week: 15 },
-      { en: "inspire", zh: "鼓舞（v.）", week: 15 },
-      { en: "explode", zh: "爆炸（v.）", week: 15 },
-      { en: "absorb", zh: "全神貫注（v.）", week: 15 },
-      { en: "involve", zh: "牽涉（v.）", week: 15 },
-      { en: "detective", zh: "偵探（n.）", week: 15 },
-      { en: "acquaintance", zh: "熟識之人（n.）", week: 15 },
-      { en: "frightened", zh: "驚嚇的（adj.）", week: 16 },
-      { en: "innocent", zh: "天真的（adj.）", week: 16 },
-      { en: "ruin", zh: "毀壞（v.）", week: 16 },
-      { en: "chronic", zh: "長期的（adj.）", week: 16 },
-      { en: "intact", zh: "未受損傷的（adj.）", week: 16 },
-      { en: "strength", zh: "力氣（n.）", week: 16 },
-      { en: "request", zh: "要求（v.）", week: 16 },
-      { en: "accuse", zh: "控告（v.）", week: 16 },
-      { en: "disguise", zh: "偽裝（n.）", week: 16 },
-      { en: "rescue", zh: "救援（n.）", week: 16 },
-      { en: "decrease", zh: "減少（v.）", week: 16 },
-      { en: "vanish", zh: "消失（v.）", week: 16 },
-      { en: "cautious", zh: "謹慎的（adj.）", week: 16 },
-      { en: "extinct", zh: "絕種的（adj.）", week: 16 },
-      { en: "slaughter", zh: "殺戮（n.）", week: 16 },
-      { en: "exclusive", zh: "獨有的（adj.）", week: 16 },
-      { en: "expand", zh: "擴大（v.）", week: 16 },
-      { en: "estimate", zh: "估算（n.）", week: 16 },
-      { en: "bacteria", zh: "細菌（n.）", week: 16 },
-      { en: "victim", zh: "受害者（n.）", week: 16 },
-      { en: "boom", zh: "繁榮（n.）", week: 16 },
-      { en: "progress", zh: "進步（v.）", week: 16 },
-      { en: "promising", zh: "有前途的（adj.）", week: 16 },
-      { en: "glimpse", zh: "一瞥（n.）", week: 16 },
-      { en: "identify", zh: "識別（v.）", week: 16 },
-      { en: "anonymous", zh: "匿名的（adj.）", week: 16 },
-      { en: "edible", zh: "可食用的（adj.）", week: 16 },
-      { en: "nutrient", zh: "營養物（n.）", week: 16 },
-      { en: "resistant", zh: "抵抗……的（adj.）", week: 16 },
-      { en: "span", zh: "一段時間（n.）", week: 16 },
+      { en: "assist", zh: "協助（v.）", ex: "Friends assist one another with homework.", exzh: "朋友互相協助做功課。", week: 1 },
+      { en: "direction", zh: "方向（n.；複數：指示）", ex: "We walked in the wrong direction.", exzh: "我們走錯方向了。", week: 1 },
+      { en: "symptom", zh: "症狀（n.）", ex: "A cough is a common symptom of a cold.", exzh: "咳嗽是感冒常見的症狀。", week: 1 },
+      { en: "awake", zh: "甦醒（v.）", ex: "Birds awake before sunrise.", exzh: "鳥在日出前甦醒。", week: 1 },
+      { en: "identity", zh: "身分（n.）", ex: "The card shows her identity.", exzh: "這張證件顯示她的身分。", week: 1 },
+      { en: "struggle", zh: "掙扎（n./v.）", ex: "They struggle with the heavy door.", exzh: "他們掙扎著推那扇重門。", week: 1 },
+      { en: "confirm", zh: "確認（v.）", ex: "Please confirm your seat number.", exzh: "請確認你的座位號碼。", week: 1 },
+      { en: "demand", zh: "要求（n./v.）", ex: "Workers demand fair pay.", exzh: "工人要求合理的薪水。", week: 1 },
+      { en: "engage", zh: "使投入（v.）", ex: "Puzzles engage the students.", exzh: "拼圖使學生投入。", week: 1 },
+      { en: "interact", zh: "互動（v.）", ex: "Children interact at recess.", exzh: "孩子在休息時間互動。", week: 1 },
+      { en: "recall", zh: "回憶；撤回（n./v.）", ex: "This song helps me recall that summer.", exzh: "這首歌幫我回憶那個夏天。", week: 1 },
+      { en: "distract", zh: "使分心（v.）", ex: "Phones distract students in class.", exzh: "手機會使學生在課堂上分心。", week: 1 },
+      { en: "approach", zh: "靠近；方法（n./v.）", ex: "Cats approach the bowl slowly.", exzh: "貓慢慢靠近碗。", week: 1 },
+      { en: "conserve", zh: "保育；節約（v.）", ex: "Families conserve water at home.", exzh: "家家戶戶在家裡節約用水。", week: 1 },
+      { en: "recognize", zh: "認出（v.）", ex: "I recognize that song at once.", exzh: "我立刻認出那首歌。", week: 1 },
+      { en: "strengthen", zh: "強化（v.）", ex: "Exercise can strengthen your muscles.", exzh: "運動能強化你的肌肉。", week: 1 },
+      { en: "maintain", zh: "保持（v.）", ex: "Students maintain silence in the library.", exzh: "學生在圖書館保持安靜。", week: 1 },
+      { en: "enhance", zh: "改善（v.）", ex: "Rest can enhance your health.", exzh: "休息能改善你的健康。", week: 1 },
+      { en: "optimistic", zh: "樂觀的（adj.）", ex: "She stays optimistic about the test.", exzh: "她對考試保持樂觀的態度。", week: 1 },
+      { en: "pessimistic", zh: "悲觀的（adj.）", ex: "He feels pessimistic about the rain.", exzh: "他對下雨感到悲觀。", week: 1 },
+      { en: "cautious", zh: "小心的（adj.）", ex: "Be cautious on the icy path.", exzh: "在結冰的路上要小心。", week: 1 },
+      { en: "specific", zh: "明確的（adj.）", ex: "Please give a specific time.", exzh: "請給一個明確的時間。", week: 1 },
+      { en: "passionate", zh: "熱情的（adj.）", ex: "She is passionate about music.", exzh: "她對音樂很熱情。", week: 1 },
+      { en: "critical", zh: "重要的（adj.）", ex: "Water is critical for life.", exzh: "水對生命是重要的。", week: 1 },
+      { en: "impressive", zh: "令人印象深刻的（adj.）", ex: "The mountain view is impressive.", exzh: "山景是令人印象深刻的。", week: 1 },
+      { en: "hesitate", zh: "猶豫（v.）", ex: "Do not hesitate to ask questions.", exzh: "有問題不要猶豫，直接問。", week: 1 },
+      { en: "concern", zh: "顧慮（n./v.）", ex: "Safety is our main concern.", exzh: "安全是我們主要的顧慮。", week: 1 },
+      { en: "feature", zh: "特色（n./v.）", ex: "A lake is the main feature of the park.", exzh: "湖泊是這座公園的主要特色。", week: 1 },
+      { en: "necessity", zh: "必要性；必需品（n.）", ex: "Clean water is a necessity.", exzh: "乾淨的水是必需品。", week: 1 },
+      { en: "spot", zh: "地點（n.）；看到（v.）", ex: "I can spot the bird from here.", exzh: "我從這裡可以看到那隻鳥。", week: 1 },
+      { en: "access", zh: "取得；進入（n.）", ex: "Students have access to these books.", exzh: "學生可以取得這些書。", week: 2 },
+      { en: "device", zh: "裝置（n.）", ex: "This device can tell the time.", exzh: "這個裝置可以報時。", week: 2 },
+      { en: "degree", zh: "程度；文憑（n.）", ex: "The degree of danger is low.", exzh: "危險的程度很低。", week: 2 },
+      { en: "apply", zh: "申請；應用；塗抹（v.）", ex: "Students apply for the club in September.", exzh: "學生在九月申請加入社團。", week: 2 },
+      { en: "capture", zh: "捕獲（v.）", ex: "Traps capture mice in the barn.", exzh: "穀倉裡的陷阱能捕獲老鼠。", week: 2 },
+      { en: "credible", zh: "可信的（adj.）", ex: "The report sounds credible.", exzh: "這份報告聽起來是可信的。", week: 2 },
+      { en: "application", zh: "申請（n.）", ex: "She mailed her application yesterday.", exzh: "她昨天寄出了申請。", week: 2 },
+      { en: "ditch", zh: "拋棄（v.）", ex: "They ditch the broken chairs.", exzh: "他們拋棄壞掉的椅子。", week: 2 },
+      { en: "permit", zh: "允許（v.）", ex: "The rules permit quiet talk.", exzh: "規則允許輕聲說話。", week: 2 },
+      { en: "determine", zh: "決定；判定（v.）", ex: "The score will determine the winner.", exzh: "分數會決定優勝者。", week: 2 },
+      { en: "intention", zh: "意圖（n.）", ex: "His intention is to help.", exzh: "他的意圖是幫忙。", week: 2 },
+      { en: "exception", zh: "例外（n.）", ex: "Everyone came, with one exception.", exzh: "大家都來了，只有一個例外。", week: 2 },
+      { en: "dull", zh: "鈍的；笨的（adj.）", ex: "These old knives are dull.", exzh: "這些舊刀是鈍的。", week: 2 },
+      { en: "scarce", zh: "稀少的（adj.）", ex: "Rain is scarce in this desert.", exzh: "這片沙漠的雨水是稀少的。", week: 2 },
+      { en: "faithful", zh: "忠誠的（adj.）", ex: "The faithful dog waited by the door.", exzh: "那隻忠誠的狗在門口等著。", week: 2 },
+      { en: "hospitable", zh: "好客的（adj.）", ex: "The hospitable hosts poured tea.", exzh: "好客的主人倒了茶。", week: 2 },
+      { en: "expression", zh: "表達（n.）", ex: "Dance is an expression of joy.", exzh: "舞蹈是喜悅的表達。", week: 2 },
+      { en: "appliance", zh: "家電（n.）", ex: "A fan is a useful appliance.", exzh: "風扇是有用的家電。", week: 2 },
+      { en: "formal", zh: "正式的（adj.）", ex: "He wore formal clothes to the wedding.", exzh: "他穿正式的衣服去婚禮。", week: 2 },
+      { en: "classical", zh: "古典的（adj.）", ex: "She plays classical music.", exzh: "她演奏古典的音樂。", week: 2 },
+      { en: "efficient", zh: "有效率的（adj.）", ex: "The new bus is efficient.", exzh: "新公車是有效率的。", week: 2 },
+      { en: "expectation", zh: "期待（n.）", ex: "The movie met our expectation.", exzh: "這部電影達到我們的期待。", week: 2 },
+      { en: "effective", zh: "有效果的（adj.）", ex: "This method is effective.", exzh: "這個方法是有效果的。", week: 2 },
+      { en: "consistent", zh: "始終如一的（adj.）", ex: "Her answers are consistent.", exzh: "她的回答是始終如一的。", week: 2 },
+      { en: "historical", zh: "歷史（相關）的（adj.）", ex: "We read a historical account of the city.", exzh: "我們讀了一篇這座城市的歷史記述。", week: 2 },
+      { en: "boast", zh: "擁有（v.）", ex: "The city boasts three old bridges.", exzh: "這座城市擁有三座古橋。", week: 2 },
+      { en: "content", zh: "內容物（n.）", ex: "The contents of the box include a map.", exzh: "這個盒子的內容物包括一張地圖。", week: 2 },
+      { en: "available", zh: "可取得的（adj.）", ex: "Tickets are available online.", exzh: "門票在網路上是可取得的。", week: 3 },
+      { en: "burden", zh: "重擔（n.）", ex: "The heavy bags are a burden.", exzh: "這些重袋子是個重擔。", week: 3 },
+      { en: "comparison", zh: "比較（n.）", ex: "The comparison of the two plans is fair.", exzh: "這兩個計畫的比較是公平的。", week: 3 },
+      { en: "criminal", zh: "犯人（n.）", ex: "The police caught the criminal.", exzh: "警方抓到了犯人。", week: 3 },
+      { en: "decade", zh: "十年（n.）", ex: "She lived abroad for a decade.", exzh: "她在國外住了十年。", week: 3 },
+      { en: "detail", zh: "細節（n.）", ex: "Please check every detail.", exzh: "請檢查每個細節。", week: 3 },
+      { en: "disappointment", zh: "失望（n.）", ex: "The result is a disappointment.", exzh: "這個結果是個失望。", week: 3 },
+      { en: "drain", zh: "使流出（v.）", ex: "These pipes drain rainwater from the roof.", exzh: "這些管子使屋頂的雨水流出去。", week: 3 },
+      { en: "employee", zh: "員工（n.）", ex: "The new employee starts today.", exzh: "新員工今天開始上班。", week: 3 },
+      { en: "expense", zh: "費用（n.）", ex: "Food is our biggest expense.", exzh: "食物是我們最大的費用。", week: 3 },
+      { en: "extremely", zh: "非常（adv.）", ex: "The soup is extremely hot.", exzh: "這湯非常燙。", week: 3 },
+      { en: "feature", zh: "特色（n.）", ex: "The best feature of the hotel is the garden.", exzh: "這家旅館最好的特色是花園。", week: 3 },
+      { en: "image", zh: "形象（n.）", ex: "The company cares about its image.", exzh: "這家公司在意自己的形象。", week: 3 },
+      { en: "import", zh: "進口（v.）", ex: "Shops import fruit in winter.", exzh: "商店在冬天進口水果。", week: 3 },
+      { en: "impress", zh: "使……印象深刻（v.）", ex: "Bright ideas impress the teacher.", exzh: "好點子使老師印象深刻。", week: 3 },
+      { en: "instead", zh: "取代（adv.）", ex: "We did not drive; we walked instead.", exzh: "我們沒有開車，而是走路。", week: 3 },
+      { en: "occasion", zh: "場合（n.）", ex: "A wedding is a happy occasion.", exzh: "婚禮是快樂的場合。", week: 3 },
+      { en: "opposite", zh: "相反的（adj.）", ex: "They sat on opposite sides of the table.", exzh: "他們坐在桌子相反的兩邊。", week: 3 },
+      { en: "origin", zh: "起源（n.）", ex: "The origin of the story is a folk tale.", exzh: "這個故事的起源是民間故事。", week: 3 },
+      { en: "perform", zh: "演出（v.）", ex: "The students perform a short play.", exzh: "學生演出一齣短劇。", week: 3 },
+      { en: "practical", zh: "實用的（adj.）", ex: "This tool is practical for school.", exzh: "這個工具對上學是實用的。", week: 3 },
+      { en: "prevent", zh: "妨礙（v.）", ex: "Loud noise can prevent students from studying.", exzh: "大聲的噪音會妨礙學生讀書。", week: 3 },
+      { en: "primary", zh: "主要的（adj.）", ex: "Safety is the primary goal.", exzh: "安全是主要的目標。", week: 3 },
+      { en: "process", zh: "處理（v.）", ex: "Clerks process the forms today.", exzh: "職員今天會處理這些表格。", week: 3 },
+      { en: "rate", zh: "比率（n.）", ex: "The success rate is high this year.", exzh: "今年成功的比率很高。", week: 3 },
+      { en: "reduce", zh: "減少（v.）", ex: "We reduce food waste at school.", exzh: "我們在學校減少食物浪費。", week: 3 },
+      { en: "schedule", zh: "預定（v.）", ex: "We schedule the test for Friday.", exzh: "我們把考試預定在星期五。", week: 3 },
+      { en: "shadow", zh: "影子（n.）", ex: "The tree makes a long shadow.", exzh: "樹投下長長的影子。", week: 3 },
+      { en: "sufficient", zh: "足夠的（adj.）", ex: "One bottle is sufficient for the trip.", exzh: "一瓶水對這趟行程是足夠的。", week: 3 },
+      { en: "suggest", zh: "建議（v.）", ex: "Teachers suggest a short break.", exzh: "老師建議休息一下。", week: 3 },
+      { en: "brutal", zh: "暴虐的（adj.）", ex: "The brutal ruler hurt the people.", exzh: "那個暴虐的統治者傷害人民。", week: 4 },
+      { en: "require", zh: "要求；需求（v.）", ex: "These jobs require a clear plan.", exzh: "這些工作要求清楚的計畫。", week: 4 },
+      { en: "wilderness", zh: "野外（n.）", ex: "They camped in the wilderness.", exzh: "他們在野外露營。", week: 4 },
+      { en: "indigenous", zh: "原生的（adj.）", ex: "This tree is indigenous to the island.", exzh: "這種樹是這座島原生的。", week: 4 },
+      { en: "estimate", zh: "估計（v.）", ex: "Experts estimate the cost.", exzh: "專家估計這筆費用。", week: 4 },
+      { en: "inevitably", zh: "無可避免地（adv.）", ex: "Ice inevitably melts in the sun.", exzh: "冰在陽光下無可避免地融化。", week: 4 },
+      { en: "diminish", zh: "降低（v.）", ex: "Rest can diminish the pain.", exzh: "休息能降低疼痛。", week: 4 },
+      { en: "countless", zh: "無數的（adj.）", ex: "The sky has countless stars.", exzh: "天空有無數的星星。", week: 4 },
+      { en: "accompany", zh: "陪伴；伴隨（v.）", ex: "I accompany my sister to school.", exzh: "我陪伴妹妹去上學。", week: 4 },
+      { en: "indicate", zh: "顯示（v.）", ex: "Dark clouds indicate rain.", exzh: "烏雲顯示會下雨。", week: 4 },
+      { en: "merit", zh: "優點；價值（n.）", ex: "The plan has real merit.", exzh: "這個計畫有真正的優點。", week: 4 },
+      { en: "regulation", zh: "規則（n.）", ex: "This regulation keeps the park quiet.", exzh: "這條規則讓公園保持安靜。", week: 4 },
+      { en: "medieval", zh: "中世紀的（adj.）", ex: "The medieval castle stands on the hill.", exzh: "那座中世紀的城堡矗立在山上。", week: 4 },
+      { en: "desperately", zh: "絕望地（adv.）", ex: "They desperately search for water.", exzh: "他們絕望地找水。", week: 4 },
+      { en: "retain", zh: "保留（v.）", ex: "Please retain your ticket.", exzh: "請保留你的票。", week: 4 },
+      { en: "approximately", zh: "大約（adv.）", ex: "The trip takes approximately two hours.", exzh: "這趟路程大約兩小時。", week: 4 },
+      { en: "supplement", zh: "補充（n.）", ex: "Fish oil is a food supplement.", exzh: "魚油是一種營養補充品。", week: 4 },
+      { en: "preventive", zh: "預防的（adj.）", ex: "A preventive visit can find problems early.", exzh: "預防性的檢查能提早發現問題。", week: 4 },
+      { en: "controversial", zh: "具爭議的（adj.）", ex: "The new rule is controversial.", exzh: "新規則是具爭議的。", week: 4 },
+      { en: "swap", zh: "交換（v.）", ex: "We swap seats for the game.", exzh: "我們為了遊戲交換座位。", week: 4 },
+      { en: "awareness", zh: "意識（n.）", ex: "The poster raises awareness of saving water.", exzh: "這張海報提升節約用水的意識。", week: 4 },
+      { en: "vicious", zh: "凶暴的（adj.）", ex: "A vicious dog guards the gate.", exzh: "一隻凶暴的狗看守大門。", week: 4 },
+      { en: "minus", zh: "負的（adj.）", ex: "The temperature is minus five degrees.", exzh: "氣溫是零下五度。", week: 4 },
+      { en: "eccentric", zh: "古怪的（adj.）", ex: "The eccentric painter works at night.", exzh: "那位古怪的畫家在晚上工作。", week: 4 },
+      { en: "relatively", zh: "相對地（adv.）", ex: "This puzzle is relatively easy.", exzh: "這道謎題相對地簡單。", week: 4 },
+      { en: "distinguish", zh: "辨別（v.）", ex: "Children distinguish these two colors.", exzh: "孩子們辨別這兩種顏色。", week: 4 },
+      { en: "prejudice", zh: "偏見（n.）", ex: "Prejudice can hurt a friendship.", exzh: "偏見會傷害友誼。", week: 4 },
+      { en: "discrimination", zh: "歧視（n.）", ex: "The law bans discrimination.", exzh: "法律禁止歧視。", week: 4 },
+      { en: "unpredictable", zh: "不可預測的（adj.）", ex: "Mountain weather is unpredictable.", exzh: "山區天氣是不可預測的。", week: 4 },
+      { en: "composer", zh: "作曲家（n.）", ex: "The composer wrote a quiet song.", exzh: "這位作曲家寫了一首安靜的歌。", week: 5 },
+      { en: "critic", zh: "評論家（n.）", ex: "Critics review the new film.", exzh: "評論家評論這部新電影。", week: 5 },
+      { en: "entertainment", zh: "娛樂（n.）", ex: "The park offers family entertainment.", exzh: "公園提供家庭娛樂。", week: 5 },
+      { en: "investment", zh: "投資（n.）", ex: "Education is a wise investment.", exzh: "教育是明智的投資。", week: 5 },
+      { en: "emphasis", zh: "重視（n.）", ex: "The school places emphasis on reading.", exzh: "學校重視閱讀。", week: 5 },
+      { en: "resident", zh: "居民（n.）", ex: "She is a resident of this town.", exzh: "她是這座城鎮的居民。", week: 5 },
+      { en: "slogan", zh: "口號（n.）", ex: "The slogan is short and clear.", exzh: "這句口號又短又清楚。", week: 5 },
+      { en: "destination", zh: "目的地（n.）", ex: "The station is our destination.", exzh: "車站是我們的目的地。", week: 5 },
+      { en: "nasty", zh: "討厭的（adj.）", ex: "A nasty smell came from the bin.", exzh: "垃圾桶傳來討厭的氣味。", week: 5 },
+      { en: "modify", zh: "更改（v.）", ex: "You can modify the plan.", exzh: "你可以更改計畫。", week: 5 },
+      { en: "procession", zh: "隊伍（n.）", ex: "The procession walked through the square.", exzh: "隊伍穿過廣場。", week: 5 },
+      { en: "disciple", zh: "信徒（n.）", ex: "Disciples follow their teacher.", exzh: "信徒跟隨老師。", week: 5 },
+      { en: "worship", zh: "敬奉（v.）", ex: "They worship at the old temple.", exzh: "他們在古廟敬奉。", week: 5 },
+      { en: "academic", zh: "學術的（adj.）", ex: "She wrote an academic paper.", exzh: "她寫了一篇學術的論文。", week: 5 },
+      { en: "charity", zh: "慈善機構（n.）", ex: "The charity serves free meals.", exzh: "這家慈善機構供應免費餐點。", week: 5 },
+      { en: "vague", zh: "含糊的（adj.）", ex: "His answer is vague.", exzh: "他的回答是含糊的。", week: 5 },
+      { en: "undoubtedly", zh: "毫無疑問地（adv.）", ex: "She is undoubtedly ready.", exzh: "她毫無疑問地準備好了。", week: 5 },
+      { en: "architect", zh: "建築師（n.）", ex: "The architect designed the museum.", exzh: "建築師設計了博物館。", week: 5 },
+      { en: "intelligent", zh: "智能的（adj.）", ex: "Dolphins are intelligent animals.", exzh: "海豚是智能的動物。", week: 5 },
+      { en: "adjust", zh: "調整（v.）", ex: "Please adjust the mirror.", exzh: "請調整鏡子。", week: 5 },
+      { en: "maintenance", zh: "保養（n.）", ex: "The bridge needs regular maintenance.", exzh: "這座橋需要定期保養。", week: 5 },
+      { en: "commit", zh: "犯（錯、罪）；致力於（v.）", ex: "They commit to the community project.", exzh: "他們致力於社區計畫。", week: 5 },
+      { en: "competitor", zh: "參賽者（n.）", ex: "Each competitor gets a number.", exzh: "每位參賽者拿到一個號碼。", week: 5 },
+      { en: "intentionally", zh: "有意地（adv.）", ex: "She intentionally spoke slowly.", exzh: "她有意地說得很慢。", week: 5 },
+      { en: "indignant", zh: "憤怒的（adj.）", ex: "Fans are indignant about the unfair call.", exzh: "球迷對不公平的判決感到憤怒。", week: 5 },
+      { en: "abolish", zh: "廢除（v.）", ex: "Schools abolish the outdated rule.", exzh: "學校廢除過時的規則。", week: 5 },
+      { en: "tendency", zh: "傾向（n.）", ex: "He has a tendency to talk fast.", exzh: "他有說話很快的傾向。", week: 5 },
+      { en: "authority", zh: "當局（n.）", ex: "The local authority repairs the road.", exzh: "當地當局修路。", week: 5 },
+      { en: "inflation", zh: "通貨膨脹（n.）", ex: "Inflation raises the price of bread.", exzh: "通貨膨脹使麵包價格上漲。", week: 5 },
+      { en: "vomit", zh: "嘔吐（v.）", ex: "Bad food can make people vomit.", exzh: "壞掉的食物會讓人嘔吐。", week: 5 },
+      { en: "anxious", zh: "焦慮的（adj.）", ex: "Students feel anxious before exams.", exzh: "學生考前感到焦慮。", week: 6 },
+      { en: "attempt", zh: "試圖（v.）", ex: "We attempt the climb again.", exzh: "我們再次試圖攀登。", week: 6 },
+      { en: "attract", zh: "吸引（v.）", ex: "Flowers attract bees.", exzh: "花會吸引蜜蜂。", week: 6 },
+      { en: "candidate", zh: "候選人（n.）", ex: "She is a candidate for class leader.", exzh: "她是班長候選人。", week: 6 },
+      { en: "commercial", zh: "商業的（adj.）", ex: "This is a commercial building.", exzh: "這是商業的大樓。", week: 6 },
+      { en: "commit", zh: "犯罪（v.）", ex: "Thieves commit crimes.", exzh: "小偷犯罪。", week: 6 },
+      { en: "complain", zh: "抱怨（v.）", ex: "Neighbors complain about the noise.", exzh: "鄰居抱怨噪音。", week: 6 },
+      { en: "consume", zh: "消耗；吃喝（v.）", ex: "These lamps consume little power.", exzh: "這些燈消耗很少電。", week: 6 },
+      { en: "contact", zh: "接觸；聯絡（n.）", ex: "Please leave a contact number.", exzh: "請留下聯絡電話。", week: 6 },
+      { en: "emphasis", zh: "強調（n.）", ex: "The teacher places emphasis on this rule.", exzh: "老師強調這條規則。", week: 6 },
+      { en: "entertainment", zh: "娛樂（n.）", ex: "Music is her favorite entertainment.", exzh: "音樂是她最喜歡的娛樂。", week: 6 },
+      { en: "eventually", zh: "最後（adv.）", ex: "We will eventually find the missing key.", exzh: "我們最後會找到遺失的鑰匙。", week: 6 },
+      { en: "ignorance", zh: "無知（n.）", ex: "Ignorance of the rule caused the mistake.", exzh: "對規則的無知造成了錯誤。", week: 6 },
+      { en: "impulse", zh: "衝動（n.）", ex: "He bought the hat on impulse.", exzh: "他因衝動買了那頂帽子。", week: 6 },
+      { en: "infect", zh: "感染（v.）", ex: "Sick students can infect their classmates.", exzh: "生病的學生可能會感染同學。", week: 6 },
+      { en: "influential", zh: "有影響力的（adj.）", ex: "She is an influential coach.", exzh: "她是有影響力的教練。", week: 6 },
+      { en: "install", zh: "安裝（v.）", ex: "Workers install a new lamp.", exzh: "工人安裝一盞新燈。", week: 6 },
+      { en: "isolate", zh: "隔離（v.）", ex: "Hospitals isolate patients with a fever.", exzh: "醫院隔離發燒的病人。", week: 6 },
+      { en: "luxurious", zh: "奢侈的（adj.）", ex: "They live in a luxurious house.", exzh: "他們住在奢侈的房子裡。", week: 6 },
+      { en: "manufacture", zh: "生產（n.）", ex: "The manufacture of paper uses a lot of water.", exzh: "紙的生產需要很多水。", week: 6 },
+      { en: "mysterious", zh: "神祕的（adj.）", ex: "We heard a mysterious knock.", exzh: "我們聽到神祕的敲門聲。", week: 6 },
+      { en: "occupation", zh: "職業（n.）", ex: "Teaching is her occupation.", exzh: "教書是她的職業。", week: 6 },
+      { en: "originate", zh: "起源（v.）", ex: "These festivals originate in local stories.", exzh: "這些慶典起源於地方故事。", week: 6 },
+      { en: "possess", zh: "擁有（v.）", ex: "Few families possess a piano.", exzh: "很少家庭擁有鋼琴。", week: 6 },
+      { en: "potential", zh: "可能的；潛在的（adj.）", ex: "Thin ice is a potential risk.", exzh: "薄冰是潛在的風險。", week: 6 },
+      { en: "symbolize", zh: "象徵（v.）", ex: "Doves symbolize peace.", exzh: "鴿子象徵和平。", week: 6 },
+      { en: "transform", zh: "轉變（v.）", ex: "Practice can transform a beginner.", exzh: "練習能轉變初學者。", week: 6 },
+      { en: "vehicle", zh: "車輛；交通工具（n.）", ex: "A bus is a public vehicle.", exzh: "公車是公共的交通工具。", week: 6 },
+      { en: "vividly", zh: "生動地（adv.）", ex: "She vividly tells the story.", exzh: "她生動地講這個故事。", week: 6 },
+      { en: "welfare", zh: "福利（n.）", ex: "The school cares about student welfare.", exzh: "學校關心學生福利。", week: 6 },
+      { en: "deprive", zh: "剝奪（v.）", ex: "Do not deprive children of play.", exzh: "不要剝奪孩子玩耍的時間。", week: 7 },
+      { en: "boast", zh: "誇耀（v.）", ex: "He likes to boast about his grades.", exzh: "他喜歡誇耀自己的成績。", week: 7 },
+      { en: "oppression", zh: "壓迫（n.）", ex: "The novel describes oppression.", exzh: "這本小說描寫壓迫。", week: 7 },
+      { en: "reward", zh: "報答；獎賞（v.）", ex: "Teachers reward honest effort.", exzh: "老師獎賞誠實的努力。", week: 7 },
+      { en: "captivity", zh: "囚禁（n.）", ex: "Wild birds suffer in captivity.", exzh: "野鳥在囚禁中很痛苦。", week: 7 },
+      { en: "approach", zh: "接近（v.）", ex: "Visitors approach the gate quietly.", exzh: "訪客安靜地接近大門。", week: 7 },
+      { en: "tolerable", zh: "可忍受的（adj.）", ex: "The headache is tolerable now.", exzh: "頭痛現在是可忍受的。", week: 7 },
+      { en: "ambitious", zh: "有野心的（adj.）", ex: "The ambitious plan needs more time.", exzh: "這個有野心的計畫需要更多時間。", week: 7 },
+      { en: "arise", zh: "出現（v.）", ex: "Questions arise during the lesson.", exzh: "問題在上課時出現。", week: 7 },
+      { en: "confrontation", zh: "對抗；衝突（n.）", ex: "Calm talk avoided a confrontation.", exzh: "冷靜的對話避免了衝突。", week: 7 },
+      { en: "resemble", zh: "像（v.）", ex: "The cloud resembles a boat.", exzh: "那朵雲像一艘船。", week: 7 },
+      { en: "indicate", zh: "指出（v.）", ex: "Signs indicate the exit.", exzh: "標誌指出出口。", week: 7 },
+      { en: "launch", zh: "開啟（v.）", ex: "Teachers launch a book club this week.", exzh: "老師這週開啟一個讀書會。", week: 7 },
+      { en: "encounter", zh: "遇到（v.）", ex: "Hikers encounter strong wind.", exzh: "登山者遇到強風。", week: 7 },
+      { en: "originate", zh: "起源（v.）", ex: "Many rivers originate in these mountains.", exzh: "許多河流起源於這些山。", week: 7 },
+      { en: "journalist", zh: "記者（n.）", ex: "The journalist asked three questions.", exzh: "記者問了三個問題。", week: 7 },
+      { en: "founder", zh: "創辦人（n.）", ex: "She is the founder of the club.", exzh: "她是社團的創辦人。", week: 7 },
+      { en: "iconic", zh: "代表性的（adj.）", ex: "The tower is an iconic landmark.", exzh: "這座塔是代表性的地標。", week: 7 },
+      { en: "standard", zh: "標準（n.）", ex: "Safety is the standard here.", exzh: "安全是這裡的標準。", week: 7 },
+      { en: "offer", zh: "提供（v.）", ex: "Tea shops offer free tea on Monday.", exzh: "茶店星期一提供免費的茶。", week: 7 },
+      { en: "gamble", zh: "賭博（v.）", ex: "He refuses to gamble.", exzh: "他拒絕賭博。", week: 7 },
+      { en: "random", zh: "隨機的（adj.）", ex: "The teacher calls a random name.", exzh: "老師叫到一個隨機的名字。", week: 7 },
+      { en: "various", zh: "各種的（adj.）", ex: "The shop sells various kinds of fruit.", exzh: "商店賣各種水果。", week: 7 },
+      { en: "assistance", zh: "協助（n.）", ex: "Thank you for your assistance.", exzh: "謝謝你的協助。", week: 7 },
+      { en: "fertile", zh: "肥沃的（adj.）", ex: "The fertile field grows rice.", exzh: "肥沃的田地種得出稻米。", week: 7 },
+      { en: "harvest", zh: "豐收（n.）", ex: "Farmers celebrate the harvest.", exzh: "農夫慶祝豐收。", week: 7 },
+      { en: "astonishing", zh: "驚人的（adj.）", ex: "The view from the top is astonishing.", exzh: "從頂上看出去的景色是驚人的。", week: 7 },
+      { en: "distinguish", zh: "區分（v.）", ex: "Learners distinguish the twins by their bags.", exzh: "學習者用袋子區分這對雙胞胎。", week: 7 },
+      { en: "enhance", zh: "加強（v.）", ex: "Daily practice can enhance memory.", exzh: "每天練習能加強記憶。", week: 7 },
+      { en: "privileged", zh: "享有特權的（adj.）", ex: "He comes from a privileged family.", exzh: "他來自享有特權的家庭。", week: 7 },
+      { en: "resource", zh: "資源（n.）", ex: "Water is a precious resource.", exzh: "水是珍貴的資源。", week: 8 },
+      { en: "colony", zh: "殖民地（n.）", ex: "The book tells the history of the colony.", exzh: "這本書講述殖民地的歷史。", week: 8 },
+      { en: "compose", zh: "組成；編曲（v.）", ex: "Five stories compose the book.", exzh: "五個故事組成這本書。", week: 8 },
+      { en: "embrace", zh: "擁抱；欣然接受（v.）", ex: "Friends embrace after a long trip.", exzh: "朋友在長途旅行後擁抱。", week: 8 },
+      { en: "arouse", zh: "激起；引起（v.）", ex: "The news may arouse anger.", exzh: "這則新聞可能激起憤怒。", week: 8 },
+      { en: "intimate", zh: "親密的（adj.）", ex: "They are intimate friends.", exzh: "他們是親密的朋友。", week: 8 },
+      { en: "extreme", zh: "極端的（adj.）；極端（n.）", ex: "They prepared for the extreme cold.", exzh: "他們為極端的寒冷做準備。", week: 8 },
+      { en: "isolate", zh: "使……孤立（v.）", ex: "The snow may isolate the village.", exzh: "大雪可能使村莊孤立。", week: 8 },
+      { en: "operation", zh: "手術；運作（n.）", ex: "The doctor explains the operation.", exzh: "醫生說明這項手術。", week: 8 },
+      { en: "fundamental", zh: "基本的（adj.）", ex: "Respect is fundamental in a team.", exzh: "尊重在團隊裡是基本的。", week: 8 },
+      { en: "adequate", zh: "足夠的（adj.）", ex: "One lamp is adequate for the desk.", exzh: "一盞燈對書桌是足夠的。", week: 8 },
+      { en: "sustain", zh: "維持；承受（v.）", ex: "Bread and rice sustain the hikers.", exzh: "麵包和米飯維持登山者的體力。", week: 8 },
+      { en: "substitute", zh: "代替品（n.）；代替（v.）", ex: "Honey is a substitute for sugar.", exzh: "蜂蜜是糖的代替品。", week: 8 },
+      { en: "conventional", zh: "傳統的（adj.）", ex: "They prefer a conventional wedding.", exzh: "他們偏好傳統的婚禮。", week: 8 },
+      { en: "massively", zh: "巨大地（adv.）", ex: "The cost rose massively.", exzh: "費用大幅上升。", week: 8 },
+      { en: "respectively", zh: "分別地（adv.）", ex: "The two tickets cost thirty and fifty dollars respectively.", exzh: "兩張票分別要三十元和五十元。", week: 8 },
+      { en: "thoroughly", zh: "徹底地（adv.）", ex: "Wash your hands thoroughly.", exzh: "把手徹底地洗乾淨。", week: 8 },
+      { en: "acquisition", zh: "得到；習得（n.）", ex: "Language acquisition takes time.", exzh: "語言的習得需要時間。", week: 8 },
+      { en: "prediction", zh: "預測（n.）", ex: "Her prediction about the score is right.", exzh: "她對分數的預測是對的。", week: 8 },
+      { en: "invention", zh: "發明（n.）", ex: "The wheel is an old invention.", exzh: "輪子是古老的發明。", week: 8 },
+      { en: "destination", zh: "目的地（n.）", ex: "The island is a popular destination.", exzh: "這座島是受歡迎的目的地。", week: 8 },
+      { en: "attach", zh: "附著、附加（v.）", ex: "Please attach a photo to the form.", exzh: "請在表格上附加一張照片。", week: 8 },
+      { en: "connect", zh: "連結（v.）", ex: "New roads connect the two towns.", exzh: "新路連結這兩座城鎮。", week: 8 },
+      { en: "resolve", zh: "下定決心；解決（v.）", ex: "Teams resolve problems together.", exzh: "團隊一起解決問題。", week: 8 },
+      { en: "relate", zh: "相關（v.）", ex: "These facts relate to the case.", exzh: "這些事實與案子相關。", week: 8 },
+      { en: "publish", zh: "出版（v.）", ex: "Small presses publish local stories.", exzh: "小型出版社出版地方故事。", week: 8 },
+      { en: "apparently", zh: "明顯地（adv.）", ex: "He is apparently tired.", exzh: "他明顯地累了。", week: 8 },
+      { en: "distribute", zh: "分發；分配（v.）", ex: "Teachers distribute the worksheets.", exzh: "老師分發講義。", week: 8 },
+      { en: "emphasize", zh: "強調（v.）", ex: "Signs emphasize the danger.", exzh: "標誌強調危險。", week: 8 },
+      { en: "declare", zh: "宣告（v.）", ex: "Judges declare the result at noon.", exzh: "法官中午宣告結果。", week: 8 },
+      { en: "approximately", zh: "大約（adv.）", ex: "Approximately thirty students joined the club.", exzh: "大約三十個學生加入了社團。", week: 8 },
+      { en: "undergo", zh: "經歷（v.）", ex: "Old bridges undergo repairs this year.", exzh: "舊橋今年經歷整修。", week: 8 },
+      { en: "arguably", zh: "可以說是（adv.）", ex: "This is arguably the safest route.", exzh: "這可以說是最安全的路線。", week: 8 },
+      { en: "tolerance", zh: "容忍（n.）", ex: "The group shows tolerance for mistakes.", exzh: "這個團體對錯誤展現容忍。", week: 9 },
+      { en: "impulse", zh: "衝動（n.）", ex: "An impulse made her shout.", exzh: "一股衝動使她叫出來。", week: 9 },
+      { en: "prosperity", zh: "繁榮（n.）", ex: "Peace brings prosperity.", exzh: "和平帶來繁榮。", week: 9 },
+      { en: "insult", zh: "侮辱（n.）", ex: "That rude name was an insult.", exzh: "那個粗魯的稱呼是侮辱。", week: 9 },
+      { en: "garment", zh: "衣服（n.）", ex: "She folded the clean garment.", exzh: "她摺好那件乾淨的衣服。", week: 9 },
+      { en: "urgency", zh: "緊急（n.）", ex: "The message has great urgency.", exzh: "這則訊息非常緊急。", week: 9 },
+      { en: "recognition", zh: "辨識（n.）", ex: "Bird recognition takes practice.", exzh: "辨識鳥類需要練習。", week: 9 },
+      { en: "population", zh: "人口（n.）", ex: "The population of the village is small.", exzh: "這座村莊的人口很少。", week: 9 },
+      { en: "conflict", zh: "衝突（n.）", ex: "The conflict ended after the meeting.", exzh: "衝突在會議後結束。", week: 9 },
+      { en: "civilization", zh: "文明（n.）", ex: "The museum presents an ancient civilization.", exzh: "博物館展示古老的文明。", week: 9 },
+      { en: "approve", zh: "允許，贊同（v.；用法 approve of）", ex: "Her parents approve of the trip.", exzh: "她的父母贊同這趟旅行。", week: 9 },
+      { en: "impose", zh: "強行實施（v.；用法 impose sth. on sb.）", ex: "Cities impose a new tax on plastic bags.", exzh: "城市對塑膠袋強行實施新稅。", week: 9 },
+      { en: "implement", zh: "實施（v.）", ex: "Cities implement the recycling plan.", exzh: "城市實施回收計畫。", week: 9 },
+      { en: "flee", zh: "逃走（v.；flee-fled-fled）", ex: "Villagers flee from the flood.", exzh: "村民從洪水中逃走。", week: 9 },
+      { en: "pioneer", zh: "作為……的先鋒（v.）", ex: "Scientists pioneer the new method.", exzh: "科學家率先採用這個新方法。", week: 9 },
+      { en: "establish", zh: "創立（v.）", ex: "They establish a free clinic.", exzh: "他們創立一間免費診所。", week: 9 },
+      { en: "overlook", zh: "眺望（v.）", ex: "The windows overlook the garden.", exzh: "窗戶俯瞰花園。", week: 9 },
+      { en: "specialize", zh: "專精於（v.；用法 specialize in sth.）", ex: "These shops specialize in tea.", exzh: "這些店專精於茶。", week: 9 },
+      { en: "evolve", zh: "演化（v.）", ex: "Species evolve over a long time.", exzh: "物種經過很長時間演化。", week: 9 },
+      { en: "monitor", zh: "監控（v.）", ex: "Nurses monitor each patient's heart.", exzh: "護理師監控每位病人的心臟。", week: 9 },
+      { en: "trivial", zh: "微不足道的（adj.）", ex: "It was a trivial mistake.", exzh: "那是個微不足道的錯誤。", week: 9 },
+      { en: "excessive", zh: "過量的（adj.）", ex: "Excessive sugar is bad for teeth.", exzh: "過量的糖對牙齒不好。", week: 9 },
+      { en: "vacant", zh: "空的（adj.）", ex: "The seat beside me is vacant.", exzh: "我旁邊的位子是空的。", week: 9 },
+      { en: "profound", zh: "深刻的（adj.）", ex: "The film left a profound lesson.", exzh: "這部電影留下深刻的教訓。", week: 9 },
+      { en: "reckless", zh: "輕率的（adj.）", ex: "Reckless driving is dangerous.", exzh: "輕率的駕駛很危險。", week: 9 },
+      { en: "fertile", zh: "肥沃的（adj.）", ex: "This fertile valley feeds the town.", exzh: "這片肥沃的山谷養活城鎮。", week: 9 },
+      { en: "independent", zh: "獨立的（adj.）", ex: "She is an independent learner.", exzh: "她是獨立的學習者。", week: 9 },
+      { en: "barely", zh: "幾乎不（adv.）", ex: "I barely know the new song.", exzh: "我幾乎不認識這首新歌。", week: 9 },
+      { en: "readily", zh: "便利地，爽快地（adv.；readily available／accessible：隨時都可以取得）", ex: "She readily agreed to help.", exzh: "她爽快地答應幫忙。", week: 9 },
+      { en: "constantly", zh: "不斷地（adv.）", ex: "The clock ticks constantly.", exzh: "時鐘不斷地滴答響。", week: 9 },
+      { en: "awkward", zh: "尷尬的（adj.）", ex: "An awkward silence filled the room.", exzh: "尷尬的沉默充滿房間。", week: 10 },
+      { en: "facilitate", zh: "促進（v.）", ex: "Clear signs facilitate the visit.", exzh: "清楚的指標促進參觀。", week: 10 },
+      { en: "establish", zh: "建立（v.）", ex: "The teams establish trust slowly.", exzh: "團隊慢慢建立信任。", week: 10 },
+      { en: "surroundings", zh: "環境（n.）", ex: "The surroundings of the lake are quiet.", exzh: "湖的環境很安靜。", week: 10 },
+      { en: "reluctant", zh: "不情願的（adj.；be reluctant to）", ex: "He is reluctant to go out.", exzh: "他不情願出門。", week: 10 },
+      { en: "immense", zh: "巨大的（adj.）", ex: "The ocean is immense.", exzh: "海洋是巨大的。", week: 10 },
+      { en: "venture", zh: "冒險（v.）", ex: "They venture into the cave.", exzh: "他們冒險進入洞穴。", week: 10 },
+      { en: "hazard", zh: "危險（n.）", ex: "Thin ice is a hazard.", exzh: "薄冰是一種危險。", week: 10 },
+      { en: "demonstrate", zh: "顯現（v.）", ex: "Experiments demonstrate the idea.", exzh: "實驗顯現這個想法。", week: 10 },
+      { en: "cognitive", zh: "認知的（adj.）", ex: "Sleep supports cognitive growth.", exzh: "睡眠支持認知的發展。", week: 10 },
+      { en: "derive", zh: "起源於（v.）", ex: "Many words derive from Latin.", exzh: "許多單字起源於拉丁文。", week: 10 },
+      { en: "continental", zh: "大陸的（adj.）", ex: "We crossed the continental plain.", exzh: "我們越過大陸的平原。", week: 10 },
+      { en: "accumulate", zh: "積聚（v.）", ex: "Leaves accumulate under the tree.", exzh: "樹葉在樹下積聚。", week: 10 },
+      { en: "concept", zh: "概念（n.）", ex: "Fairness is an important concept.", exzh: "公平是重要的概念。", week: 10 },
+      { en: "accurately", zh: "準確地（adv.）", ex: "Copy the address accurately.", exzh: "準確地抄下地址。", week: 10 },
+      { en: "maximum", zh: "最大的（adj.）", ex: "The maximum load is ten kilos.", exzh: "最大的載重是十公斤。", week: 10 },
+      { en: "particular", zh: "特別的（adj.）", ex: "I have a particular reason.", exzh: "我有一個特別的理由。", week: 10 },
+      { en: "adopt", zh: "採用（v.）", ex: "Schools adopt the new rule.", exzh: "學校採用新規則。", week: 10 },
+      { en: "foster", zh: "培養（v.）", ex: "Teachers foster a love of books.", exzh: "老師培養對書的喜愛。", week: 10 },
+      { en: "distinctive", zh: "獨特的（adj.）", ex: "The bird has a distinctive song.", exzh: "這隻鳥有獨特的歌聲。", week: 10 },
+      { en: "texture", zh: "質地（n.）", ex: "Silk has a soft texture.", exzh: "絲綢有柔軟的質地。", week: 10 },
+      { en: "alternative", zh: "替代品（n.）", ex: "Tea is an alternative to coffee.", exzh: "茶是咖啡的替代品。", week: 10 },
+      { en: "neutral", zh: "中性的（adj.）", ex: "Please keep a neutral tone.", exzh: "請保持中性的語氣。", week: 10 },
+      { en: "consumer", zh: "消費者（n.）", ex: "The consumer reads the label.", exzh: "消費者閱讀標籤。", week: 10 },
+      { en: "workplace", zh: "工作場所（n.）", ex: "The workplace is bright and clean.", exzh: "工作場所明亮又乾淨。", week: 10 },
+      { en: "certified", zh: "認證的（adj.）", ex: "She is a certified nurse.", exzh: "她是認證的護理師。", week: 10 },
+      { en: "deliberately", zh: "故意（adv.）", ex: "They deliberately leave the note.", exzh: "他們故意留下字條。", week: 10 },
+      { en: "innovative", zh: "創新的（adj.）", ex: "The innovative bike is very light.", exzh: "這輛創新的腳踏車非常輕。", week: 10 },
+      { en: "elaborate", zh: "精美的（adj.）", ex: "The cake has an elaborate design.", exzh: "蛋糕有精美的設計。", week: 10 },
+      { en: "broaden", zh: "拓展（v.）", ex: "Travel can broaden your view.", exzh: "旅行能拓展你的視野。", week: 11 },
+      { en: "undoubtedly", zh: "毫無疑問的（adv.）", ex: "This is undoubtedly a hard question.", exzh: "這毫無疑問是一道難題。", week: 11 },
+      { en: "destination", zh: "目的地（n.）", ex: "Home is the final destination.", exzh: "家是最後的目的地。", week: 11 },
+      { en: "initial", zh: "一開始的（adj.）", ex: "My initial idea was too big.", exzh: "我一開始的想法太大。", week: 11 },
+      { en: "substantial", zh: "大（量）的；多的（adj.）", ex: "The storm caused substantial damage.", exzh: "暴風雨造成大量的損害。", week: 11 },
+      { en: "opponent", zh: "對手（n.）", ex: "She respects her opponent.", exzh: "她尊重對手。", week: 11 },
+      { en: "estimate", zh: "估計（v.）", ex: "We estimate the crowd at two hundred.", exzh: "我們估計人群約有兩百人。", week: 11 },
+      { en: "enforcement", zh: "（法律的）執行（n.）", ex: "Strict enforcement of the speed limit keeps the street safe.", exzh: "嚴格執行速限讓街道保持安全。", week: 11 },
+      { en: "architecture", zh: "建築（物）（n.）", ex: "The architecture of the temple is famous.", exzh: "這座廟的建築很有名。", week: 11 },
+      { en: "compromise", zh: "妥協（v.）", ex: "Both sides compromise at last.", exzh: "雙方最後妥協。", week: 11 },
+      { en: "measurement", zh: "測量（n.）", ex: "The measurement of the desk is done.", exzh: "桌子的測量做完了。", week: 11 },
+      { en: "astronaut", zh: "太空人（n.）", ex: "The astronaut floats in the station.", exzh: "太空人在太空站裡飄浮。", week: 11 },
+      { en: "inspirational", zh: "具啟發性的；令人興奮的（adj.）", ex: "Her talk was inspirational.", exzh: "她的演講是具啟發性的。", week: 11 },
+      { en: "conserve", zh: "保護；保有（v.）", ex: "These laws conserve old forests.", exzh: "這些法律保護老森林。", week: 11 },
+      { en: "elaborate", zh: "精緻的；複雜的（adj.）", ex: "The clock has an elaborate face.", exzh: "時鐘有精緻的鐘面。", week: 11 },
+      { en: "depict", zh: "描寫（v.）", ex: "The painting depicts a quiet harbor.", exzh: "這幅畫描寫安靜的港口。", week: 11 },
+      { en: "inevitable", zh: "無可避免的（adj.）", ex: "Some change is inevitable.", exzh: "有些改變是無可避免的。", week: 11 },
+      { en: "permanent", zh: "永久的（adj.）", ex: "The ink left a permanent mark.", exzh: "墨水留下永久的痕跡。", week: 11 },
+      { en: "advocate", zh: "倡導者（n.）", ex: "She is an advocate of school gardens.", exzh: "她是校園菜園的倡導者。", week: 11 },
+      { en: "merchandise", zh: "商品（n.）", ex: "The store locked its merchandise.", exzh: "商店鎖好商品。", week: 11 },
+      { en: "eliminate", zh: "消除；淘汰（v.）", ex: "We eliminate unnecessary steps.", exzh: "我們消除不必要的步驟。", week: 11 },
+      { en: "inaccurate", zh: "不準確的（adj.）", ex: "The old map is inaccurate.", exzh: "舊地圖是不準確的。", week: 11 },
+      { en: "regulation", zh: "規則；調節（n.）", ex: "The new regulation limits noise.", exzh: "新規則限制噪音。", week: 11 },
+      { en: "civilization", zh: "文明（n.）", ex: "Rivers shaped this civilization.", exzh: "河流塑造了這個文明。", week: 11 },
+      { en: "heritage", zh: "遺產（n.）", ex: "These songs are our heritage.", exzh: "這些歌是我們的遺產。", week: 11 },
+      { en: "slaughter", zh: "宰殺（v.）", ex: "The farm does not slaughter calves.", exzh: "這座農場不宰殺小牛。", week: 11 },
+      { en: "abstract", zh: "抽象的（adj.）", ex: "Hope is an abstract idea.", exzh: "希望是抽象的概念。", week: 11 },
+      { en: "composition", zh: "作文；作曲；組成；構圖（n.）", ex: "She wrote a short composition.", exzh: "她寫了一篇短作文。", week: 11 },
+      { en: "documentary", zh: "紀錄片（n.）", ex: "We watched a documentary about rivers.", exzh: "我們看了一部關於河流的紀錄片。", week: 11 },
+      { en: "reluctant", zh: "不情願的（adj.）", ex: "She is reluctant to leave early.", exzh: "她不情願提早離開。", week: 11 },
+      { en: "separation", zh: "分離；分開（n.）", ex: "The separation of the two groups was clear.", exzh: "兩組的分離很清楚。", week: 12 },
+      { en: "separate", zh: "分開（v./n.）", ex: "Please separate glass from paper.", exzh: "請把玻璃和紙分開。", week: 12 },
+      { en: "instantly", zh: "立即地（adv.）", ex: "The alarm stops instantly.", exzh: "警報立即地停止。", week: 12 },
+      { en: "instance", zh: "例子（n.）", ex: "This flood is an instance of the risk.", exzh: "這次洪水是這個風險的一個例子。", week: 12 },
+      { en: "insistence", zh: "堅持（n.）", ex: "His insistence on fairness helps us.", exzh: "他對公平的堅持幫助了我們。", week: 12 },
+      { en: "(in)sincere", zh: "（不）真誠的（adj.）", ex: "Sincere thanks help, and an insincere smile does not.", exzh: "真誠的道謝有幫助，不真誠的微笑則沒有。", week: 12 },
+      { en: "criterion", zh: "標準（n.；複數 criteria）", ex: "Clarity is one criterion for a good answer.", exzh: "清楚是好答案的一項標準。", week: 12 },
+      { en: "(in)adequate", zh: "（不）足夠的（adj.）", ex: "An adequate lunch is enough, but an inadequate lunch is not.", exzh: "足夠的午餐才夠，不足夠的午餐則不夠。", week: 12 },
+      { en: "highlight", zh: "強調；凸顯（v.）", ex: "Reports highlight the main risk.", exzh: "報告強調主要風險。", week: 12 },
+      { en: "simplicity", zh: "簡單；樸素（n.）", ex: "The simplicity of the room feels calm.", exzh: "房間的簡單讓人平靜。", week: 12 },
+      { en: "diversity", zh: "多樣性（n.）", ex: "The garden shows the diversity of flowers.", exzh: "花園展現花的多樣性。", week: 12 },
+      { en: "diverse", zh: "多樣的（adj.）", ex: "The class has diverse hobbies.", exzh: "這個班有多樣的嗜好。", week: 12 },
+      { en: "diversify", zh: "使……多樣化（v.）", ex: "Farms diversify their crops.", exzh: "農場使作物多樣化。", week: 12 },
+      { en: "reliance", zh: "依賴（n.）", ex: "Reliance on one road is risky.", exzh: "依賴單一條路是有風險的。", week: 12 },
+      { en: "dependence", zh: "依賴（n.）", ex: "His dependence on the map is clear.", exzh: "他對地圖的依賴很明顯。", week: 12 },
+      { en: "confession", zh: "自白（n.）", ex: "His confession surprised his friends.", exzh: "他的自白讓朋友驚訝。", week: 12 },
+      { en: "preference", zh: "偏好（n.）", ex: "My preference is tea.", exzh: "我比較喜歡茶。", week: 12 },
+      { en: "scarce", zh: "稀少的（adj.）", ex: "Clean water is scarce on the island.", exzh: "島上的乾淨水是稀少的。", week: 12 },
+      { en: "scarcity", zh: "缺乏（n.）", ex: "The scarcity of rain hurt the rice.", exzh: "雨水不足傷害了稻作。", week: 12 },
+      { en: "atmosphere", zh: "大氣；氣氛（n.）", ex: "The cafe has a warm atmosphere.", exzh: "咖啡店有溫暖的氣氛。", week: 12 },
+      { en: "substance", zh: "物質（n.）", ex: "Salt is a common substance.", exzh: "鹽是常見的物質。", week: 12 },
+      { en: "condense", zh: "凝結（v.）", ex: "Steam will condense on the cold window.", exzh: "水蒸氣會在冷窗戶上凝結。", week: 12 },
+      { en: "feasible", zh: "可行的（adj.）", ex: "The schedule is feasible.", exzh: "這個時程是可行的。", week: 12 },
+      { en: "sustainable", zh: "永續的（adj.）", ex: "We need sustainable use of forests.", exzh: "我們需要永續地使用森林。", week: 12 },
+      { en: "interpret", zh: "解釋；口譯（v.）", ex: "Teachers interpret the poem for us.", exzh: "老師為我們解釋這首詩。", week: 12 },
+      { en: "extravagant", zh: "誇張的；奢侈的（adj.）", ex: "The extravagant gift cost too much.", exzh: "這份奢侈的禮物太貴了。", week: 12 },
+      { en: "excessive", zh: "過度的（adj.）", ex: "Excessive noise hurts the ears.", exzh: "過度的噪音傷耳朵。", week: 12 },
+      { en: "literal", zh: "字面上的（adj.）", ex: "The literal sense of the word is simple.", exzh: "這個字字面上的意思很簡單。", week: 12 },
+      { en: "literary", zh: "文學的（adj.）", ex: "She joined the literary club.", exzh: "她加入文學的社團。", week: 12 },
+      { en: "literate", zh: "識字的（adj.）", ex: "These classes help people stay literate.", exzh: "這些課程幫助人們保持識字。", week: 12 },
+      { en: "subtle", zh: "微妙的（adj.）", ex: "There is a subtle difference in color.", exzh: "顏色有微妙的差別。", week: 12 },
+      { en: "resilience", zh: "韌性；復原力（n.）", ex: "Her resilience helped her try again.", exzh: "她的韌性讓她再試一次。", week: 12 },
+      { en: "resilient", zh: "有韌性的（adj.）", ex: "A resilient team tries again.", exzh: "有韌性的團隊會再試一次。", week: 12 },
+      { en: "vigorous", zh: "強健的（adj.）", ex: "The vigorous runner leads the race.", exzh: "那位強健的跑者領先。", week: 12 },
+      { en: "suppress", zh: "抑制（v.）", ex: "They suppress a laugh during the talk.", exzh: "他們在談話時抑制笑意。", week: 12 },
+      { en: "vertical", zh: "垂直的（adj.）", ex: "Students draw a vertical line.", exzh: "學生畫一條垂直的線。", week: 12 },
+      { en: "horizontal", zh: "水平的（adj.）", ex: "The floor is horizontal.", exzh: "地板是水平的。", week: 12 },
+      { en: "drain", zh: "消耗；使流失（v.）", ex: "Long hikes drain our energy.", exzh: "長途健行會消耗我們的體力。", week: 12 },
+      { en: "disturb", zh: "干擾；擾亂（v.）", ex: "Loud trucks disturb the class.", exzh: "大聲的卡車干擾課堂。", week: 12 },
+      { en: "confine", zh: "限制；侷限（v.）", ex: "Please confine your answer to one sentence.", exzh: "請把答案限制在一句話。", week: 12 },
+      { en: "authentic", zh: "真實的；道地的（adj.）", ex: "This shop sells authentic local tea.", exzh: "這家店賣道地的本地茶。", week: 13 },
+      { en: "civil", zh: "有禮貌的；人民的（adj.）", ex: "Please stay civil during the debate.", exzh: "辯論時請保持有禮貌。", week: 13 },
+      { en: "compose", zh: "構成；作曲（v.）", ex: "She can compose simple songs.", exzh: "她能作曲，寫出簡單的歌。", week: 13 },
+      { en: "concrete", zh: "具體的（adj.）", ex: "Teachers give a concrete example.", exzh: "老師舉出具體的例子。", week: 13 },
+      { en: "confront", zh: "面對（v.）", ex: "We confront the problem together.", exzh: "我們一起面對問題。", week: 13 },
+      { en: "conserve", zh: "保育；節約（v.）", ex: "Parks conserve rare birds.", exzh: "公園保育稀有的鳥。", week: 13 },
+      { en: "compel", zh: "強迫；迫使（v.）", ex: "Storms compel people to stay inside.", exzh: "暴風雨強迫人們留在室內。", week: 13 },
+      { en: "discarded", zh: "被丟棄的（adj.）", ex: "He reused a discarded bottle.", exzh: "他再利用一個被丟棄的瓶子。", week: 13 },
+      { en: "dignity", zh: "尊嚴（n.）", ex: "Every person has dignity.", exzh: "每個人都有尊嚴。", week: 13 },
+      { en: "durable", zh: "耐用的（adj.）", ex: "These shoes are durable.", exzh: "這些鞋子是耐用的。", week: 13 },
+      { en: "empathy", zh: "同理心（n.）", ex: "Empathy helps friends understand each other.", exzh: "同理心幫助朋友互相了解。", week: 13 },
+      { en: "execute", zh: "執行（v.）", ex: "Teams execute the plan on Monday.", exzh: "團隊星期一執行計畫。", week: 13 },
+      { en: "flattering", zh: "討好的；奉承的（adj.）", ex: "His flattering words sounded empty.", exzh: "他討好的話聽起來空洞。", week: 13 },
+      { en: "genuine", zh: "真誠的（adj.）", ex: "She gave a genuine apology.", exzh: "她給了真誠的道歉。", week: 13 },
+      { en: "hygiene", zh: "（個人）衛生（n.）", ex: "Personal hygiene includes clean hands.", exzh: "個人衛生包括把手洗乾淨。", week: 13 },
+      { en: "sanitation", zh: "（環境）衛生（n.）", ex: "The camp improved its sanitation.", exzh: "營地改善了環境衛生。", week: 13 },
+      { en: "integrate", zh: "融合；整合（v.）", ex: "Courses integrate art and science.", exzh: "課程融合藝術與科學。", week: 13 },
+      { en: "integrity", zh: "誠信（n.）", ex: "Integrity matters more than a prize.", exzh: "誠信比獎品更重要。", week: 13 },
+      { en: "manual", zh: "手工的（adj.）；手冊（n.）", ex: "Manual work built this stone wall.", exzh: "手工的勞動築成這道石牆。", week: 13 },
+      { en: "marginalized", zh: "邊緣化的（adj.）", ex: "The club welcomes marginalized students.", exzh: "社團歡迎邊緣化的學生。", week: 13 },
+      { en: "migrant", zh: "移工；移民（n.）", ex: "The migrant worker sends money home.", exzh: "這位移工寄錢回家。", week: 13 },
+      { en: "notion", zh: "觀念（n.）", ex: "The notion of fairness guides the rule.", exzh: "公平的觀念引導這條規則。", week: 13 },
+      { en: "prejudice", zh: "偏見（n.）", ex: "We should not hold prejudice against others.", exzh: "我們不該對別人抱持偏見。", week: 13 },
+      { en: "psychological", zh: "心理的（adj.）", ex: "Stress can cause psychological pain.", exzh: "壓力可能造成心理的痛苦。", week: 13 },
+      { en: "ratio", zh: "比率（n.）", ex: "The ratio of boys to girls is one to one.", exzh: "男生和女生的比例是一比一。", week: 13 },
+      { en: "resilient", zh: "有彈性的；能復原的（adj.）", ex: "This rubber is resilient.", exzh: "這種橡膠是有彈性的。", week: 13 },
+      { en: "subsequent", zh: "隨後的（adj.）", ex: "Subsequent tests were easier.", exzh: "隨後的測驗比較簡單。", week: 13 },
+      { en: "substantial", zh: "大量的；重要的（adj.）", ex: "She made a substantial change to the plan.", exzh: "她對計畫做了重要的改變。", week: 13 },
+      { en: "undermine", zh: "逐漸削弱（v.）", ex: "Rumors undermine trust.", exzh: "謠言會逐漸削弱信任。", week: 13 },
+      { en: "allocate", zh: "分配（v.）", ex: "Schools allocate more time for reading.", exzh: "學校分配更多時間閱讀。", week: 13 },
+      { en: "articulate", zh: "清楚表達（v.）", ex: "She can articulate her idea clearly.", exzh: "她能清楚表達自己的想法。", week: 13 },
+      { en: "attribute", zh: "歸因於（v.）", ex: "Coaches attribute the win to practice.", exzh: "教練把勝利歸因於練習。", week: 13 },
+      { en: "bias", zh: "偏見；成見（n.）", ex: "The judge avoids bias.", exzh: "法官避免偏見。", week: 13 },
+      { en: "divine", zh: "神聖的（adj.）", ex: "The old temple feels divine.", exzh: "古廟給人神聖的感覺。", week: 13 },
+      { en: "manifest", zh: "表現；顯示（v.）", ex: "Stress can manifest as a headache.", exzh: "壓力可能表現為頭痛。", week: 13 },
+      { en: "parallel", zh: "平行的；相似的（adj.）", ex: "These two lines are parallel.", exzh: "這兩條線是平行的。", week: 13 },
+      { en: "allergy", zh: "過敏（n.）", ex: "She has an allergy to peanuts.", exzh: "她對花生過敏。", week: 14 },
+      { en: "brochure", zh: "手冊（n.）", ex: "The brochure lists the ticket prices.", exzh: "這本手冊列出票價。", week: 14 },
+      { en: "manual", zh: "手冊（n.）；手動的（adj.）", ex: "Read the manual before you begin.", exzh: "開始前先讀手冊。", week: 14 },
+      { en: "distant", zh: "遙遠的；疏遠的（adj.）", ex: "The mountains look distant today.", exzh: "今天山看起來很遙遠。", week: 14 },
+      { en: "compulsory", zh: "強制的（adj.）", ex: "Math is a compulsory subject.", exzh: "數學是強制的科目。", week: 14 },
+      { en: "blunt", zh: "鈍的；直接了當的（adj.）", ex: "She gave a blunt answer.", exzh: "她給了直接了當的回答。", week: 14 },
+      { en: "sharp", zh: "銳利的；機智的（adj.）", ex: "This knife is sharp.", exzh: "這把刀是銳利的。", week: 14 },
+      { en: "compile", zh: "彙整（v.）", ex: "Please compile the names into one list.", exzh: "請把名字彙整成一份名單。", week: 14 },
+      { en: "compel", zh: "迫使（v.）", ex: "The rules compel drivers to stop.", exzh: "規則迫使駕駛停車。", week: 14 },
+      { en: "compelling", zh: "使人信服的（adj.）", ex: "She gave a compelling reason.", exzh: "她給了一個使人信服的理由。", week: 14 },
+      { en: "accommodate", zh: "住宿；容納（v.）", ex: "These hotels accommodate one hundred guests.", exzh: "這些旅館能容納一百位客人。", week: 14 },
+      { en: "accumulate", zh: "累積（v.）", ex: "Small savings accumulate over time.", exzh: "小額存款會隨著時間累積。", week: 14 },
+      { en: "means", zh: "方式；財力（n.）", ex: "Walking is a healthy means of travel.", exzh: "走路是健康的旅行方式。", week: 14 },
+      { en: "compromise", zh: "妥協；傷害（n./v.）", ex: "Poor sleep can compromise your health.", exzh: "睡眠不足會傷害健康。", week: 14 },
+      { en: "patriot", zh: "愛國者（n.）", ex: "The patriot served the country.", exzh: "那位愛國者為國家付出。", week: 14 },
+      { en: "courteous", zh: "有禮貌的（adj.）", ex: "A courteous guest says thank you.", exzh: "有禮貌的客人會說謝謝。", week: 14 },
+      { en: "commitment", zh: "投入；承諾（n.）", ex: "Her commitment to practice is strong.", exzh: "她對練習的投入很強。", week: 14 },
+      { en: "initial", zh: "起初的（adj.）", ex: "The initial result looks good.", exzh: "起初的結果看起來不錯。", week: 14 },
+      { en: "alternatively", zh: "替代地；或者（adv.）", ex: "We can walk, or alternatively take the bus.", exzh: "我們可以走路，或者改搭公車。", week: 14 },
+      { en: "radically", zh: "根本地；徹底（adv.）", ex: "New rules radically change the timetable.", exzh: "新規則徹底改變時間表。", week: 14 },
+      { en: "anonymous", zh: "匿名的（adj.）", ex: "He sent an anonymous note.", exzh: "他寄了一張匿名的字條。", week: 14 },
+      { en: "evident", zh: "顯著的（adj.）", ex: "Her progress is evident.", exzh: "她的進步是顯著的。", week: 14 },
+      { en: "toil", zh: "辛苦工作（n./v.）", ex: "Field work is hard toil.", exzh: "田裡的勞動是辛苦工作。", week: 14 },
+      { en: "inherent", zh: "生來就有的（adj.）", ex: "The danger is inherent in this sport.", exzh: "危險是這項運動生來就有的。", week: 14 },
+      { en: "coherent", zh: "前後連貫的（adj.）", ex: "Please give a coherent answer.", exzh: "請給前後連貫的回答。", week: 14 },
+      { en: "imperial", zh: "帝國的（adj.）", ex: "The imperial palace is huge.", exzh: "帝國的宮殿非常大。", week: 14 },
+      { en: "grant", zh: "給予（v.）", ex: "Schools grant scholarships each year.", exzh: "學校每年給予獎學金。", week: 14 },
+      { en: "compensation", zh: "補償（n.）", ex: "He received compensation for the broken bike.", exzh: "他因壞掉的腳踏車得到補償。", week: 14 },
+      { en: "cultivate", zh: "耕種；培養（v.）", ex: "Farmers cultivate rice in this valley.", exzh: "農夫在這山谷耕種稻米。", week: 14 },
+      { en: "descendant", zh: "後代（n.）", ex: "She is a descendant of the poet.", exzh: "她是那位詩人的後代。", week: 14 },
+      { en: "intensive", zh: "密集的（adj.）", ex: "They take an intensive English course.", exzh: "他們上密集的英文課。", week: 14 },
+      { en: "resemble", zh: "長得像（v.）", ex: "The son resembles his father.", exzh: "兒子長得像父親。", week: 14 },
+      { en: "outbreak", zh: "爆發（n.）", ex: "The school reported an outbreak of flu.", exzh: "學校通報流感爆發。", week: 15 },
+      { en: "isolation", zh: "孤立（n.）", ex: "The farm sat in isolation after the snow.", exzh: "下雪後，農場變得與外界隔絕。", week: 15 },
+      { en: "regulation", zh: "規則；規範（n.）", ex: "The safety regulation is clear.", exzh: "這條安全規範很清楚。", week: 15 },
+      { en: "enforce", zh: "執行（v.）", ex: "Officers enforce the speed limit.", exzh: "警員執行速限。", week: 15 },
+      { en: "distribute", zh: "分配（v.）", ex: "Volunteers distribute the food.", exzh: "志工分配食物。", week: 15 },
+      { en: "violate", zh: "違反（v.）", ex: "Drivers must not violate the rule.", exzh: "駕駛不可違反規定。", week: 15 },
+      { en: "approach", zh: "方法（n.）；接近（v.）", ex: "This approach saves both time and money.", exzh: "這個方法又省時又省錢。", week: 15 },
+      { en: "competent", zh: "有能力的（adj.）", ex: "She is a competent guide.", exzh: "她是有能力的嚮導。", week: 15 },
+      { en: "privately", zh: "私底下地（adv.）", ex: "They privately discuss the plan.", exzh: "他們私底下討論計畫。", week: 15 },
+      { en: "illegally", zh: "非法地（adv.；相對：legally 合法地）", ex: "The company dumped waste illegally.", exzh: "那家公司非法傾倒廢棄物。", week: 15 },
+      { en: "site", zh: "地點（n.）", ex: "This site is perfect for a picnic.", exzh: "這個地點很適合野餐。", week: 15 },
+      { en: "ensure", zh: "確保（v.）", ex: "Please ensure the windows are shut.", exzh: "請確保窗戶關上。", week: 15 },
+      { en: "construction", zh: "建築（n.）", ex: "The construction of the hall took a year.", exzh: "大廳的建築花了一年。", week: 15 },
+      { en: "complexity", zh: "複雜性（n.）", ex: "The complexity of the puzzle surprises us.", exzh: "這個謎題的複雜性讓我們驚訝。", week: 15 },
+      { en: "accessibility", zh: "可親近性；可取得性（n.；accessible adj. 可親近的）", ex: "The accessibility of the park improved.", exzh: "公園變得更容易親近了。", week: 15 },
+      { en: "potentiality", zh: "潛力；潛能（n.；potential adj./n.）", ex: "The land has potentiality for a garden.", exzh: "這塊地有成為花園的潛力。", week: 15 },
+      { en: "responsibility", zh: "責任（n.）", ex: "Safety is everyone's responsibility.", exzh: "安全是每個人的責任。", week: 15 },
+      { en: "luxurious", zh: "豪華的（adj.）", ex: "The hotel has a luxurious lobby.", exzh: "旅館有豪華的大廳。", week: 15 },
+      { en: "dilemma", zh: "兩難的困境（n.）", ex: "He faced a dilemma about the two offers.", exzh: "他面對兩個邀請，陷入兩難。", week: 15 },
+      { en: "elevation", zh: "高度，提升（n.；elevator n. 電梯）", ex: "The elevation of the pass is high.", exzh: "這座山口的高度很高。", week: 15 },
+      { en: "lush", zh: "翠綠的（adj.）", ex: "The lush hills stay green all year.", exzh: "翠綠的山丘整年保持綠意。", week: 15 },
+      { en: "spectacular", zh: "壯麗的（adj.）", ex: "The waterfall is spectacular.", exzh: "瀑布是壯麗的。", week: 15 },
+      { en: "permanently", zh: "永久地（adv.）", ex: "The dye permanently changed the cloth.", exzh: "染料永久地改變了布料。", week: 15 },
+      { en: "boost", zh: "提振（v./n.）", ex: "Kind words boost her confidence.", exzh: "善意的話提振她的信心。", week: 15 },
+      { en: "inspire", zh: "鼓舞（v.）", ex: "The coach can inspire the team.", exzh: "教練能鼓舞團隊。", week: 15 },
+      { en: "explode", zh: "爆炸（v.）", ex: "Fireworks explode in the night sky.", exzh: "煙火在夜空爆炸。", week: 15 },
+      { en: "absorb", zh: "全神貫注（v.）", ex: "These stories absorb readers for hours.", exzh: "這些故事讓讀者全神貫注好幾個小時。", week: 15 },
+      { en: "involve", zh: "牽涉（v.）", ex: "The job may involve weekend work.", exzh: "這份工作可能牽涉週末的工作。", week: 15 },
+      { en: "detective", zh: "偵探（n.）", ex: "The detective solved the mystery.", exzh: "偵探解開了謎團。", week: 15 },
+      { en: "acquaintance", zh: "熟識之人（n.）", ex: "She is an acquaintance from music class.", exzh: "她是音樂課上的熟識之人。", week: 15 },
+      { en: "frightened", zh: "驚嚇的（adj.）", ex: "The frightened puppy hid under the bed.", exzh: "受到驚嚇的小狗躲在床下。", week: 16 },
+      { en: "innocent", zh: "天真的（adj.）", ex: "The innocent child believed the magic trick.", exzh: "天真的孩子相信那個魔術。", week: 16 },
+      { en: "ruin", zh: "毀壞（v.）", ex: "Heavy rain can ruin the paintings.", exzh: "大雨可能毀壞這些畫。", week: 16 },
+      { en: "chronic", zh: "長期的（adj.）", ex: "He has chronic knee pain.", exzh: "他有長期的膝蓋痛。", week: 16 },
+      { en: "intact", zh: "未受損傷的（adj.）", ex: "The old bowl is still intact.", exzh: "舊碗仍然是未受損傷的。", week: 16 },
+      { en: "strength", zh: "力氣（n.）", ex: "She lifted the box with all her strength.", exzh: "她用盡力氣抬起箱子。", week: 16 },
+      { en: "request", zh: "要求（v.）", ex: "Students request more reading time.", exzh: "學生要求更多閱讀時間。", week: 16 },
+      { en: "accuse", zh: "控告（v.）", ex: "They accuse him of taking the book.", exzh: "他們控告他拿走書。", week: 16 },
+      { en: "disguise", zh: "偽裝（n.）", ex: "The hat was only a disguise.", exzh: "那頂帽子只是偽裝。", week: 16 },
+      { en: "rescue", zh: "救援（n.）", ex: "The rescue of the hiker took an hour.", exzh: "救援那位登山者花了一小時。", week: 16 },
+      { en: "decrease", zh: "減少（v.）", ex: "Prices decrease after the holiday.", exzh: "價格在假日後減少。", week: 16 },
+      { en: "vanish", zh: "消失（v.）", ex: "Morning fog will vanish by noon.", exzh: "晨霧會在中午消失。", week: 16 },
+      { en: "cautious", zh: "謹慎的（adj.）", ex: "Be cautious with the lab tools.", exzh: "使用實驗工具要謹慎。", week: 16 },
+      { en: "extinct", zh: "絕種的（adj.）", ex: "This bird is extinct.", exzh: "這種鳥是絕種的。", week: 16 },
+      { en: "slaughter", zh: "殺戮（n.）", ex: "The report condemns the slaughter of whales.", exzh: "報導譴責對鯨魚的殺戮。", week: 16 },
+      { en: "exclusive", zh: "獨有的（adj.）", ex: "The lounge is exclusive to members.", exzh: "這間休息室是會員獨有的。", week: 16 },
+      { en: "expand", zh: "擴大（v.）", ex: "Libraries expand their reading hours.", exzh: "圖書館擴大閱讀時間。", week: 16 },
+      { en: "estimate", zh: "估算（n.）", ex: "The estimate for the repair is high.", exzh: "修理的估算很高。", week: 16 },
+      { en: "bacteria", zh: "細菌（n.）", ex: "Bacteria grow quickly in warm milk.", exzh: "細菌在溫牛奶裡長得很快。", week: 16 },
+      { en: "victim", zh: "受害者（n.）", ex: "The victim asked for help.", exzh: "受害者求救。", week: 16 },
+      { en: "boom", zh: "繁榮（n.）", ex: "The town saw a boom in tourism.", exzh: "這個小鎮的觀光業蓬勃發展。", week: 16 },
+      { en: "progress", zh: "進步（v.）", ex: "Students progress with daily practice.", exzh: "學生靠每天練習而進步。", week: 16 },
+      { en: "promising", zh: "有前途的（adj.）", ex: "She is a promising violinist.", exzh: "她是有前途的小提琴手。", week: 16 },
+      { en: "glimpse", zh: "一瞥（n.）", ex: "From the train I got a glimpse of the sea.", exzh: "我從火車上對大海投以一瞥。", week: 16 },
+      { en: "identify", zh: "識別（v.）", ex: "Students identify the tree by its leaves.", exzh: "學生靠葉子識別這棵樹。", week: 16 },
+      { en: "anonymous", zh: "匿名的（adj.）", ex: "The gift came from an anonymous donor.", exzh: "禮物來自一位匿名的捐贈者。", week: 16 },
+      { en: "edible", zh: "可食用的（adj.）", ex: "These berries are edible.", exzh: "這些莓果是可食用的。", week: 16 },
+      { en: "nutrient", zh: "營養物（n.）", ex: "Protein is an important nutrient.", exzh: "蛋白質是重要的營養物。", week: 16 },
+      { en: "resistant", zh: "抵抗……的（adj.）", ex: "This paint is resistant to water.", exzh: "這種油漆能抵抗水。", week: 16 },
+      { en: "span", zh: "一段時間（n.）", ex: "The course covers a span of ten weeks.", exzh: "這門課為期十週。", week: 16 },
       // ========== 學測必備片語（week: 17；畫面上的組名見下方 WEEK_LABELS）==========
-      // 格式同上，另加 ex（英文例句）與 exzh（例句中文）；只有片語才有這兩個欄位，單字不受影響。
+      // 格式同上：en、zh、ex、exzh、week。第 17 週的英文、中文與例句維持原內容。
       { en: "take place", zh: "發生；舉行", ex: "The festival will take place in the park next Saturday.", exzh: "這場慶典下週六將在公園舉行。", week: 17 },
       { en: "in order to", zh: "為了；以便", ex: "She got up early in order to catch the first train.", exzh: "她早起是為了趕上第一班火車。", week: 17 },
       { en: "because of", zh: "因為（後接名詞）", ex: "The game was canceled because of the heavy rain.", exzh: "比賽因為大雨而取消。", week: 17 },
@@ -1469,29 +1646,43 @@
       });
     }
 
-    function selectWeek(week) {
+    function showChrome(on) {
+      $("page-header").hidden = !on;
+      $("home-search").hidden = !on;
+      $("weeks").hidden = !on;
+      $("week-note").hidden = !on;
+      $("drill-launch").hidden = !on;
+      $("confused-words").hidden = !on;
+    }
+
+    function selectWeek(week, focusWord) {
       currentWeek = week;
       weekWords = wordsOf(week);
       renderWeeks();
       $("week-label").textContent = weekName(week) + " · " + weekWords.length + (WEEK_LABELS[week] ? " 個片語" : " 個單字") + (WEEK_NOTES[week] ? " · " + WEEK_NOTES[week] : "");
-      $("page-header").hidden = true;
-      $("weeks").hidden = true;
-      $("week-note").hidden = true;
-      $("confused-words").hidden = true;
+      showChrome(false);
       $("study").hidden = false;
+      $("drill").hidden = true;
       document.body.classList.add("in-week");
+      document.body.classList.remove("in-drill");
       runMode = "all";
       startCards(false);
+      if (focusWord) {
+        const idx = runQueue.findIndex((w) => w.en === focusWord.en && w.zh === focusWord.zh);
+        if (idx >= 0) {
+          cardIndex = idx;
+          flipped = false;
+          showCard();
+        }
+      }
       startQuiz();
     }
 
     function backToWeeks() {
-      $("page-header").hidden = false;
-      $("weeks").hidden = false;
-      $("week-note").hidden = false;
-      $("confused-words").hidden = false;
+      showChrome(true);
       $("study").hidden = true;
-      document.body.classList.remove("in-week");
+      $("drill").hidden = true;
+      document.body.classList.remove("in-week", "in-drill");
     }
 
     function wordKey(word) {
@@ -1587,10 +1778,18 @@
       if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
         window.speechSynthesis.cancel();
       }
-      window.speechSynthesis.speak(utter);
+      try { window.speechSynthesis.speak(utter); }
+      catch (err) { /* 沒有語音時仍可繼續作答 */ }
     }
 
     function onFlashcardClick(event) {
+      const exEl = event.target.closest(".ex-en");
+      if (exEl && $("flashcard").contains(exEl)) {
+        event.preventDefault();
+        event.stopPropagation();
+        speakEnglish(exEl.textContent);
+        return;
+      }
       const wordEl = event.target.closest(".en");
       if (wordEl && $("flashcard").contains(wordEl)) {
         event.preventDefault();
@@ -1701,7 +1900,7 @@
     function pickChoice(btn, zh, correctZh) {
       if (answered) return;
       answered = true;
-      const buttons = [...document.querySelectorAll(".choice")];
+      const buttons = [...$("choices").querySelectorAll(".choice")];
       buttons.forEach((el) => {
         el.disabled = true;
         if (el.querySelector(".label").textContent === correctZh) el.classList.add("correct");
@@ -1781,11 +1980,351 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!$("panel-card").classList.contains("active")) return;
+      if ($("study").hidden || !$("panel-card").classList.contains("active")) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         flipCard();
       }
+    });
+
+    const APPEAL_DRILL = [
+      { sense: "吸引", en: "The idea appeals to me.", zh: "這個點子吸引我。" },
+      { sense: "吸引", en: "Bright colors appeal to young children.", zh: "鮮豔的顏色吸引小孩子。" },
+      { sense: "吸引", en: "This quiet town appeals to my grandparents.", zh: "這座安靜的小鎮吸引我的祖父母。" },
+      { sense: "請求、呼籲", en: "They appealed to the public for help.", zh: "他們呼籲大眾幫忙。" },
+      { sense: "請求、呼籲", en: "The teacher appealed to the students to stay calm.", zh: "老師呼籲學生保持冷靜。" },
+      { sense: "請求、呼籲", en: "She appealed to her friends for advice.", zh: "她請求朋友給建議。" },
+    ];
+
+    function readConfusedLi(li) {
+      const button = li.querySelector(".confused-en");
+      return {
+        en: (button.getAttribute("data-speak") || button.textContent || "").trim(),
+        zh: li.querySelector(".confused-zh").textContent.trim(),
+      };
+    }
+
+    function drillPairs(article) {
+      const split = article.querySelector(".confused-split-note");
+      const lists = [...article.querySelectorAll("ul.confused-words")];
+      const chosen = split
+        ? lists.filter((ul) => split.compareDocumentPosition(ul) & Node.DOCUMENT_POSITION_PRECEDING)
+        : lists;
+      return chosen.flatMap((ul) => [...ul.querySelectorAll(":scope > li")].map(readConfusedLi));
+    }
+
+    let drillSet = [];
+    let drillIndex = 0;
+    let drillCorrect = 0;
+    let drillAnswered = false;
+    let drillWrong = [];
+
+    function buildDrillSet() {
+      const questions = [];
+      document.querySelectorAll("#confused-words .confused-group").forEach((article, index) => {
+        const groupNo = index + 1;
+        if (article.querySelector(".confused-senses")) {
+          APPEAL_DRILL.forEach((item) => {
+            questions.push({
+              type: "sense",
+              groupNo,
+              prompt: item.en,
+              promptZh: item.zh,
+              answer: item.sense,
+              speak: item.en,
+              options: shuffle(["吸引", "請求、呼籲"]),
+            });
+          });
+          return;
+        }
+        const words = drillPairs(article);
+        words.forEach((word) => {
+          questions.push({
+            type: "word",
+            groupNo,
+            prompt: word.zh,
+            answer: word.en,
+            answerZh: word.zh,
+            options: shuffle(words.map((item) => item.en)),
+          });
+        });
+      });
+      return shuffle(questions);
+    }
+
+    function showDrillQuestion() {
+      const question = drillSet[drillIndex];
+      $("drill-play").classList.remove("empty");
+      $("drill-summary").classList.remove("show");
+      drillAnswered = false;
+      const prompt = $("drill-prompt");
+      prompt.textContent = question.prompt;
+      prompt.className = question.type === "sense" ? "drill-prompt prompt-en" : "drill-prompt prompt-zh";
+      $("drill-kicker").textContent = question.type === "sense"
+        ? "這句的 appeal 是什麼意思？點句子可聽發音。"
+        : "這個中文是哪一個英文？";
+      $("drill-progress").textContent = "第 " + (drillIndex + 1) + " / " + drillSet.length + " 題 · 第 " + question.groupNo + " 組";
+      $("drill-score").textContent = "答對 " + drillCorrect;
+      $("drill-bar").style.width = ((drillIndex + 1) / drillSet.length * 100) + "%";
+      $("drill-feedback").textContent = "";
+      $("drill-feedback").className = "feedback";
+      $("drill-next").disabled = true;
+      $("drill-next").textContent = drillIndex === drillSet.length - 1 ? "看結果" : "下一題";
+      const box = $("drill-choices");
+      box.classList.remove("shake");
+      box.innerHTML = "";
+      question.options.forEach((option, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.innerHTML = '<span class="mark">' + LETTERS[i] + '</span><span class="label"></span>';
+        const label = btn.querySelector(".label");
+        label.textContent = option;
+        if (question.type === "word") label.classList.add("en-option");
+        btn.addEventListener("click", () => answerDrill(btn, question, option));
+        box.appendChild(btn);
+      });
+    }
+
+    function answerDrill(btn, question, option) {
+      if (drillAnswered) return;
+      drillAnswered = true;
+      if (question.type === "word") speakEnglish(option);
+      const buttons = [...$("drill-choices").querySelectorAll(".choice")];
+      buttons.forEach((el) => {
+        el.disabled = true;
+        if (el.querySelector(".label").textContent === question.answer) el.classList.add("correct");
+      });
+      const right = option === question.answer;
+      if (right) drillCorrect += 1;
+      else {
+        btn.classList.add("wrong");
+        drillWrong.push(question);
+        $("drill-choices").classList.remove("shake");
+        void $("drill-choices").offsetWidth;
+        $("drill-choices").classList.add("shake");
+      }
+      const feedback = $("drill-feedback");
+      feedback.className = "feedback " + (right ? "ok" : "bad");
+      feedback.replaceChildren();
+      if (question.type === "word") {
+        const lead = document.createElement("span");
+        lead.textContent = right ? "答對了。" : "答錯了。";
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "inline-speak";
+        speakBtn.textContent = question.answer;
+        speakBtn.addEventListener("click", () => speakEnglish(question.answer));
+        const tail = document.createElement("span");
+        tail.textContent = " 的意思是「" + question.answerZh + "」。";
+        feedback.append(lead, speakBtn, tail);
+      } else {
+        const lead = document.createElement("span");
+        lead.textContent = (right ? "答對了。" : "答錯了。") + "這句的 appeal 是「" + question.answer + "」。" + question.promptZh;
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "inline-speak";
+        speakBtn.textContent = "聽句子";
+        speakBtn.addEventListener("click", () => speakEnglish(question.speak));
+        feedback.append(lead, document.createTextNode(" "), speakBtn);
+      }
+      $("drill-score").textContent = "答對 " + drillCorrect;
+      $("drill-next").disabled = false;
+    }
+
+    function finishDrill() {
+      $("drill-play").classList.add("empty");
+      $("drill-summary").classList.add("show");
+      $("drill-summary-score").textContent = "答對 " + drillCorrect + "／共 " + drillSet.length + " 題。";
+      const box = $("drill-wrong-groups");
+      box.replaceChildren();
+      if (!drillWrong.length) {
+        const note = document.createElement("p");
+        note.className = "drill-all-right";
+        note.textContent = "沒有答錯的組別。";
+        box.appendChild(note);
+        return;
+      }
+      const heading = document.createElement("h3");
+      heading.textContent = "答錯的組別";
+      box.appendChild(heading);
+      const groups = new Map();
+      drillWrong.forEach((question) => {
+        if (!groups.has(question.groupNo)) groups.set(question.groupNo, []);
+        groups.get(question.groupNo).push(question);
+      });
+      [...groups.keys()].sort((a, b) => a - b).forEach((groupNo) => {
+        const section = document.createElement("section");
+        section.className = "drill-wrong-group";
+        const title = document.createElement("h4");
+        title.textContent = "第 " + groupNo + " 組";
+        const list = document.createElement("ul");
+        groups.get(groupNo).forEach((question) => {
+          const item = document.createElement("li");
+          item.textContent = question.prompt + " → " + question.answer;
+          list.appendChild(item);
+        });
+        section.append(title, list);
+        box.appendChild(section);
+      });
+    }
+
+    function nextDrill() {
+      if (!drillAnswered) return;
+      if (drillIndex < drillSet.length - 1) {
+        drillIndex += 1;
+        showDrillQuestion();
+      } else {
+        finishDrill();
+      }
+    }
+
+    function startDrill() {
+      showChrome(false);
+      $("study").hidden = true;
+      $("drill").hidden = false;
+      document.body.classList.add("in-drill");
+      document.body.classList.remove("in-week");
+      drillSet = buildDrillSet();
+      drillIndex = 0;
+      drillCorrect = 0;
+      drillWrong = [];
+      showDrillQuestion();
+    }
+
+    function searchBlob(item) {
+      return [item.en, item.zh].concat(item.extra || []).join("\n").toLowerCase();
+    }
+
+    function hitMatches(item, query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return false;
+      return searchBlob(item).includes(q);
+    }
+
+    function hitRank(item, query) {
+      const q = query.trim().toLowerCase();
+      const en = item.en.toLowerCase();
+      const zh = item.zh.toLowerCase();
+      if (en === q || zh === q) return 0;
+      if (en.startsWith(q) || zh.startsWith(q)) return 1;
+      return 2;
+    }
+
+    function buildSearchItems() {
+      const items = WORDS.map((word) => ({
+        kind: "week",
+        en: word.en,
+        zh: word.zh,
+        week: word.week,
+        where: weekName(word.week),
+      }));
+      document.querySelectorAll("#confused-words .confused-group").forEach((article, index) => {
+        const where = "易混淆 · " + article.querySelector(".confused-label").textContent.trim();
+        const senses = article.querySelector(".confused-senses");
+        article.querySelectorAll("ul.confused-words > li").forEach((li) => {
+          const word = readConfusedLi(li);
+          const item = { kind: "confused", en: word.en, zh: word.zh, groupIndex: index, where };
+          if (senses) {
+            item.zh = "吸引；請求、呼籲";
+            item.extra = [word.zh, "吸引", "請求、呼籲", "請求", "呼籲"];
+          }
+          items.push(item);
+        });
+      });
+      return items;
+    }
+
+    const SEARCH_ITEMS = buildSearchItems();
+
+    function renderSearch() {
+      const query = $("word-search").value;
+      const box = $("search-results");
+      if (!query.trim()) {
+        box.hidden = true;
+        box.replaceChildren();
+        return;
+      }
+      const hits = SEARCH_ITEMS.filter((item) => hitMatches(item, query)).sort((a, b) => {
+        const rank = hitRank(a, query) - hitRank(b, query);
+        if (rank) return rank;
+        const aKey = a.kind === "week" ? a.week : 100 + a.groupIndex;
+        const bKey = b.kind === "week" ? b.week : 100 + b.groupIndex;
+        if (aKey !== bKey) return aKey - bKey;
+        return a.en.localeCompare(b.en);
+      });
+      box.hidden = false;
+      box.replaceChildren();
+      if (!hits.length) {
+        const empty = document.createElement("p");
+        empty.className = "search-empty";
+        empty.textContent = "找不到符合的單字或片語";
+        box.appendChild(empty);
+        return;
+      }
+      hits.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-hit";
+        const main = document.createElement("span");
+        main.className = "hit-main";
+        const en = document.createElement("span");
+        en.className = "hit-en";
+        en.textContent = item.en;
+        const zh = document.createElement("span");
+        zh.className = "hit-zh";
+        zh.textContent = item.zh;
+        main.append(en, document.createTextNode(" "), zh);
+        const where = document.createElement("span");
+        where.className = "hit-where";
+        where.textContent = item.where;
+        btn.append(main, where);
+        btn.addEventListener("click", () => openHit(item));
+        box.appendChild(btn);
+      });
+    }
+
+    function jumpToConfusedGroup(groupIndex) {
+      backToWeeks();
+      const details = $("confused-words");
+      details.open = true;
+      const groups = [...details.querySelectorAll(".confused-group")];
+      groups.forEach((group) => group.classList.remove("jump-focus"));
+      const group = groups[groupIndex];
+      if (!group) return;
+      group.classList.add("jump-focus");
+      group.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => group.classList.remove("jump-focus"), 2600);
+    }
+
+    function openHit(item) {
+      $("word-search").value = "";
+      renderSearch();
+      if (item.kind === "week") {
+        switchMode("card");
+        selectWeek(item.week, { en: item.en, zh: item.zh });
+        $("flashcard").scrollIntoView({ block: "center" });
+        return;
+      }
+      jumpToConfusedGroup(item.groupIndex);
+    }
+
+    $("word-search").addEventListener("input", renderSearch);
+    $("word-search").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      const first = $("search-results").querySelector(".search-hit");
+      if (!first) return;
+      event.preventDefault();
+      first.click();
+    });
+    $("start-confused-drill").addEventListener("click", startDrill);
+    $("drill-back").addEventListener("click", backToWeeks);
+    $("drill-next").addEventListener("click", nextDrill);
+    $("drill-retry").addEventListener("click", startDrill);
+    $("drill-prompt").addEventListener("click", () => {
+      const question = drillSet[drillIndex];
+      if (question && question.type === "sense") speakEnglish(question.prompt);
     });
 
     renderWeeks();
