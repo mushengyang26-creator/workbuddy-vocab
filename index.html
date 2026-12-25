@@ -19,6 +19,30 @@
       --bad: #c04a3c;
       --bad-bg: #fdecea;
       --shadow: 0 18px 40px rgba(54, 38, 16, 0.12);
+      --on-accent: #fff;
+      --page-glow-1: rgba(255, 248, 232, 0.95);
+      --page-glow-2: rgba(186, 214, 198, 0.35);
+      --week-bg: rgba(255, 250, 242, 0.7);
+      --tabs-bg: rgba(255, 250, 242, 0.55);
+      --tabs-border: rgba(230, 217, 196, 0.9);
+      --tab-active-bg: var(--paper);
+      --tab-active-shadow: 0 6px 16px rgba(50, 36, 16, 0.08);
+      --focus-ring: rgba(47, 106, 87, 0.15);
+      --progress-track: #e7dcc8;
+      --progress-fill-1: #3d8a70;
+      --progress-fill-2: #2f6a57;
+      --card-sheen: rgba(255,255,255,0.55);
+      --card-border: rgba(255, 255, 255, 0.7);
+      --back-sheen: rgba(232, 244, 237, 0.65);
+      --back-bg: #f7f1e4;
+      --pulse-ring: rgba(31, 122, 77, 0.12);
+      --mark-bg: #f3eadc;
+      --mark-answered-bg: rgba(255,255,255,0.7);
+      --bad-border: #f0c4be;
+      --ok-border: #b7e0c6;
+      --gsat-bg: rgba(255, 250, 242, 0.55);
+      --cx-bar-bg: rgba(255, 250, 242, 0.6);
+      --bad-strong: var(--bad);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -27,8 +51,8 @@
       font-family: "PingFang TC", "Noto Sans TC", "Hiragino Sans CNS", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(900px 420px at 12% -8%, rgba(255, 248, 232, 0.95), transparent 56%),
-        radial-gradient(700px 380px at 110% 8%, rgba(186, 214, 198, 0.35), transparent 50%),
+        radial-gradient(900px 420px at 12% -8%, var(--page-glow-1), transparent 56%),
+        radial-gradient(700px 380px at 110% 8%, var(--page-glow-2), transparent 50%),
         var(--bg);
       padding: 28px 16px 48px;
     }
@@ -134,7 +158,7 @@
     }
     .weeks button {
       border: 1px solid var(--line);
-      background: rgba(255, 250, 242, 0.7);
+      background: var(--week-bg);
       color: var(--muted);
       font: inherit;
       font-weight: 700;
@@ -146,7 +170,7 @@
     .weeks button.active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
     }
     .week-note {
       text-align: center;
@@ -174,7 +198,7 @@
       padding: 12px 16px;
       outline: none;
     }
-    #word-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 106, 87, 0.15); }
+    #word-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
     .search-results {
       margin-top: 10px;
       background: var(--paper);
@@ -220,15 +244,15 @@
       cursor: pointer;
       border: 0;
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       border-radius: 999px;
       padding: 12px 18px;
     }
     #start-confused-drill:hover { background: var(--accent-deep); }
     .tabs {
       display: flex;
-      background: rgba(255, 250, 242, 0.55);
-      border: 1px solid rgba(230, 217, 196, 0.9);
+      background: var(--tabs-bg);
+      border: 1px solid var(--tabs-border);
       border-radius: 999px;
       padding: 4px;
       margin-bottom: 22px;
@@ -247,9 +271,9 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
     .tabs button.active {
-      background: var(--paper);
+      background: var(--tab-active-bg);
       color: var(--ink);
-      box-shadow: 0 6px 16px rgba(50, 36, 16, 0.08);
+      box-shadow: var(--tab-active-shadow);
     }
     .panel { display: none; }
     .panel.active { display: block; animation: rise 0.35s ease; }
@@ -276,7 +300,7 @@
     }
     .progress {
       height: 4px;
-      background: #e7dcc8;
+      background: var(--progress-track);
       border-radius: 999px;
       margin-bottom: 14px;
       overflow: hidden;
@@ -285,7 +309,7 @@
       display: block;
       height: 100%;
       width: 0;
-      background: linear-gradient(90deg, #3d8a70, #2f6a57);
+      background: linear-gradient(90deg, var(--progress-fill-1), var(--progress-fill-2));
       border-radius: inherit;
       transition: width 0.35s ease;
     }
@@ -315,11 +339,11 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.55), transparent 32%),
+        linear-gradient(180deg, var(--card-sheen), transparent 32%),
         var(--paper);
       border-radius: 28px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -329,8 +353,8 @@
     .back {
       transform: rotateY(180deg);
       background:
-        linear-gradient(180deg, rgba(232, 244, 237, 0.65), transparent 40%),
-        #f7f1e4;
+        linear-gradient(180deg, var(--back-sheen), transparent 40%),
+        var(--back-bg);
     }
     .lang {
       position: absolute;
@@ -410,11 +434,11 @@
     .nav button:disabled, .next-btn:disabled { opacity: 0.38; cursor: default; transform: none; }
     .quiz-word {
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.55), transparent 34%),
+        linear-gradient(180deg, var(--card-sheen), transparent 34%),
         var(--paper);
       border-radius: 28px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.7);
+      border: 1px solid var(--card-border);
       min-height: 148px;
       display: flex;
       align-items: center;
@@ -425,7 +449,7 @@
     }
     .quiz-word.pulse {
       animation: pulse 0.45s ease;
-      box-shadow: 0 0 0 6px rgba(31, 122, 77, 0.12), var(--shadow);
+      box-shadow: 0 0 0 6px var(--pulse-ring), var(--shadow);
     }
     @keyframes pulse {
       0% { transform: scale(1); }
@@ -459,7 +483,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #f3eadc;
+      background: var(--mark-bg);
       color: var(--muted);
       font-size: 0.82rem;
       font-weight: 700;
@@ -469,7 +493,7 @@
     .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
     .choice.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
     .choice.wrong { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
-    .choice.correct .mark, .choice.wrong .mark { background: rgba(255,255,255,0.7); color: inherit; }
+    .choice.correct .mark, .choice.wrong .mark { background: var(--mark-answered-bg); color: inherit; }
     .choice:disabled { cursor: default; }
     .feedback {
       min-height: 1.5em;
@@ -478,11 +502,11 @@
       font-weight: 700;
     }
     .feedback.ok { color: var(--ok); }
-    .feedback.bad { color: var(--bad); }
+    .feedback.bad { color: var(--bad-strong); }
     .next-btn {
       width: 100%;
       background: var(--accent);
-      color: #fff;
+      color: var(--on-accent);
       border-color: var(--accent);
     }
     .next-btn:hover:not(:disabled) { background: var(--accent-deep); }
@@ -527,12 +551,12 @@
     .mark-unknown {
       background: var(--bad-bg);
       color: var(--bad);
-      border-color: #f0c4be;
+      border-color: var(--bad-border);
     }
     .mark-know {
       background: var(--ok-bg);
       color: var(--ok);
-      border-color: #b7e0c6;
+      border-color: var(--ok-border);
     }
     .pile-note {
       text-align: center;
@@ -555,7 +579,7 @@
     .confused {
       margin: 28px 0 0;
       background: var(--paper);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--card-border);
       border-radius: 28px;
       box-shadow: var(--shadow);
       padding: 8px 16px 16px;
@@ -594,8 +618,8 @@
     }
     .confused-group {
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.55), transparent 42%),
-        #f7f1e4;
+        linear-gradient(180deg, var(--card-sheen), transparent 42%),
+        var(--back-bg);
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 14px 14px 12px;
@@ -615,7 +639,7 @@
       font-weight: 650;
     }
     .confused-pair-note { color: var(--accent-deep); }
-    .confused-split-note { color: var(--bad); }
+    .confused-split-note { color: var(--bad-strong); }
     .confused-words {
       list-style: none;
       margin: 0;
@@ -741,13 +765,13 @@
     .drill-wrong-groups { text-align: left; max-width: 680px; margin: 0 auto 18px; }
     .drill-wrong-groups h3 { text-align: center; margin: 0 0 12px; font-size: 1.15rem; }
     .drill-wrong-group { margin: 0 0 12px; }
-    .drill-wrong-group h4 { margin: 0 0 4px; color: var(--bad); font-size: 1rem; }
+    .drill-wrong-group h4 { margin: 0 0 4px; color: var(--bad-strong); font-size: 1rem; }
     .drill-wrong-group ul { margin: 0; padding-left: 1.2em; }
     .drill-wrong-group li { margin: 4px 0; line-height: 1.45; overflow-wrap: anywhere; }
     .drill-all-right { color: var(--ok); font-weight: 700; text-align: center; }
     #drill-play.empty { display: none; }
     /* 歷屆學測常考 */
-    .gsat { margin: 30px 0 8px; padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 250, 242, 0.55); }
+    .gsat { margin: 30px 0 8px; padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 24px; background: var(--gsat-bg); }
     .gsat-title { margin: 0 0 6px; text-align: center; font-size: 1.2rem; letter-spacing: 0.04em; }
     .gsat-lead { margin: 0; text-align: center; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
     .gsat .weeks { margin: 14px 0 0; }
@@ -772,6 +796,181 @@
       }
       .study-bar .week-now .lbl-sep { white-space: pre; }
     }
+    .cx-secondary {
+      font: inherit; font-weight: 700; cursor: pointer;
+      border: 1.5px solid var(--accent); background: transparent; color: var(--accent-deep);
+      border-radius: 999px; padding: 8px 16px; min-height: 44px; white-space: nowrap;
+    }
+    .cx-secondary:hover { background: var(--accent-soft); }
+    #start-confused-drill.cx-secondary { border: 1.5px solid var(--accent); background: transparent; color: var(--accent-deep); }
+    #start-confused-drill.cx-secondary:hover { background: var(--accent-soft); }
+    .cx-secondary.solid { background: var(--accent); color: var(--on-accent); }
+    .cx-secondary.solid:hover { background: var(--accent-deep); }
+    /* A：易混淆單字收成一小條 */
+    .confused.cx-a { margin: 16px 0 0; padding: 6px 8px 6px 16px; border-radius: 20px; box-shadow: none; border-color: var(--line); background: var(--cx-bar-bg); }
+    .cx-a-bar { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+    .cx-a-title { margin: 0; font-size: 1rem; font-weight: 720; letter-spacing: 0.04em; white-space: nowrap; }
+    .cx-a-count { color: var(--muted); font-size: 0.82rem; font-weight: 650; white-space: nowrap; margin-right: auto; }
+    .cx-a .cx-secondary { padding: 6px 14px; font-size: 0.9rem; }
+    .cx-a-toggle { font: inherit; font-size: 0.9rem; font-weight: 650; cursor: pointer; border: 0; background: transparent; color: var(--accent); min-height: 44px; padding: 6px 10px; white-space: nowrap; border-radius: 12px; }
+    .cx-a-toggle::after { content: " ▾"; font-size: 0.8em; }
+    .cx-a-toggle[aria-expanded="true"]::after { content: " ▴"; }
+    .cx-a-panel { padding: 4px 6px 10px; border-top: 1px solid var(--line); margin-top: 6px; }
+    .cx-a-panel .confused-lead { margin-top: 10px; }
+    @media (min-width: 800px) {
+      .confused.cx-a { margin-top: 20px; padding: 6px 10px 6px 22px; border-radius: 22px; }
+      .cx-a-title { font-size: 1.08rem; }
+      .cx-a-count { font-size: 0.9rem; }
+      .cx-a .cx-secondary { font-size: 0.95rem; padding: 6px 18px; }
+      .cx-a.is-open { padding-bottom: 18px; }
+      .cx-a .confused-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .cx-a .confused-group { padding: 12px 13px 11px; border-radius: 16px; }
+      .cx-a .confused-label { margin-bottom: 6px; font-size: 0.74rem; }
+      .cx-a .confused-words { gap: 5px; }
+      .cx-a .confused-en { font-size: 1.04rem; }
+      .cx-a .confused-zh { font-size: 0.88rem; }
+      .cx-a .confused-ex .confused-en { font-size: 0.88rem; }
+      .cx-a .confused-ex-zh { font-size: 0.8rem; }
+      .cx-a .confused-note, .cx-a .confused-pair-note, .cx-a .confused-split-note { font-size: 0.74rem; }
+      .cx-a .confused-note { margin-top: 7px; }
+      .cx-a .confused-sense { font-size: 0.86rem; }
+    }
+    /* 深色版：暖棕，只在 1024 以上跟著系統切換；1024 以下維持線上版的淺色 */
+    @media (min-width: 1024px) and (prefers-color-scheme: dark) {
+      :root {
+        --bg: #403a2d;
+        --paper: #38342d;
+        --ink: #fcf6f0;
+        --muted: #b3aaa0;
+        --line: #4f4330;
+        --accent: #a2d6c5;
+        --accent-deep: #a2d6c5;
+        --ok: #92e1ba;
+        --ok-bg: #1f5a43;
+        --bad: #d6847a;
+        --bad-bg: #3e1517;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        --on-accent: #29251e;
+        --page-glow-1: rgba(255, 236, 200, 0.04);
+        --page-glow-2: rgba(162, 214, 197, 0.05);
+        --week-bg: #322f25;
+        --tabs-bg: #322f25;
+        --tabs-border: #4f4330;
+        --tab-active-bg: #29251e;
+        --tab-active-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        --focus-ring: rgba(162, 214, 197, 0.3);
+        --progress-track: #4f4330;
+        --progress-fill-1: #a2d6c5;
+        --progress-fill-2: #a2d6c5;
+        --card-sheen: rgba(255, 255, 255, 0.03);
+        --card-border: #4f4330;
+        --back-sheen: rgba(162, 214, 197, 0.06);
+        --back-bg: #38342d;
+        --pulse-ring: rgba(146, 225, 186, 0.18);
+        --mark-bg: #38342d;
+        --mark-answered-bg: rgba(0, 0, 0, 0.22);
+        --bad-border: #7a3634;
+        --ok-border: #3b7f64;
+        --gsat-bg: #38342d;
+        --cx-bar-bg: #38342d;
+        --accent-soft: #443f33;
+        --bad-strong: #e8a59b;
+      }
+      .weeks button.active { background: #1f5a43; border-color: #3b7f64; color: #fcf6f0; }
+    }
+    /* 桌機首頁（1024 以上）：mine/ 草圖 */
+    .desk-home, .cx-shade, .cx-drawer-head, .cx-drawer-tip { display: none; }
+    @media (min-width: 1024px) {
+      :root {
+        --dk-soft: #f5eee1; --dk-mut: #6f6558; --dk-ln: #e0d3bd;
+        --dk-hero: #2a5c4b; --dk-hi: #fbf6ea; --dk-him: #c3d8cc; --dk-btn: #fbf6ea; --dk-btx: #245445;
+        --dk-track: #e0d3bd;
+      }
+      body { padding: 40px 56px 36px; }
+      .wrap { max-width: 1136px; }
+      .wrap:has(> #desk-home:not([hidden])) { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 24px; }
+      .wrap:has(> #desk-home:not([hidden])) > #page-header { grid-column: 1; grid-row: 1; text-align: left; margin: 0 0 26px; }
+      .wrap:has(> #desk-home:not([hidden])) > #home-search { grid-column: 2; grid-row: 1; width: 340px; margin: 0 0 26px; position: relative; }
+      .wrap:has(> #desk-home:not([hidden])) > #desk-home { grid-column: 1 / -1; }
+      .wrap:has(> #desk-home:not([hidden])) > #study, .wrap:has(> #desk-home:not([hidden])) > #drill { grid-column: 1 / -1; }
+      #weeks, #week-note, #gsat-section { }
+      body.home-desk #weeks, body.home-desk #week-note, body.home-desk #gsat-section { display: none; }
+      #page-header .badge, #page-header .sub { display: none; }
+      #page-header h1 { font-size: 28px; letter-spacing: 0.02em; margin: 0; }
+      .home-search .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      #word-search { padding: 12px 20px; font-size: 15px; }
+      .home-search .search-results { position: absolute; left: 0; right: 0; z-index: 30; }
+      .desk-home { display: block; }
+      .desk-top { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; margin-bottom: 30px; }
+      .desk-top > * { min-width: 0; }
+      .desk-hero { background: var(--dk-hero); color: var(--dk-hi); border-radius: 26px; padding: 26px 34px; min-height: 222px; display: flex; justify-content: space-between; gap: 20px; }
+      .desk-hero small { color: var(--dk-him); font-size: 15px; }
+      .desk-hero h2 { font-size: 38px; margin: 6px 0 8px; line-height: 1.2; }
+      .desk-hero p { color: var(--dk-him); font-size: 15px; }
+      .desk-hero-l { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 0 0 auto; }
+      .desk-hero-l h2, .desk-hero-l p { white-space: nowrap; }
+      .desk-go { margin-top: auto; background: var(--dk-btn); color: var(--dk-btx); font: inherit; font-weight: 700; padding: 11px 30px; border-radius: 99px; font-size: 16px; border: 0; cursor: pointer; min-height: 44px; }
+      .desk-hero-r { text-align: right; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; min-width: 0; flex: 1 1 auto; }
+      .desk-hero-word { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 56px; line-height: 1.1; font-weight: 500; white-space: nowrap; overflow-wrap: normal; word-break: normal; max-width: 100%; }
+      .desk-hero-word.phrase { white-space: normal; }
+      .desk-hero-word.long { font-size: 34px; }
+      .desk-gsat { background: var(--paper); border: 1px solid var(--dk-ln); border-radius: 26px; padding: 24px 28px; display: flex; flex-direction: column; }
+      .desk-home h3 { font-size: 19px; margin: 0; }
+      .desk-gsat-lead { color: var(--dk-mut); font-size: 14.5px; margin: 6px 0 0; }
+      .desk-gsat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: auto; padding-top: 14px; }
+      .desk-gsat-grid button { font: inherit; border: 1px solid var(--dk-ln); border-radius: 14px; text-align: center; padding: 11px 0; font-weight: 700; font-size: 17px; color: var(--accent); background: transparent; cursor: pointer; min-height: 44px; }
+      .desk-gsat-grid button:hover { background: var(--accent-soft); }
+      .desk-gsat-grid button.q { grid-column: 1 / 7; font-size: 15px; padding: 10px; color: var(--ink); }
+      .desk-h { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+      .desk-h span { color: var(--dk-mut); font-size: 14.5px; }
+      .desk-weeks { display: grid; grid-template-columns: repeat(8, 1fr) 1.25fr; gap: 10px; margin-bottom: 28px; }
+      .desk-weeks button { font: inherit; text-align: left; color: var(--ink); background: var(--dk-soft); border: 1px solid var(--dk-ln); border-radius: 16px; padding: 13px 14px 14px; display: flex; flex-direction: column; height: 98px; cursor: pointer; }
+      .desk-weeks button b { font: 500 28px/1 "Iowan Old Style", Palatino, Georgia, serif; }
+      .desk-weeks button span { color: var(--dk-mut); font-size: 13px; margin-top: 6px; }
+      .desk-weeks button i { margin-top: auto; height: 3px; border-radius: 9px; background: var(--dk-track); display: block; overflow: hidden; }
+      .desk-weeks button u { display: block; height: 3px; border-radius: 9px; background: var(--accent); text-decoration: none; }
+      .desk-weeks button.now { background: var(--paper); border: 2px solid var(--accent); padding: 12px 13px 13px; }
+      .desk-weeks button.ph { grid-column: 9; grid-row: 1 / 3; height: auto; }
+      .desk-weeks button.ph em { font-style: normal; font-weight: 700; font-size: 20px; line-height: 1.45; }
+      .desk-weeks button.ph em span { display: block; color: inherit; font-size: inherit; margin: 0; }
+      .desk-cf { border-top: 1px solid var(--dk-ln); padding-top: 20px; display: flex; align-items: center; gap: 26px; }
+      .desk-cf-samples { flex: 1; color: var(--dk-mut); font-size: 16px; font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+      .desk-cf-samples span { margin-right: 26px; }
+      .desk-cf-link { font: inherit; border: 0; background: transparent; color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px; padding: 0 4px; }
+      .desk-cf-drill { font: inherit; border: 1.5px solid var(--accent); color: var(--accent); background: transparent; border-radius: 99px; padding: 9px 22px; font-weight: 700; font-size: 15px; cursor: pointer; min-height: 44px; }
+      .desk-cf-drill:hover, .desk-cf-link:hover { background: var(--accent-soft); }
+      .desk-note { margin: 12px 0 0; color: var(--dk-mut); font-size: 12.5px; text-align: right; }
+      /* 對照面板 */
+      #confused-words.cx-a { display: none; }
+      .cx-shade { display: block; position: fixed; inset: 0; background: rgba(24, 18, 10, 0.42); z-index: 90; }
+      .cx-shade[hidden] { display: none !important; }
+      #confused-words.cx-a.drawer-open { display: block; position: fixed; top: 0; right: 0; bottom: 0; width: 480px; max-width: 100vw; margin: 0; z-index: 100; background: var(--paper); border: 0; border-radius: 28px 0 0 28px; padding: 28px 34px 24px; overflow-y: auto; box-shadow: -18px 0 50px rgba(20, 14, 6, 0.28); animation: cx-slide 0.26s ease-out; }
+      @keyframes cx-slide { from { transform: translateX(100%); } to { transform: translateX(0); } }
+      @media (prefers-reduced-motion: reduce) { #confused-words.cx-a.drawer-open { animation: none; } }
+      #confused-words.drawer-open .cx-a-bar { display: none; }
+      #confused-words.drawer-open .cx-a-panel { display: block; padding: 0; border: 0; margin: 0; }
+      .drawer-open .cx-drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+      .drawer-open .cx-drawer-head h2 { font-size: 23px; margin: 0; }
+      .cx-drawer-x { width: 44px; height: 44px; border-radius: 99px; border: 1px solid var(--dk-ln); background: transparent; display: grid; place-items: center; color: var(--muted); font-size: 17px; cursor: pointer; }
+      .drawer-open .cx-drawer-tip { display: block; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+      .drawer-open .confused-lead { display: none; }
+      .drawer-open .confused-grid { display: block; }
+      .drawer-open .confused-group { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 16px 0 17px; }
+      .drawer-open .confused-group.jump-focus { box-shadow: none; background: var(--accent-soft); }
+      body.cx-locked { overflow: hidden; }
+    }
+    @media (min-width: 1024px) and (prefers-color-scheme: dark) {
+      :root { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; }
+    }
+
+    @media (min-width: 1024px) {
+      :root { color-scheme: light dark; }
+    }
+    .ph-search-btn, .ph-search-close, .cx-sheet-handle, .desk-cf-count, .cf-short { display: none; }
+    /* 對照面板：英文、中文左右兩欄對齊 */
+    #confused-words.drawer-open .confused-words li:not(.confused-ex) { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+    #confused-words.drawer-open .confused-words li:not(.confused-ex) > .confused-en { justify-self: start; text-align: left; min-width: 0; max-width: 100%; }
+    #confused-words.drawer-open .confused-words li:not(.confused-ex) > .confused-zh { min-width: 0; }
   </style>
 </head>
 <body>
@@ -800,6 +999,39 @@
       <p class="gsat-lead">正式學測英文 83–115 學年度常出現的單字與題目用語，和上面各週分開練習。</p>
       <div class="weeks" id="gsat-entries"></div>
     </section>
+
+    <div class="desk-home" id="desk-home">
+      <div class="desk-top">
+        <section class="desk-hero" id="desk-hero" aria-labelledby="desk-hero-kicker">
+          <div class="desk-hero-l">
+            <small id="desk-hero-kicker">接著上次</small>
+            <h2 id="desk-hero-title"></h2>
+            <p id="desk-hero-sub"></p>
+            <button type="button" class="desk-go" id="desk-continue">繼續</button>
+          </div>
+          <div class="desk-hero-r">
+            <small id="desk-hero-next-label">下一個字</small>
+            <div class="desk-hero-word" id="desk-hero-word"></div>
+          </div>
+        </section>
+        <section class="desk-gsat" aria-labelledby="desk-gsat-title">
+          <h3 id="desk-gsat-title">歷屆學測常考</h3>
+          <p class="desk-gsat-lead" id="desk-gsat-lead"></p>
+          <div class="desk-gsat-grid" id="desk-gsat-grid"></div>
+        </section>
+      </div>
+      <div class="desk-h"><h3>每週單字</h3><span>底下的線是學會的比例</span></div>
+      <div class="desk-weeks" id="desk-weeks"></div>
+      <div class="desk-cf">
+        <h3>易混淆單字</h3>
+        <div class="desk-cf-samples" aria-hidden="true"><span>through / thorough</span><span>literal / literary</span><span>light / lighten</span></div>
+        <span class="desk-cf-count">11 組</span>
+        <button type="button" class="desk-cf-link" id="desk-cf-open" aria-haspopup="dialog" aria-controls="confused-words" aria-expanded="false"><span class="cf-long">看 11 組對照</span><span class="cf-short">看對照</span></button>
+        <button type="button" class="desk-cf-drill" id="desk-cf-drill">開始練習</button>
+      </div>
+      <p class="desk-note" id="desk-note"></p>
+    </div>
+    <div class="cx-shade" id="cx-shade" hidden></div>
 
     <details class="confused" id="confused-words" open>
       <summary>易混淆單字</summary>
@@ -1899,12 +2131,17 @@
       $("home-search").hidden = !on;
       $("weeks").hidden = !on;
       $("week-note").hidden = !on;
-      $("drill-launch").hidden = !on;
+      if ($("drill-launch")) $("drill-launch").hidden = !on;
       $("confused-words").hidden = !on;
+      $("desk-home").hidden = !on;
+      document.body.classList.toggle("home-desk", on);
+      if (on && deskMq.matches) renderDeskHome();
+      else if (cxDrawerOpen) closeConfusedDrawer(false);
       $("gsat-section").hidden = !on;
     }
 
     function selectWeek(week, focusWord) {
+      rememberLastDeck("week:" + week);
       currentGsat = null;
       document.body.classList.remove("gsat-study");
       $("back-weeks").textContent = "← 換一週";
@@ -1946,6 +2183,7 @@
     function selectGsat(id, focusWord) {
       const deck = gsatDeck(id);
       if (!deck) return;
+      rememberLastDeck(id);
       currentGsat = id;
       $("back-weeks").textContent = "← 換一組";
       weekWords = gsatWordsOf(id);
@@ -2000,6 +2238,18 @@
 
     function saveMastery() {
       localStorage.setItem(MASTERY_KEY, JSON.stringify(mastery));
+    }
+
+    // 存檔前重讀最新進度，避免另一個分頁的標記被舊資料蓋掉；讀不到或壞掉時沿用記憶體中的進度
+    function rereadMastery() {
+      let raw;
+      try { raw = localStorage.getItem(MASTERY_KEY); }
+      catch (err) { return; }
+      if (raw === null) { mastery = {}; return; }
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) mastery = parsed;
+      } catch (err) { /* 壞掉的 JSON：沿用記憶體中的進度 */ }
     }
 
     function pileCounts() {
@@ -2136,7 +2386,9 @@
     function markCard(kind) {
       const word = runQueue[cardIndex];
       if (!word) return;
-      mastery[wordKey(word)] = kind;
+      const key = wordKey(word);
+      rereadMastery();
+      mastery[key] = kind;
       saveMastery();
       markedThisRound.add(cardIndex);
       if (markedThisRound.size >= runQueue.length) {
@@ -2155,7 +2407,9 @@
     }
 
     function resetMastery() {
-      weekWords.forEach((w) => { delete mastery[wordKey(w)]; });
+      const keys = weekWords.map(wordKey);
+      rereadMastery();
+      keys.forEach((k) => { delete mastery[k]; });
       saveMastery();
       runMode = "all";
       startCards(false);
@@ -2655,9 +2909,9 @@
 
     function jumpToConfusedGroup(groupIndex) {
       backToWeeks();
-      const details = $("confused-words");
-      details.open = true;
-      const groups = [...details.querySelectorAll(".confused-group")];
+      if (deskMq.matches) openConfusedDrawer($("desk-cf-open"));
+      else $("confused-words").open = true;
+      const groups = [...$("confused-words").querySelectorAll(".confused-group")];
       groups.forEach((group) => group.classList.remove("jump-focus"));
       const group = groups[groupIndex];
       if (!group) return;
@@ -2696,6 +2950,493 @@
       if (question && question.type === "sense") speakEnglish(question.prompt);
     });
 
+    // ===== 桌機首頁（1024 以上）與對照面板 =====
+    const LAST_DECK_KEY = "vocab-last-deck-v1";
+    const deskMq = window.matchMedia("(min-width: 1024px)");
+    function rememberLastDeck(value) {
+      try { localStorage.setItem(LAST_DECK_KEY, value); } catch (err) { /* 儲存被封鎖時不記錄 */ }
+    }
+    function readLastDeck() {
+      let v = null;
+      try { v = localStorage.getItem(LAST_DECK_KEY); } catch (err) { return null; }
+      if (typeof v !== "string") return null;
+      const m = /^week:(\d{1,2})$/.exec(v);
+      if (m && weekList().includes(Number(m[1]))) return { kind: "week", week: Number(m[1]), id: v };
+      if (gsatDeck(v)) return { kind: "gsat", id: v };
+      return null;
+    }
+    function deskDeckWords(rec) { return rec.kind === "gsat" ? gsatWordsOf(rec.id) : wordsOf(rec.week); }
+    function deskDeckName(rec) { return rec.kind === "gsat" ? gsatDeck(rec.id).name : weekName(rec.week); }
+    // 舊使用者：有進度、但沒有「上次」紀錄。順序：每週（首頁順序）→ 片語 → 歷屆學測。
+    // 先找第一個「有標記但還沒全部學會」的組；若有標記的組都已全部學會，找順序中下一個還沒完成的組；
+    // 全部都學會了，就停在最後一個有標記的組。只讀，不寫入任何紀錄。
+    function legacyContinueDeck() {
+      const weeks = weekList();
+      const order = weeks.filter((w) => !WEEK_LABELS[w]).map((w) => ({ kind: "week", week: w }))
+        .concat(weeks.filter((w) => WEEK_LABELS[w]).map((w) => ({ kind: "week", week: w })))
+        .concat(GSAT_DECKS.map((d) => ({ kind: "gsat", id: d.id })));
+      const marked = (ws) => ws.some((w) => mastery[wordKey(w)] === "know" || mastery[wordKey(w)] === "unknown");
+      const done = (ws) => ws.length > 0 && ws.every((w) => mastery[wordKey(w)] === "know");
+      if (!order.some((d) => marked(deskDeckWords(d)))) return null;
+      const partial = order.find((d) => { const ws = deskDeckWords(d); return marked(ws) && !done(ws); });
+      if (partial) return partial;
+      let lastMarked = -1;
+      order.forEach((d, i) => { if (marked(deskDeckWords(d))) lastMarked = i; });
+      const after = order.slice(lastMarked + 1).find((d) => !done(deskDeckWords(d)));
+      if (after) return after;
+      const anyOpen = order.find((d) => !done(deskDeckWords(d)));
+      if (anyOpen) return anyOpen;
+      return order[lastMarked];
+    }
+    function deskKnown(words) { return words.filter((w) => mastery[wordKey(w)] === "know").length; }
+    let deskContinueTarget = null;
+    function renderDeskHome() {
+      if (!$("desk-home")) return;
+      rereadMastery();
+      let rec = readLastDeck();
+      const kicker = $("desk-hero-kicker"), title = $("desk-hero-title"), sub = $("desk-hero-sub");
+      const btn = $("desk-continue"), wordEl = $("desk-hero-word"), nextLabel = $("desk-hero-next-label");
+      let target, words, focus = null;
+      const legacy = rec ? null : legacyContinueDeck();
+      if (!rec && !legacy) {
+        target = { kind: "week", week: 1 };
+        words = wordsOf(1);
+        kicker.textContent = "開始學習";
+        title.textContent = "從第 1 週開始";
+        sub.textContent = "共 " + words.length + " 個字";
+        btn.textContent = "開始";
+        focus = words.find((w) => mastery[wordKey(w)] !== "know") || null;
+      } else {
+        if (!rec) rec = legacy;
+        target = rec;
+        words = deskDeckWords(rec);
+        const known = deskKnown(words);
+        const unit = rec.kind === "gsat" ? gsatDeck(rec.id).unit : (WEEK_LABELS[rec.week] ? "個片語" : "個字");
+        kicker.textContent = legacy ? "繼續練習" : "接著上次";
+        title.textContent = deskDeckName(rec);
+        focus = words.find((w) => mastery[wordKey(w)] !== "know") || null;
+        if (focus) {
+          sub.textContent = "共 " + words.length + " " + unit + "，還有 " + (words.length - known) + " 個沒學會";
+          btn.textContent = "繼續";
+        } else {
+          sub.textContent = "共 " + words.length + " " + unit + "，全部學會了";
+          btn.textContent = "再看一次";
+        }
+      }
+      deskContinueTarget = { target, focus };
+      const shown = focus || words[0];
+      nextLabel.textContent = focus ? "下一個字" : "第一個字";
+      wordEl.textContent = shown ? shown.en : "";
+      wordEl.classList.toggle("long", !!shown && shown.en.length > 12);
+      wordEl.classList.toggle("phrase", !!shown && shown.en.includes(" "));
+      fitHeroWord();
+      const gbox = $("desk-gsat-grid");
+      if (!gbox.children.length) {
+        const cn = "一二三四五六";
+        GSAT_DECKS.forEach((deck, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.dataset.deck = deck.id;
+          const n = gsatWordsOf(deck.id).length;
+          if (deck.id === "gsat-q") { b.className = "q"; b.textContent = deck.name + "\u3000" + n + " 個"; }
+          else b.textContent = cn[i];
+          b.setAttribute("aria-label", deck.name + "，" + n + " " + deck.unit);
+          b.addEventListener("click", () => selectGsat(deck.id));
+          gbox.appendChild(b);
+        });
+      }
+      const gw = GSAT_DECKS.filter((d) => d.id !== "gsat-q").reduce((a, d) => a + gsatWordsOf(d.id).length, 0);
+      $("desk-gsat-lead").textContent = "33 年考題裡最常出現的 " + gw + " 個字";
+      const wbox = $("desk-weeks");
+      wbox.innerHTML = "";
+      weekList().forEach((week) => {
+        const ws = wordsOf(week);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.week = String(week);
+        const phrase = !!WEEK_LABELS[week];
+        if (phrase) b.className = "ph";
+        if (rec && rec.kind === "week" && rec.week === week) b.classList.add("now");
+        const known = deskKnown(ws);
+        b.setAttribute("aria-label", weekName(week) + "，" + ws.length + (phrase ? " 個片語" : " 字") + "，已學會 " + known + " 個");
+        if (phrase) { const em = document.createElement("em"); em.innerHTML = "<span>學測</span><span>必備</span><span>片語</span>"; b.appendChild(em); }
+        else { const bb = document.createElement("b"); bb.textContent = String(week); b.appendChild(bb); }
+        const sp = document.createElement("span");
+        sp.textContent = ws.length + (phrase ? " 個" : " 字");
+        b.appendChild(sp);
+        const track = document.createElement("i");
+        const fill = document.createElement("u");
+        fill.style.width = (ws.length ? Math.round(known / ws.length * 100) : 0) + "%";
+        track.appendChild(fill);
+        b.appendChild(track);
+        b.addEventListener("click", () => selectWeek(week));
+        wbox.appendChild(b);
+      });
+      $("desk-note").textContent = WEEK_LABELS[17] + "為 " + WEEK_NOTES[17];
+    }
+    // ===== 綠卡「下一個字」依實際可用寬度縮字 =====
+    // 單字不拆；片語只在空格換行。可用寬度用實際量到的位置算，不看字數。
+    let heroFitBusy = false;
+    function heroTextRects(el) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+    }
+    function heroInkRight(el) {
+      const rs = heroTextRects(el);
+      return rs.length ? Math.max(...rs.map((r) => r.right)) : el.getBoundingClientRect().right;
+    }
+    function heroOneLineWidth(el) {
+      const prev = el.style.whiteSpace;
+      el.style.whiteSpace = "nowrap";
+      const rr = heroTextRects(el);
+      const w = Math.max(el.getBoundingClientRect().width, rr.length ? Math.max(...rr.map((q) => q.right)) - Math.min(...rr.map((q) => q.left)) : 0);
+      el.style.whiteSpace = prev;
+      return w;
+    }
+    function phoneAvail(el, hero, rightEdge, gap) {
+      const hcs = getComputedStyle(hero);
+      const contentLeft = hero.getBoundingClientRect().left + parseFloat(hcs.paddingLeft);
+      const bands = heroTextRects(el);
+      const cands = ["desk-hero-kicker", "desk-hero-title", "desk-hero-sub"].flatMap((id) => heroTextRects($(id)));
+      cands.push($("desk-continue").getBoundingClientRect());
+      let left = null;
+      for (const a of bands) for (const b of cands) {
+        const v = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (v > 2) left = left === null ? b.right : Math.max(left, b.right);
+      }
+      if (left === null) left = contentLeft - gap;
+      return rightEdge - left - gap;
+    }
+    function heroTextWidth(el) {
+      const rs = heroTextRects(el);
+      if (!rs.length) return 0;
+      return Math.max(...rs.map((r) => r.right)) - Math.min(...rs.map((r) => r.left));
+    }
+    function heroLineCount(el) {
+      return new Set(heroTextRects(el).map((r) => Math.round(r.top))).size;
+    }
+    // 片語：比較一行、兩行、三行（只在空格斷），取不重疊、不超出、且不小於 18px 的最大字級
+    function fitHeroPhrase(el, hero, phone, base, rightEdge, gap, setSize) {
+      const hcs = getComputedStyle(hero);
+      const hr = hero.getBoundingClientRect();
+      const contentLeft = hr.left + parseFloat(hcs.paddingLeft);
+      const prevWS = el.style.whiteSpace, prevW = el.style.width;
+      const cands = [];
+      // 一行
+      el.style.width = "";
+      el.style.whiteSpace = "nowrap";
+      el.style.fontSize = "";
+      let size = base;
+      let avail = phone ? phoneAvail(el, hero, rightEdge, gap) : deskAvail(hero, rightEdge, gap);
+      let one = heroOneLineWidth(el);
+      if (one > avail) { size = base * avail / one; setSize(size); avail = phone ? phoneAvail(el, hero, rightEdge, gap) : avail; one = heroOneLineWidth(el); if (one > avail) { size = size * avail / one; setSize(size); } }
+      // 縮小後字變矮，可能離開上方說明那一帶，可用寬度變大，再放大一次
+      if (phone) {
+        const again = phoneAvail(el, hero, rightEdge, gap);
+        if (again > avail + 1) {
+          avail = again;
+          size = base; el.style.fontSize = "";
+          one = heroOneLineWidth(el);
+          if (one > avail) { size = base * avail / one; setSize(size); one = heroOneLineWidth(el); if (one > avail) { size = size * avail / one; setSize(size); } }
+        }
+      }
+      cands.push({ size: Math.min(size, base), lines: 1, width: "" });
+      // 多行：給定寬度，讓它在空格換行
+      const widths = [];
+      if (phone) {
+        const btnRight = $("desk-continue").getBoundingClientRect().right;
+        widths.push(rightEdge - btnRight - gap);
+        const subRight = Math.max(heroInkRight($("desk-hero-sub")), heroInkRight($("desk-hero-title")), heroInkRight($("desk-hero-kicker")));
+        widths.push(rightEdge - subRight - gap);
+        widths.push(rightEdge - contentLeft);
+      } else {
+        widths.push(deskAvail(hero, rightEdge, gap));
+      }
+      for (const wpx of widths) {
+        if (!(wpx > 40)) continue;
+        el.style.whiteSpace = "normal";
+        el.style.width = Math.floor(wpx) + "px";
+        let lo = 14, hi = base, best = 0;
+        for (let k = 0; k < 9; k++) {
+          const mid = (lo + hi) / 2;
+          setSize(mid);
+          const fits = heroLineCount(el) <= 3 && heroTextWidth(el) <= wpx + 0.5 && !heroWordCollides() && !heroPhraseOverflow(el, hero);
+          if (fits) { best = mid; lo = mid; } else hi = mid;
+        }
+        if (best >= 14) cands.push({ size: best, lines: 2, width: Math.floor(wpx) + "px" });
+      }
+      // 先挑 >= 18px 中最大的；都不到 18 才退而求其次
+      const ok = cands.filter((c) => c.size >= 17.95);
+      const pool = ok.length ? ok : cands;
+      pool.sort((a, b) => b.size - a.size || a.lines - b.lines);
+      const pick = pool[0];
+      el.style.whiteSpace = pick.lines === 1 ? "nowrap" : "normal";
+      el.style.width = pick.lines === 1 ? "" : pick.width;
+      if (pick.size >= base - 0.05) el.style.fontSize = ""; else setSize(pick.size);
+      if (pick.lines === 1) { el.style.whiteSpace = prevWS === "normal" ? "" : prevWS; el.style.whiteSpace = "nowrap"; }
+      if (phone && heroWordCollides()) {
+        hero.classList.add("hero-grow");
+        if (heroWordCollides()) hero.classList.add("hero-stack");
+      }
+    }
+    function heroPhraseOverflow(el, hero) {
+      const hr = hero.getBoundingClientRect();
+      return heroTextRects(el).some((a) => a.left < hr.left - 0.5 || a.right > hr.right + 0.5 || a.top < hr.top - 0.5 || a.bottom > hr.bottom + 0.5);
+    }
+    function deskAvail(hero, rightEdge, gap) {
+      // 右側可用寬度＝卡片右內緣 − 左欄右緣 − 間距；不能用右欄自己的寬度，因為它會跟著單字變寬
+      const l = hero.querySelector(".desk-hero-l").getBoundingClientRect();
+      return Math.max(40, rightEdge - l.right - gap);
+    }
+    function fitHeroWord() {
+      const hero = $("desk-hero"), el = $("desk-hero-word");
+      if (!hero || !el || heroFitBusy) return;
+      if (!el.textContent.trim() || !hero.getClientRects().length) return;
+      heroFitBusy = true;
+      try {
+        const phone = !deskMq.matches;
+        hero.classList.remove("hero-grow", "hero-stack");
+        el.style.fontSize = "";
+        el.style.width = "";
+        const text = el.textContent.trim();
+        const phrase = /\s/.test(text);
+        el.style.whiteSpace = phrase ? "" : "nowrap";
+        const base = parseFloat(getComputedStyle(el).fontSize);
+        const hcs = getComputedStyle(hero);
+        const hr = hero.getBoundingClientRect();
+        const rightEdge = hr.right - parseFloat(hcs.paddingRight) - parseFloat(hcs.borderRightWidth || 0);
+        const gap = phone ? 12 : 18;
+        const setSize = (px) => { el.style.fontSize = (Math.round(px * 10) / 10) + "px"; };
+        if (phrase) {
+          fitHeroPhrase(el, hero, phone, base, rightEdge, gap, setSize);
+          return;
+        }
+        let avail = phone ? phoneAvail(el, hero, rightEdge, gap) : deskAvail(hero, rightEdge, gap);
+        avail = Math.max(40, avail);
+        let size = base;
+        let one = heroOneLineWidth(el);
+        if (one > avail) {
+          size = base * avail / one;
+          setSize(size);
+          one = heroOneLineWidth(el);
+          if (one > avail) { size = size * avail / one; setSize(size); }
+        }
+        if (phone && size < 18) {
+          hero.classList.add("hero-stack");
+          el.style.fontSize = "";
+          size = parseFloat(getComputedStyle(el).fontSize);
+          const full = hero.querySelector(".desk-hero-r").getBoundingClientRect().width;
+          one = heroOneLineWidth(el);
+          if (one > full) { size = Math.max(14, size * full / one); setSize(size); }
+        }
+        if (phone && heroWordCollides()) {
+          hero.classList.add("hero-grow");
+          if (heroWordCollides()) hero.classList.add("hero-stack");
+        }
+      } finally {
+        heroFitBusy = false;
+      }
+    }
+    function heroWordCollides() {
+      const hero = $("desk-hero"), el = $("desk-hero-word");
+      const wr = heroTextRects(el);
+      if (!wr.length) return false;
+      const hr = hero.getBoundingClientRect();
+      const obstacles = ["desk-hero-title", "desk-hero-sub", "desk-hero-kicker"].flatMap((id) => heroTextRects($(id)));
+      obstacles.push($("desk-continue").getBoundingClientRect());
+      const pad = 6;
+      for (const a of wr) {
+        if (a.left < hr.left - 0.5 || a.right > hr.right + 0.5 || a.top < hr.top - 0.5 || a.bottom > hr.bottom + 0.5) return true;
+        for (const b of obstacles) {
+          if (a.left < b.right + pad && a.right > b.left - pad && a.top < b.bottom + pad && a.bottom > b.top - pad) return true;
+        }
+      }
+      return false;
+    }
+    function scheduleHeroFit() {
+      if (heroFitBusy) return;
+      requestAnimationFrame(() => fitHeroWord());
+    }
+    {
+      const mo = new MutationObserver(scheduleHeroFit);
+      ["desk-hero-word", "desk-hero-title", "desk-hero-sub", "desk-hero-kicker", "desk-continue", "desk-hero-next-label"].forEach((id) => {
+        const n = $(id);
+        if (n) mo.observe(n, { childList: true, characterData: true, subtree: true });
+      });
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(scheduleHeroFit);
+        if ($("desk-hero")) ro.observe($("desk-hero"));
+        if ($("desk-hero-word")) ro.observe($("desk-hero-word"));
+      }
+      window.addEventListener("resize", scheduleHeroFit);
+      window.addEventListener("orientationchange", scheduleHeroFit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitHeroWord());
+      if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", scheduleHeroFit);
+    }
+
+    // ===== 回到首頁分頁、或另一分頁存了進度時，重讀並重畫首頁 =====
+    function refreshDeskHomeIfShown() {
+      const home = $("desk-home");
+      if (!home || home.hidden || !home.getClientRects().length) return;
+      const ae = document.activeElement;
+      let focusKey = null;
+      if (ae && home.contains(ae)) {
+        focusKey = { id: ae.id || "", deck: ae.dataset ? (ae.dataset.deck || "") : "", week: ae.dataset ? (ae.dataset.week || "") : "" };
+      }
+      const sx = window.scrollX, sy = window.scrollY;
+      renderDeskHome();
+      if (focusKey) {
+        let again = null;
+        if (focusKey.id) again = $(focusKey.id);
+        if (!again && focusKey.deck) again = home.querySelector('#desk-gsat-grid button[data-deck="' + focusKey.deck + '"]');
+        if (!again && focusKey.week) again = home.querySelector('#desk-weeks button[data-week="' + focusKey.week + '"]');
+        if (again && again !== document.activeElement) again.focus({ preventScroll: true });
+      }
+      window.scrollTo(sx, sy);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshDeskHomeIfShown(); });
+    window.addEventListener("pageshow", () => refreshDeskHomeIfShown());
+    window.addEventListener("focus", () => refreshDeskHomeIfShown());
+    window.addEventListener("storage", (e) => {
+      if (e.key === null || e.key === LAST_DECK_KEY || e.key === MASTERY_KEY) refreshDeskHomeIfShown();
+    });
+
+    $("desk-continue").addEventListener("click", () => {
+      if (!deskContinueTarget) return;
+      renderDeskHome(); // 按下前重讀進度，另一分頁剛存的標記也算進去
+      const { target, focus } = deskContinueTarget;
+      const fw = focus ? { en: focus.en, zh: focus.zh } : undefined;
+      switchMode("card");
+      if (target.kind === "gsat") selectGsat(target.id, fw);
+      else selectWeek(target.week, fw);
+    });
+
+    let cxDrawerOpen = false;
+    let cxDrawerOpener = null;
+    function openConfusedDrawer(opener) {
+      cxDrawerOpen = true;
+      cxDrawerOpener = opener || document.activeElement;
+      const d = $("confused-words");
+      d.hidden = false;
+      d.classList.add("drawer-open");
+      $("cx-a-panel").hidden = false;
+      d.setAttribute("role", "dialog");
+      d.setAttribute("aria-modal", "true");
+      d.setAttribute("aria-labelledby", "cx-drawer-title");
+      $("cx-shade").hidden = false;
+      $("cx-drawer-x").tabIndex = 0;
+      document.body.classList.add("cx-locked");
+      $("desk-cf-open").setAttribute("aria-expanded", "true");
+      d.scrollTop = 0;
+      $("cx-drawer-x").focus({ preventScroll: true });
+    }
+    function closeConfusedDrawer(restoreFocus = true) {
+      cxDrawerOpen = false;
+      const d = $("confused-words");
+      d.classList.remove("drawer-open");
+      d.removeAttribute("role");
+      d.removeAttribute("aria-modal");
+      d.setAttribute("aria-labelledby", "cx-a-title");
+      $("cx-shade").hidden = true;
+      $("cx-drawer-x").tabIndex = -1;
+      document.body.classList.remove("cx-locked");
+      $("desk-cf-open").setAttribute("aria-expanded", "false");
+      $("cx-a-panel").hidden = true;
+      d.classList.remove("is-open");
+      if (restoreFocus && cxDrawerOpener && document.contains(cxDrawerOpener)) cxDrawerOpener.focus({ preventScroll: true });
+    }
+    $("desk-cf-open").addEventListener("click", (e) => openConfusedDrawer(e.currentTarget));
+    $("desk-cf-drill").addEventListener("click", startDrill);
+    $("cx-shade").addEventListener("click", () => closeConfusedDrawer());
+    document.addEventListener("keydown", (e) => {
+      if (!cxDrawerOpen) return;
+      if (e.key === "Escape") { e.preventDefault(); closeConfusedDrawer(); return; }
+      if (e.key !== "Tab") return;
+      const d = $("confused-words");
+      const f = [...d.querySelectorAll("button, [href], input, [tabindex]")].filter((el) => el.tabIndex >= 0 && el.getClientRects().length);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !d.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !d.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+    deskMq.addEventListener("change", syncLayoutMode);
+
+
+    // ===== 只換電腦：1024 以上把易混淆區塊換成 PR 17 的側邊對照面板結構；1024 以下維持線上版的 details =====
+    // 只搬動原本的節點（說明、對照卡片、練習按鈕），事件監聽跟著節點走。
+    let phoneDetailsOpen = true;
+    let deskConfusedMode = false;
+    function htmlel(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+    function toDesktopConfused() {
+      if (deskConfusedMode) return;
+      const det = $("confused-words");
+      phoneDetailsOpen = det.open;
+      const lead = det.querySelector(":scope > .confused-lead");
+      const grid = det.querySelector(":scope > .confused-grid");
+      const btn = $("start-confused-drill");
+      const launch = $("drill-launch");
+      const sec = htmlel('<section class="confused cx-a" id="confused-words" aria-labelledby="cx-a-title"></section>');
+      const bar = htmlel('<div class="cx-a-bar"><h2 class="cx-a-title" id="cx-a-title">易混淆單字</h2><span class="cx-a-count">11 組</span></div>');
+      btn.classList.add("cx-secondary");
+      btn.textContent = "開始練習";
+      bar.appendChild(btn);
+      bar.appendChild(htmlel('<button type="button" class="cx-a-toggle" id="cx-a-toggle" aria-expanded="false" aria-controls="cx-a-panel"><span class="cx-a-toggle-text">展開對照</span></button>'));
+      const panel = htmlel('<div class="cx-a-panel" id="cx-a-panel" hidden></div>');
+      panel.appendChild(htmlel('<div class="cx-drawer-head"><div><h2 id="cx-drawer-title">易混淆單字</h2><p class="cx-drawer-tip">共 11 組，點英文聽發音</p></div><button type="button" class="cx-drawer-x" id="cx-drawer-x" aria-label="關閉" tabindex="-1">✕</button></div>'));
+      panel.appendChild(lead);
+      panel.appendChild(grid);
+      sec.appendChild(bar);
+      sec.appendChild(htmlel('<div class="cx-sheet-handle" aria-hidden="true"></div>'));
+      sec.appendChild(panel);
+      sec.hidden = det.hidden;
+      det.replaceWith(sec);
+      if (launch) launch.remove();
+      deskConfusedMode = true;
+      bindDrawerControls();
+    }
+    function toPhoneConfused() {
+      if (!deskConfusedMode) return;
+      if (cxDrawerOpen) closeConfusedDrawer(false);
+      const sec = $("confused-words");
+      const lead = sec.querySelector(".confused-lead");
+      const grid = sec.querySelector(".confused-grid");
+      const btn = $("start-confused-drill");
+      const det = htmlel('<details class="confused" id="confused-words"><summary>易混淆單字</summary></details>');
+      det.open = phoneDetailsOpen;
+      det.appendChild(lead);
+      det.appendChild(grid);
+      det.hidden = sec.hidden;
+      sec.replaceWith(det);
+      btn.classList.remove("cx-secondary");
+      btn.textContent = "開始易混淆單字練習";
+      const launch = htmlel('<div class="drill-launch" id="drill-launch"></div>');
+      launch.appendChild(btn);
+      const gsat = $("gsat-section");
+      gsat.parentNode.insertBefore(launch, gsat);
+      launch.hidden = det.hidden;
+      document.body.classList.remove("cx-locked");
+      deskConfusedMode = false;
+    }
+    function bindDrawerControls() {
+      $("cx-drawer-x").addEventListener("click", () => closeConfusedDrawer());
+    }
+    function syncLayoutMode() {
+      if (deskMq.matches) {
+        toDesktopConfused();
+        if (!$("desk-home").hidden) renderDeskHome();
+      } else {
+        const ae = document.activeElement;
+        const hadFocusInDesk = ae && ae !== document.body && (($("desk-home") && $("desk-home").contains(ae)) || ($("confused-words") && $("confused-words").contains(ae) && deskConfusedMode && cxDrawerOpen));
+        toPhoneConfused();
+        if (hadFocusInDesk) {
+          const s = $("confused-words").querySelector("summary");
+          if (s && s.getClientRects().length) s.focus({ preventScroll: true });
+        }
+      }
+      document.body.classList.toggle("home-desk", !$("desk-home").hidden);
+    }
+    syncLayoutMode();
     renderWeeks();
     renderGsatEntries();
     $("week-note").textContent = "選一週開始練習。" + WEEK_LABELS[17] + "為 " + WEEK_NOTES[17] + "。";
