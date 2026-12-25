@@ -746,6 +746,32 @@
     .drill-wrong-group li { margin: 4px 0; line-height: 1.45; overflow-wrap: anywhere; }
     .drill-all-right { color: var(--ok); font-weight: 700; text-align: center; }
     #drill-play.empty { display: none; }
+    /* 歷屆學測常考 */
+    .gsat { margin: 30px 0 8px; padding: 18px 14px 20px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255, 250, 242, 0.55); }
+    .gsat-title { margin: 0 0 6px; text-align: center; font-size: 1.2rem; letter-spacing: 0.04em; }
+    .gsat-lead { margin: 0; text-align: center; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
+    .gsat .weeks { margin: 14px 0 0; }
+    .card-years { margin: 16px 0 0; text-align: center; color: var(--accent-deep); font-size: 0.9rem; font-weight: 650; line-height: 1.45; max-width: 100%; }
+    .front .card-years { margin-top: 18px; }
+    body.gsat-study #card-zh { word-break: keep-all; }
+    @media (min-width: 800px) {
+      .gsat { margin-top: 40px; padding: 24px 22px 26px; border-radius: 32px; }
+      .gsat-title { font-size: 1.4rem; }
+      .gsat-lead { font-size: 0.98rem; }
+      .card-years { font-size: 1.1rem; margin-top: 24px; }
+    }
+    @media (max-width: 799px) {
+      .study-bar .week-now { text-align: right; line-height: 1.4; }
+      .study-bar .ghost { flex: none; white-space: nowrap; }
+      .study-bar .week-now .lbl-part { white-space: nowrap; }
+      .study-bar .week-now:has(.lbl-part) { min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; }
+      .study-bar .week-now .lbl-break { display: none; }
+      @media (max-width: 799px) {
+        .study-bar .week-now .lbl-break { display: block; flex-basis: 100%; height: 0; }
+        .study-bar .week-now .lbl-sep { display: none; }
+      }
+      .study-bar .week-now .lbl-sep { white-space: pre; }
+    }
   </style>
 </head>
 <body>
@@ -936,6 +962,12 @@
       </div>
     </details>
 
+    <section class="gsat" id="gsat-section" aria-labelledby="gsat-title">
+      <h2 class="gsat-title" id="gsat-title">歷屆學測常考</h2>
+      <p class="gsat-lead">正式學測英文 83–115 學年度常出現的單字與題目用語，和上面各週分開練習。</p>
+      <div class="weeks" id="gsat-entries"></div>
+    </section>
+
     <div id="study" hidden>
     <div class="study-bar">
       <button type="button" class="ghost" id="back-weeks">← 換一週</button>
@@ -964,12 +996,14 @@
             <div class="face front">
               <span class="lang">EN</span>
               <p class="en" id="card-en" title="點一下聽發音"></p>
+              <p class="card-years" id="card-years-front" hidden></p>
               <span class="hint">點單字聽發音，點其他地方看中文</span>
             </div>
             <div class="face back">
               <span class="lang">中文</span>
               <p class="zh" id="card-zh"></p>
               <div class="ex" id="card-ex" hidden><p class="ex-en" id="card-ex-en"></p><p class="ex-zh" id="card-ex-zh"></p></div>
+              <p class="card-years" id="card-years-back" hidden></p>
               <span class="hint">點例句聽發音，點其他地方翻回英文</span>
             </div>
           </div>
@@ -1635,6 +1669,174 @@
       { en: "had better", zh: "最好還是", ex: "You had better check the timetable before buying a ticket.", exzh: "你最好先查時刻表再買票。", week: 17 },
       { en: "would rather", zh: "寧願；情願", ex: "I would rather stay home than go out in this heat.", exzh: "這麼熱我寧願待在家也不要出門。", week: 17 },
     ];
+    // ========== 歷屆學測常考：與上面的 WORDS 分開存放，不影響各週 ==========
+    // deck 為 "gsat-1"–"gsat-6"（常考單字第 1–6 組）與 "gsat-q"（題目用語）。
+    // 進度沿用 vocab-card-mastery-v1，鍵為 deck + "::" + 英文，例如 "gsat-1::research"，不會和各週的 "1::assist" 相撞。
+    const GSAT_WORDS = [
+      {"en": "research", "zh": "研究（n./v.）", "ex": "The research shows that sleep helps memory.", "exzh": "這項研究顯示睡眠有助於記憶。", "yearCount": 20, "recentCount": 5, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "in fact", "zh": "事實上（片語）", "ex": "He looks young, but in fact he is forty.", "exzh": "他看起來年輕，但事實上他四十歲了。", "yearCount": 18, "recentCount": 5, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "situation", "zh": "情況、處境（n.）", "ex": "The situation at school is getting better.", "exzh": "學校的情況正在好轉。", "yearCount": 17, "recentCount": 4, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "unique", "zh": "獨特的（adj.）", "ex": "Each snowflake has a unique shape.", "exzh": "每片雪花都有獨特的形狀。", "yearCount": 14, "recentCount": 5, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "issue", "zh": "議題、問題（n.）；發行（v.）；期（n.）", "ex": "Air pollution is a serious issue in big cities.", "exzh": "空氣污染是大城市的嚴重問題。", "yearCount": 15, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "risk", "zh": "風險（n.）；冒……的危險（v.）", "ex": "Smoking increases the risk of illness.", "exzh": "吸菸會增加生病的風險。", "yearCount": 15, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "replace", "zh": "取代；更換（v.）", "ex": "We need to replace the broken window.", "exzh": "我們需要更換破掉的窗戶。", "yearCount": 15, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "remain", "zh": "仍然是；留下（v.）", "ex": "The door remained closed all day.", "exzh": "那扇門一整天都關著。", "yearCount": 15, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "physical", "zh": "身體的；物理的（adj.）", "ex": "Regular physical exercise keeps you healthy.", "exzh": "規律的身體運動讓你保持健康。", "yearCount": 14, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "behavior", "zh": "行為（n.）", "ex": "The teacher praised the students' good behavior.", "exzh": "老師稱讚學生的良好行為。", "yearCount": 14, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "despite", "zh": "儘管（prep.）", "ex": "Despite the rain, the game continued.", "exzh": "儘管下雨，比賽仍繼續進行。", "yearCount": 14, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "locate", "zh": "找出……的位置；位於（v.）", "ex": "Can you locate the town on this map?", "exzh": "你能在這張地圖上找出那個城鎮的位置嗎？", "yearCount": 12, "recentCount": 4, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "benefit", "zh": "益處（n.）；有益於（v.）", "ex": "Reading every day has many benefits.", "exzh": "每天閱讀有很多好處。", "yearCount": 13, "recentCount": 2, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "communication", "zh": "溝通、交流（n.）", "ex": "Good communication helps friends understand each other.", "exzh": "良好的溝通幫助朋友互相了解。", "yearCount": 13, "recentCount": 2, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "impact", "zh": "影響（n./v.）", "ex": "The new law had a big impact on small shops.", "exzh": "新法律對小商店有很大的影響。", "yearCount": 12, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "promote", "zh": "促進；推廣；晉升（v.）", "ex": "The city wants to promote healthy eating.", "exzh": "這座城市想推廣健康飲食。", "yearCount": 13, "recentCount": 1, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "release", "zh": "釋放；發布（v./n.）", "ex": "The zoo will release the birds into the wild.", "exzh": "動物園將把這些鳥釋放到野外。", "yearCount": 12, "recentCount": 2, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "popularity", "zh": "受歡迎、普及（n.）", "ex": "The popularity of online games is growing.", "exzh": "線上遊戲的普及程度正在上升。", "yearCount": 11, "recentCount": 3, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "injure", "zh": "使受傷（v.）", "ex": "Two players were injured during the game.", "exzh": "兩名球員在比賽中受傷。", "yearCount": 10, "recentCount": 4, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "global", "zh": "全球的（adj.）", "ex": "Global warming is changing the weather.", "exzh": "全球暖化正在改變天氣。", "yearCount": 12, "recentCount": 1, "deck": "gsat-1", "week": "gsat-1"},
+      {"en": "relax", "zh": "放鬆（v.）", "ex": "I like to relax and listen to music after school.", "exzh": "放學後我喜歡放鬆聽音樂。", "yearCount": 12, "recentCount": 1, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "destroy", "zh": "摧毀、破壞（v.）", "ex": "The fire destroyed several houses.", "exzh": "大火摧毀了幾棟房子。", "yearCount": 11, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "severe", "zh": "嚴重的；嚴厲的（adj.）", "ex": "The storm caused severe damage to the village.", "exzh": "暴風雨對村莊造成嚴重的損害。", "yearCount": 11, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "structure", "zh": "結構（n.）；建築物（n.）", "ex": "The structure of the old bridge is still strong.", "exzh": "那座舊橋的結構仍然堅固。", "yearCount": 11, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "professional", "zh": "專業的（adj.）；專業人士（n.）", "ex": "She became a professional photographer.", "exzh": "她成為一名專業攝影師。", "yearCount": 10, "recentCount": 3, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "furthermore", "zh": "此外、而且（adv.）", "ex": "The hotel is cheap; furthermore, it is close to the station.", "exzh": "這家旅館很便宜；此外，它離車站很近。", "yearCount": 10, "recentCount": 3, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "preserve", "zh": "保存；保護（v.）", "ex": "We should preserve old buildings and traditions.", "exzh": "我們應該保存老建築和傳統。", "yearCount": 10, "recentCount": 3, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "route", "zh": "路線（n.）", "ex": "This is the shortest route to the library.", "exzh": "這是到圖書館最短的路線。", "yearCount": 9, "recentCount": 4, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "participant", "zh": "參加者（n.）", "ex": "Every participant received a small gift.", "exzh": "每位參加者都收到一份小禮物。", "yearCount": 9, "recentCount": 4, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "vary", "zh": "變化；不同（v.）", "ex": "Prices vary from store to store.", "exzh": "價格因店家而異。", "yearCount": 9, "recentCount": 4, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "moreover", "zh": "再者、加之（adv.）", "ex": "The bag is light; moreover, it is not expensive.", "exzh": "這個包包很輕；此外，它也不貴。", "yearCount": 10, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "observe", "zh": "觀察；遵守（v.）", "ex": "Scientists observe the birds every morning.", "exzh": "科學家每天早上觀察這些鳥。", "yearCount": 10, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "equipment", "zh": "設備、裝備（n.）", "ex": "The school bought new sports equipment.", "exzh": "學校買了新的運動設備。", "yearCount": 10, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "injury", "zh": "傷害、受傷（n.）", "ex": "He missed the game because of a knee injury.", "exzh": "他因為膝蓋受傷而錯過比賽。", "yearCount": 9, "recentCount": 3, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "associate", "zh": "聯想；使有關聯（v.）", "ex": "Many people associate the color red with luck.", "exzh": "許多人把紅色和好運聯想在一起。", "yearCount": 9, "recentCount": 3, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "emerge", "zh": "出現；浮現（v.）", "ex": "The sun emerged from behind the clouds.", "exzh": "太陽從雲後出現。", "yearCount": 7, "recentCount": 5, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "react", "zh": "反應（v.）", "ex": "How did your parents react to the news?", "exzh": "你父母對這個消息有什麼反應？", "yearCount": 10, "recentCount": 1, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "religious", "zh": "宗教的（adj.）", "ex": "The temple is an important religious place.", "exzh": "這座廟是重要的宗教場所。", "yearCount": 10, "recentCount": 1, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "represent", "zh": "代表；象徵（v.）", "ex": "The dove represents peace.", "exzh": "鴿子象徵和平。", "yearCount": 9, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "audience", "zh": "觀眾、聽眾（n.）", "ex": "The audience clapped loudly at the end of the show.", "exzh": "表演結束時，觀眾大聲鼓掌。", "yearCount": 9, "recentCount": 2, "deck": "gsat-2", "week": "gsat-2"},
+      {"en": "career", "zh": "職業生涯、事業（n.）", "ex": "He started his career as a teacher.", "exzh": "他的職業生涯從當老師開始。", "yearCount": 9, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "wander", "zh": "漫步、閒逛（v.）", "ex": "We wandered around the old town all afternoon.", "exzh": "我們整個下午在老城區閒逛。", "yearCount": 9, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "transfer", "zh": "轉移；轉乘；轉帳（v./n.）", "ex": "She transferred to another school last year.", "exzh": "她去年轉到另一所學校。", "yearCount": 9, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "element", "zh": "要素；元素（n.）", "ex": "Trust is an important element of friendship.", "exzh": "信任是友誼的重要要素。", "yearCount": 8, "recentCount": 3, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "presence", "zh": "存在；出席、在場（n.）", "ex": "The test showed the presence of sugar in the drink.", "exzh": "檢測顯示這杯飲料中有糖存在。", "yearCount": 8, "recentCount": 3, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "in contrast", "zh": "相比之下、相反地（片語）", "ex": "My brother loves sports. In contrast, I prefer reading.", "exzh": "我哥哥熱愛運動。相比之下，我比較喜歡閱讀。", "yearCount": 10, "recentCount": 0, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "protection", "zh": "保護（n.）", "ex": "A hat gives protection from the sun.", "exzh": "帽子能保護人不受太陽曬。", "yearCount": 9, "recentCount": 1, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "native", "zh": "本土的、原生的（adj.）；本地人（n.）", "ex": "The koala is native to Australia.", "exzh": "無尾熊原產於澳洲。", "yearCount": 9, "recentCount": 1, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "essential", "zh": "必要的、不可或缺的（adj.）", "ex": "Water is essential for life.", "exzh": "水是生命不可或缺的。", "yearCount": 9, "recentCount": 1, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "honor", "zh": "榮譽（n.）；尊敬（v.）", "ex": "It is an honor to meet you.", "exzh": "很榮幸見到你。", "yearCount": 9, "recentCount": 1, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "mission", "zh": "任務；使命（n.）", "ex": "Their mission was to find clean water.", "exzh": "他們的任務是找到乾淨的水。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "celebration", "zh": "慶祝（活動）（n.）", "ex": "The New Year celebration lasted all night.", "exzh": "新年慶祝活動持續了一整夜。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "phenomenon", "zh": "現象（n.）", "ex": "A rainbow is a beautiful natural phenomenon.", "exzh": "彩虹是美麗的自然現象。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "significant", "zh": "重要的；顯著的（adj.）", "ex": "There is a significant difference between the two plans.", "exzh": "這兩個計畫之間有顯著的差異。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "community", "zh": "社區；群落（n.）", "ex": "The whole community helped clean the park.", "exzh": "整個社區都幫忙清理公園。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "achievement", "zh": "成就（n.）", "ex": "Winning the prize was a great achievement.", "exzh": "贏得這個獎是很大的成就。", "yearCount": 8, "recentCount": 2, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "version", "zh": "版本（n.）", "ex": "I watched the movie version of the book.", "exzh": "我看了這本書改編的電影版本。", "yearCount": 7, "recentCount": 3, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "enormous", "zh": "巨大的（adj.）", "ex": "An enormous tree stood in the middle of the field.", "exzh": "一棵巨大的樹立在田野中央。", "yearCount": 7, "recentCount": 3, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "largely", "zh": "大部分、主要地（adv.）", "ex": "The success was largely due to teamwork.", "exzh": "這次成功大部分歸功於團隊合作。", "yearCount": 6, "recentCount": 4, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "besides", "zh": "此外（adv.）；除……之外（prep.）", "ex": "I don't want to go out; besides, it is raining.", "exzh": "我不想出門；此外，外面正在下雨。", "yearCount": 8, "recentCount": 1, "deck": "gsat-3", "week": "gsat-3"},
+      {"en": "explore", "zh": "探索（v.）", "ex": "The children explored the cave with a flashlight.", "exzh": "孩子們拿手電筒探索那個洞穴。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "theme", "zh": "主題（n.）", "ex": "The theme of the story is friendship.", "exzh": "這個故事的主題是友誼。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "advise", "zh": "建議、勸告（v.）", "ex": "The doctor advised him to rest for a week.", "exzh": "醫生建議他休息一週。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "ceremony", "zh": "典禮、儀式（n.）", "ex": "The graduation ceremony starts at ten.", "exzh": "畢業典禮十點開始。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "disaster", "zh": "災難（n.）", "ex": "The earthquake was a terrible disaster.", "exzh": "那場地震是一場可怕的災難。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "organize", "zh": "組織、籌辦（v.）", "ex": "Our class will organize a charity sale.", "exzh": "我們班將籌辦一場義賣。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "nowadays", "zh": "現今、如今（adv.）", "ex": "Nowadays, most people pay with their phones.", "exzh": "現今大多數人用手機付款。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "devote", "zh": "奉獻、致力於（v.）", "ex": "She devotes her free time to helping animals.", "exzh": "她把空閒時間奉獻給幫助動物。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "financial", "zh": "財務的、金融的（adj.）", "ex": "The family had financial problems last year.", "exzh": "這家人去年有財務問題。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "incident", "zh": "事件（n.）", "ex": "The police are looking into the incident.", "exzh": "警方正在調查這起事件。", "yearCount": 8, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "signal", "zh": "信號（n.）；發信號（v.）", "ex": "The traffic signal turned red.", "exzh": "交通信號燈變成紅燈。", "yearCount": 7, "recentCount": 2, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "obtain", "zh": "取得、得到（v.）", "ex": "You must obtain a ticket before entering.", "exzh": "入場前你必須先取得票。", "yearCount": 7, "recentCount": 2, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "rely", "zh": "依靠、依賴（v.）", "ex": "Many students rely on their phones for news.", "exzh": "許多學生依靠手機取得新聞。", "yearCount": 7, "recentCount": 2, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "trend", "zh": "趨勢（n.）", "ex": "There is a trend toward eating less meat.", "exzh": "有一股少吃肉的趨勢。", "yearCount": 7, "recentCount": 2, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "adapt", "zh": "適應；改編（v.）", "ex": "Animals adapt to cold weather in winter.", "exzh": "動物在冬天會適應寒冷的天氣。", "yearCount": 7, "recentCount": 2, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "threaten", "zh": "威脅（v.）", "ex": "The villagers were threatened by the rising river.", "exzh": "村民受到上漲河水的威脅。", "yearCount": 8, "recentCount": 0, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "expose", "zh": "使暴露；揭露（v.）", "ex": "Don't expose your skin to the sun for too long.", "exzh": "不要讓皮膚在陽光下曝曬太久。", "yearCount": 7, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "achieve", "zh": "達成、實現（v.）", "ex": "With hard work, you can achieve your goals.", "exzh": "只要努力，你就能達成目標。", "yearCount": 7, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "annual", "zh": "每年的、一年一度的（adj.）", "ex": "The school holds an annual sports day.", "exzh": "學校每年舉辦一次運動會。", "yearCount": 7, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "artificial", "zh": "人工的、人造的（adj.）", "ex": "The park has an artificial lake.", "exzh": "這座公園有一個人工湖。", "yearCount": 7, "recentCount": 1, "deck": "gsat-4", "week": "gsat-4"},
+      {"en": "numerous", "zh": "許多的（adj.）", "ex": "She has visited numerous countries.", "exzh": "她去過許多國家。", "yearCount": 7, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "temporary", "zh": "暫時的（adj.）", "ex": "This is only a temporary solution.", "exzh": "這只是暫時的解決方法。", "yearCount": 7, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "desire", "zh": "渴望、慾望（n./v.）", "ex": "He has a strong desire to learn English.", "exzh": "他非常渴望學英文。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "passenger", "zh": "乘客（n.）", "ex": "The passengers waited for the train.", "exzh": "乘客們等待火車。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "extraordinary", "zh": "非凡的、特別的（adj.）", "ex": "The young pianist showed extraordinary talent.", "exzh": "那位年輕鋼琴家展現了非凡的才華。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "harsh", "zh": "嚴苛的；刺耳的（adj.）", "ex": "The desert has a harsh climate.", "exzh": "沙漠的氣候很嚴苛。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "political", "zh": "政治的（adj.）", "ex": "The two leaders discussed political problems.", "exzh": "兩位領導人討論了政治問題。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "revolution", "zh": "革命；重大變革（n.）", "ex": "The Internet caused a revolution in communication.", "exzh": "網際網路在通訊上引起了重大變革。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "talent", "zh": "天賦、才能（n.）", "ex": "She has a talent for drawing.", "exzh": "她有畫畫的天賦。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "exposure", "zh": "暴露；接觸（n.）", "ex": "Too much exposure to the sun can hurt your skin.", "exzh": "過度暴露在陽光下會傷害皮膚。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "recycle", "zh": "回收利用（v.）", "ex": "We recycle paper, glass, and plastic at school.", "exzh": "我們在學校回收紙、玻璃和塑膠。", "yearCount": 6, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "concentrate", "zh": "專心、集中（v.）", "ex": "It is hard to concentrate when the room is noisy.", "exzh": "房間很吵時很難專心。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "generate", "zh": "產生（v.）", "ex": "Wind can be used to generate electricity.", "exzh": "風力可以用來發電。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "purchase", "zh": "購買（v./n.）", "ex": "She purchased a new bike online.", "exzh": "她在網路上購買了一輛新腳踏車。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "abandon", "zh": "拋棄、放棄（v.）", "ex": "The sailors had to abandon the sinking ship.", "exzh": "水手們不得不棄船，因為船正在下沉。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "depart", "zh": "出發、離開（v.）；departed 已故的（adj.）", "ex": "The train will depart at eight.", "exzh": "火車將在八點出發。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "alert", "zh": "警覺的（adj.）；警報（n.）", "ex": "The guard stayed alert all night.", "exzh": "警衛整晚保持警覺。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "announce", "zh": "宣布、公布（v.）", "ex": "The school announced the test date.", "exzh": "學校公布了考試日期。", "yearCount": 6, "recentCount": 1, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "genetic", "zh": "基因的、遺傳的（adj.）", "ex": "Some diseases are caused by genetic factors.", "exzh": "有些疾病是由遺傳因素造成的。", "yearCount": 5, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "status", "zh": "地位；狀態（n.）", "ex": "Doctors have a high social status.", "exzh": "醫生有很高的社會地位。", "yearCount": 5, "recentCount": 2, "deck": "gsat-5", "week": "gsat-5"},
+      {"en": "multiple", "zh": "多個的、多重的（adj.）", "ex": "The word has multiple meanings.", "exzh": "這個字有多重意思。", "yearCount": 5, "recentCount": 2, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "option", "zh": "選擇（n.）", "ex": "You have two options: stay or leave.", "exzh": "你有兩個選擇：留下或離開。", "yearCount": 5, "recentCount": 2, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "witness", "zh": "目擊（v.）；目擊者（n.）", "ex": "Many people witnessed the accident.", "exzh": "許多人目擊了那場意外。", "yearCount": 5, "recentCount": 2, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "aspect", "zh": "方面（n.）", "ex": "We discussed every aspect of the problem.", "exzh": "我們討論了這個問題的每個方面。", "yearCount": 5, "recentCount": 2, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "trigger", "zh": "引發、觸發（v.）；扳機（n.）", "ex": "The loud noise triggered the alarm.", "exzh": "巨大的聲響觸發了警報。", "yearCount": 4, "recentCount": 3, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "precious", "zh": "珍貴的（adj.）", "ex": "Time is precious, so use it well.", "exzh": "時間很珍貴，所以要好好利用。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "consequence", "zh": "後果（n.）", "ex": "Missing sleep can have serious consequences.", "exzh": "睡眠不足可能會有嚴重的後果。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "enable", "zh": "使能夠（v.）", "ex": "The new app enables students to practice English.", "exzh": "這個新應用程式讓學生能夠練習英文。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "flexible", "zh": "有彈性的；靈活的（adj.）", "ex": "Our schedule is flexible, so we can change the time.", "exzh": "我們的時程是有彈性的，所以可以更改時間。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "legend", "zh": "傳說（n.）", "ex": "The legend says a dragon lived in the lake.", "exzh": "傳說中有一條龍住在湖裡。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "persuade", "zh": "說服（v.）", "ex": "I tried to persuade my friend to join the club.", "exzh": "我試著說服朋友加入社團。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "pollution", "zh": "污染（n.）", "ex": "Air pollution is a problem in many cities.", "exzh": "空氣污染是許多城市的問題。", "yearCount": 6, "recentCount": 0, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "species", "zh": "物種（n.；單複數同形）", "ex": "The giant panda is a protected species.", "exzh": "大貓熊是受保護的物種。", "yearCount": 5, "recentCount": 1, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "recommend", "zh": "推薦；建議（v.）", "ex": "The teacher recommended this book to us.", "exzh": "老師向我們推薦這本書。", "yearCount": 5, "recentCount": 1, "deck": "gsat-6", "week": "gsat-6"},
+      {"en": "which of the following", "zh": "下列何者（題幹用語）", "ex": "Which of the following is a fruit?", "exzh": "下列何者是水果？", "yearCount": 33, "recentCount": 5, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "passage", "zh": "（閱讀測驗的）篇章、選文（n.）", "ex": "Read the passage and answer the questions.", "exzh": "閱讀這篇文章並回答問題。", "yearCount": 32, "recentCount": 5, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "statement", "zh": "（題目中的）敘述、陳述（n.）", "ex": "Which statement is true?", "exzh": "哪一個敘述是正確的？", "yearCount": 27, "recentCount": 5, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "paragraph", "zh": "段落（n.）", "ex": "The second paragraph gives an example.", "exzh": "第二段舉了一個例子。", "yearCount": 22, "recentCount": 5, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "author", "zh": "作者（n.）", "ex": "The author of this story is a student.", "exzh": "這個故事的作者是一位學生。", "yearCount": 16, "recentCount": 3, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "mentioned", "zh": "被提到的（mention 的過去分詞）", "ex": "The book mentioned in class is very popular.", "exzh": "課堂上提到的那本書非常受歡迎。", "yearCount": 14, "recentCount": 3, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "infer", "zh": "推論（v.；題幹常用 be inferred）", "ex": "From her smile, we can infer that she is happy.", "exzh": "從她的微笑，我們可以推論她很開心。", "yearCount": 13, "recentCount": 4, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "mainly about", "zh": "主要在講、主旨是（題幹用語）", "ex": "What is the story mainly about?", "exzh": "這個故事主要在講什麼？", "yearCount": 14, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "purpose", "zh": "目的（n.）", "ex": "The purpose of this meeting is to plan the trip.", "exzh": "這次會議的目的是規劃旅行。", "yearCount": 12, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "describe", "zh": "描述（v.）", "ex": "Can you describe your hometown?", "exzh": "你能描述你的家鄉嗎？", "yearCount": 8, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "closest in meaning to", "zh": "意思最接近……（題幹用語）", "ex": "Which word is closest in meaning to “happy”?", "exzh": "哪個字的意思最接近 happy？", "yearCount": 7, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "phrase", "zh": "片語（n.）", "ex": "“Look after” is a common phrase.", "exzh": "look after 是常見的片語。", "yearCount": 6, "recentCount": 3, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "best title", "zh": "最佳標題（題幹用語）", "ex": "What is the best title for this story?", "exzh": "這個故事的最佳標題是什麼？", "yearCount": 8, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "main idea", "zh": "主旨、大意（n.）", "ex": "The main idea of the article is that exercise is good.", "exzh": "這篇文章的主旨是運動有益。", "yearCount": 7, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "NOT true", "zh": "不正確的、不實的（題幹用語）", "ex": "Which sentence is NOT true?", "exzh": "哪個句子是不正確的？", "yearCount": 7, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "article", "zh": "（報章雜誌的）報導文章（n.）", "ex": "I read an article about space travel.", "exzh": "我讀了一篇關於太空旅行的文章。", "yearCount": 6, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "learn from", "zh": "從……得知、了解到（題幹用語）", "ex": "What can we learn from this story?", "exzh": "我們可以從這個故事了解到什麼？", "yearCount": 3, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "suitable", "zh": "適合的（adj.）", "ex": "This movie is suitable for children.", "exzh": "這部電影適合兒童觀看。", "yearCount": 3, "recentCount": 2, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "attitude", "zh": "態度（n.）", "ex": "Her attitude toward work is positive.", "exzh": "她對工作的態度是正面的。", "yearCount": 4, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "best describes", "zh": "最能描述（題幹用語）", "ex": "Which word best describes the weather today?", "exzh": "哪個字最能描述今天的天氣？", "yearCount": 3, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "organized", "zh": "被組織、編排的（organize 的過去分詞）", "ex": "The books are organized by topic.", "exzh": "這些書是按主題編排的。", "yearCount": 3, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"},
+      {"en": "imply", "zh": "暗示、意味著（v.）", "ex": "His silence seemed to imply that he agreed.", "exzh": "他的沉默似乎暗示他同意了。", "yearCount": 2, "recentCount": 0, "deck": "gsat-q", "week": "gsat-q"}
+    ];
+    const GSAT_DECKS = [
+      { id: "gsat-1", name: "常考單字第 1 組", unit: "個單字" },
+      { id: "gsat-2", name: "常考單字第 2 組", unit: "個單字" },
+      { id: "gsat-3", name: "常考單字第 3 組", unit: "個單字" },
+      { id: "gsat-4", name: "常考單字第 4 組", unit: "個單字" },
+      { id: "gsat-5", name: "常考單字第 5 組", unit: "個單字" },
+      { id: "gsat-6", name: "常考單字第 6 組", unit: "個單字" },
+      { id: "gsat-q", name: "題目用語", unit: "個用語" },
+    ];
+    // 意思相同或幾乎相同、不能同時當同一題選項的中文（以畫面上的中文原文比對）
+    const GSAT_SAME_MEANING = [
+      ["此外、而且（adv.）", "再者、加之（adv.）", "此外（adv.）；除……之外（prep.）"],
+      ["建議、勸告（v.）", "推薦；建議（v.）"],
+      ["主要在講、主旨是（題幹用語）", "主旨、大意（n.）"],
+      ["保存；保護（v.）", "保護（n.）"],
+      ["使受傷（v.）", "傷害、受傷（n.）"],
+      ["使暴露；揭露（v.）", "暴露；接觸（n.）"],
+      ["組織、籌辦（v.）", "被組織、編排的（organize 的過去分詞）"],
+    ];
+    function gsatDeck(id) { return GSAT_DECKS.find((d) => d.id === id); }
+    function gsatWordsOf(id) { return GSAT_WORDS.filter((w) => w.deck === id); }
+    function gsatYearsText(word) {
+      if (word.deck === "gsat-q") return "33 年的題目問句中出現 " + word.yearCount + " 年";
+      return "33 年考過 " + word.yearCount + " 年・近 5 年考過 " + word.recentCount + " 年";
+    }
+    let currentGsat = null;
+
     const QUESTIONS_PER_SET = 5;
     // 特別分組的顯示名稱（沒列在這裡的 week 仍顯示「第N週」）
     const WEEK_LABELS = { 17: "學測必備片語" };
@@ -1698,13 +1900,72 @@
       $("week-note").hidden = !on;
       $("drill-launch").hidden = !on;
       $("confused-words").hidden = !on;
+      $("gsat-section").hidden = !on;
     }
 
     function selectWeek(week, focusWord) {
+      currentGsat = null;
+      document.body.classList.remove("gsat-study");
       currentWeek = week;
       weekWords = wordsOf(week);
       renderWeeks();
       $("week-label").textContent = weekName(week) + " · " + weekWords.length + (WEEK_LABELS[week] ? " 個片語" : " 個單字") + (WEEK_NOTES[week] ? " · " + WEEK_NOTES[week] : "");
+      showChrome(false);
+      $("study").hidden = false;
+      $("drill").hidden = true;
+      document.body.classList.add("in-week");
+      document.body.classList.remove("in-drill");
+      runMode = "all";
+      startCards(false);
+      if (focusWord) {
+        const idx = runQueue.findIndex((w) => w.en === focusWord.en && w.zh === focusWord.zh);
+        if (idx >= 0) {
+          cardIndex = idx;
+          flipped = false;
+          showCard();
+        }
+      }
+      startQuiz();
+    }
+
+    function renderGsatEntries() {
+      const box = $("gsat-entries");
+      box.innerHTML = "";
+      GSAT_DECKS.forEach((deck) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = deck.name;
+        btn.dataset.deck = deck.id;
+        btn.addEventListener("click", () => selectGsat(deck.id));
+        box.appendChild(btn);
+      });
+    }
+
+    function selectGsat(id, focusWord) {
+      const deck = gsatDeck(id);
+      if (!deck) return;
+      currentGsat = id;
+      weekWords = gsatWordsOf(id);
+      document.body.classList.add("gsat-study");
+      const labelParts = [];
+      ["歷屆學測常考", deck.name, weekWords.length + " " + deck.unit].forEach((text, i) => {
+        if (i) {
+          const sep = document.createElement("span");
+          sep.className = i === 1 ? "lbl-sep" : "lbl-part";
+          sep.textContent = " · ";
+          labelParts.push(sep);
+          if (i === 1) {
+            const br = document.createElement("span");
+            br.className = "lbl-break";
+            labelParts.push(br);
+          }
+        }
+        const span = document.createElement("span");
+        span.className = "lbl-part";
+        span.textContent = text;
+        labelParts.push(span);
+      });
+      $("week-label").replaceChildren(...labelParts);
       showChrome(false);
       $("study").hidden = false;
       $("drill").hidden = true;
@@ -1790,6 +2051,16 @@
       $("card-ex").hidden = !word.ex;
       $("card-ex-en").textContent = word.ex || "";
       $("card-ex-zh").textContent = word.exzh || "";
+      const yearsText = word.deck ? gsatYearsText(word) : "";
+      ["card-years-front", "card-years-back"].forEach((id) => {
+        $(id).textContent = yearsText;
+        $(id).hidden = !yearsText;
+      });
+      if (word.deck) {
+        // 只加換行機會，不改文字：長中文在手機上優先在「；」「、」之後或「（」之前換行
+        const zhParts = word.zh.split(/(?<=[；、])|(?=（)/).filter(Boolean);
+        $("card-zh").replaceChildren(...zhParts.flatMap((part, i) => i ? [document.createElement("wbr"), document.createTextNode(part)] : [document.createTextNode(part)]));
+      }
       const prefix = runMode === "unknown" ? "只刷不會 · " : "";
       $("card-count").textContent = prefix + "第 " + (cardIndex + 1) + " / " + runQueue.length + " 張";
       $("card-progress").style.width = ((cardIndex + 1) / runQueue.length * 100) + "%";
@@ -1892,7 +2163,31 @@
       startCards(true, "unknown");
     }
 
+    function gsatMeaningKey(zh) {
+      return String(zh).replace(/（[^）]*）/g, "").replace(/[\s…]/g, "");
+    }
+
+    function gsatSameMeaning(a, b) {
+      if (a === b || gsatMeaningKey(a) === gsatMeaningKey(b)) return true;
+      return GSAT_SAME_MEANING.some((set) => set.includes(a) && set.includes(b));
+    }
+
+    function makeGsatOptions(word) {
+      const same = shuffle(gsatWordsOf(word.deck));
+      const others = shuffle(GSAT_WORDS.filter((w) => w.deck !== word.deck));
+      const picked = [];
+      for (const cand of same.concat(others)) {
+        if (cand === word) continue;
+        if (gsatSameMeaning(cand.zh, word.zh)) continue;
+        if (picked.some((zh) => gsatSameMeaning(zh, cand.zh))) continue;
+        picked.push(cand.zh);
+        if (picked.length === 3) break;
+      }
+      return shuffle([word.zh].concat(picked));
+    }
+
     function makeOptions(word) {
+      if (currentGsat) return makeGsatOptions(word);
       const same = shuffle(
         weekWords.filter((w) => w.en !== word.en).map((w) => w.zh)
       );
@@ -1971,7 +2266,7 @@
       $("quiz-play").classList.add("empty");
       $("quiz-summary").classList.add("show");
       $("quiz-summary-text").textContent =
-        weekName(currentWeek) + "這一組答對 " + correctCount + "／共 " + quizSet.length + " 題";
+        (currentGsat ? gsatDeck(currentGsat).name : weekName(currentWeek)) + "這一組答對 " + correctCount + "／共 " + quizSet.length + " 題";
     }
 
     function nextQuiz() {
@@ -2292,6 +2587,17 @@
           items.push(item);
         });
       });
+      GSAT_WORDS.forEach((word) => {
+        const deck = gsatDeck(word.deck);
+        items.push({
+          kind: "gsat",
+          en: word.en,
+          zh: word.zh,
+          deck: word.deck,
+          groupIndex: GSAT_DECKS.indexOf(deck),
+          where: "歷屆學測常考 · " + deck.name,
+        });
+      });
       return items;
     }
 
@@ -2308,8 +2614,8 @@
       const hits = SEARCH_ITEMS.filter((item) => hitMatches(item, query)).sort((a, b) => {
         const rank = hitRank(a, query) - hitRank(b, query);
         if (rank) return rank;
-        const aKey = a.kind === "week" ? a.week : 100 + a.groupIndex;
-        const bKey = b.kind === "week" ? b.week : 100 + b.groupIndex;
+        const aKey = a.kind === "week" ? a.week : (a.kind === "gsat" ? 200 : 100) + a.groupIndex;
+        const bKey = b.kind === "week" ? b.week : (b.kind === "gsat" ? 200 : 100) + b.groupIndex;
         if (aKey !== bKey) return aKey - bKey;
         return a.en.localeCompare(b.en);
       });
@@ -2360,9 +2666,10 @@
     function openHit(item) {
       $("word-search").value = "";
       renderSearch();
-      if (item.kind === "week") {
+      if (item.kind === "week" || item.kind === "gsat") {
         switchMode("card");
-        selectWeek(item.week, { en: item.en, zh: item.zh });
+        if (item.kind === "gsat") selectGsat(item.deck, { en: item.en, zh: item.zh });
+        else selectWeek(item.week, { en: item.en, zh: item.zh });
         $("flashcard").scrollIntoView({ block: "center" });
         return;
       }
@@ -2387,6 +2694,7 @@
     });
 
     renderWeeks();
+    renderGsatEntries();
     $("week-note").textContent = "選一週開始練習。" + WEEK_LABELS[17] + "為 " + WEEK_NOTES[17] + "。";
   </script>
 </body>
