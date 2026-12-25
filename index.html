@@ -694,6 +694,9 @@
       font-size: 1.15rem;
       font-weight: 650;
     }
+    .choice .choice-body { display: grid; gap: 3px; min-width: 0; }
+    .choice .choice-zh { font-size: 0.95rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+    .choice.correct .choice-zh, .choice.wrong .choice-zh { color: inherit; }
     .drill-kicker {
       text-align: center;
       color: var(--muted);
@@ -2089,6 +2092,7 @@
             answer: word.en,
             answerZh: word.zh,
             options: shuffle(words.map((item) => item.en)),
+            optionZh: new Map(words.map((item) => [item.en, item.zh])),
           });
         });
       });
@@ -2123,7 +2127,13 @@
         btn.innerHTML = '<span class="mark">' + LETTERS[i] + '</span><span class="label"></span>';
         const label = btn.querySelector(".label");
         label.textContent = option;
-        if (question.type === "word") label.classList.add("en-option");
+        if (question.type === "word") {
+          label.classList.add("en-option");
+          const body = document.createElement("span");
+          body.className = "choice-body";
+          label.replaceWith(body);
+          body.appendChild(label);
+        }
         btn.addEventListener("click", () => answerDrill(btn, question, option));
         box.appendChild(btn);
       });
@@ -2136,7 +2146,14 @@
       const buttons = [...$("drill-choices").querySelectorAll(".choice")];
       buttons.forEach((el) => {
         el.disabled = true;
-        if (el.querySelector(".label").textContent === question.answer) el.classList.add("correct");
+        const text = el.querySelector(".label").textContent;
+        if (text === question.answer) el.classList.add("correct");
+        if (question.type === "word") {
+          const zh = document.createElement("span");
+          zh.className = "choice-zh";
+          zh.textContent = question.optionZh.get(text);
+          el.querySelector(".choice-body").appendChild(zh);
+        }
       });
       const right = option === question.answer;
       if (right) drillCorrect += 1;
