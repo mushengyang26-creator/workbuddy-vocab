@@ -3737,7 +3737,7 @@
       // ===== 高度與定位 =====
       let page = 0, animating = false, H = 0, animTimer = 0;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const DUR = 500;
+      const DUR = 240;
       function layoutH() { return document.documentElement.clientHeight || window.innerHeight; }
       function keyboardLikely() {
         const ae = document.activeElement;
@@ -3784,7 +3784,7 @@
         updateInert();
         const ae = document.activeElement;
         if (ae && from.contains(ae) && ae !== document.body) ae.blur();
-        track.style.transition = ms ? ("transform " + ms + "ms cubic-bezier(.22,.72,.2,1)") : "none";
+        track.style.transition = ms ? ("transform " + ms + "ms cubic-bezier(.3,.7,.3,1)") : "none";
         track.style.transform = "translate3d(0," + (-page * H) + "px,0)";
         clearTimeout(animTimer);
         animTimer = setTimeout(() => { animating = false; settle(); }, ms + 30);
