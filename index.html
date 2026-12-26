@@ -1114,8 +1114,14 @@
     body.tp-on.home-desk .wrap { max-width: none; height: 100%; }
     body.tp-on.home-desk #desk-home { display: block; height: 100%; }
     body.tp-on.home-desk .tp-viewport { display: block; position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; }
-    body.tp-on.home-desk .tp-track { will-change: transform; }
-    body.tp-on.home-desk .tp-page { position: relative; overflow: hidden; }
+    body.tp-on.home-desk .tp-track { position: relative; height: 100%; }
+    body.tp-on.home-desk .tp-page { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; will-change: transform;
+      background:
+        radial-gradient(900px 420px at 12% -8%, var(--page-glow-1), transparent 56%),
+        radial-gradient(700px 380px at 110% 8%, var(--page-glow-2), transparent 50%),
+        var(--bg); }
+    body.tp-on.home-desk .tp-p1 { z-index: 1; }
+    body.tp-on.home-desk .tp-p2 { z-index: 0; }
     body.tp-on.home-desk .tp-scroll { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y pinch-zoom; display: flex; flex-direction: column; }
     body.tp-on.home-desk .tp-inner { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 470px; margin: 0 auto; min-height: 100%; }
 
@@ -3754,9 +3760,24 @@
         P2.pg.style.height = H + "px";
         settle(true);
       }
+      // 兩頁各自絕對定位、疊在同一屏；不再整條 track 位移。
+      // 切到第 2 頁：第 2 頁從下方整屏上來蓋住第 1 頁；切回第 1 頁：第 1 頁從上方下來蓋住第 2 頁。
+      // 被蓋住的那頁只往反方向退 RETREAT（視窗高的比例）。
+      const EASE = "cubic-bezier(.4,0,.2,1)";
+      const RETREAT = 0.10;
+      const PG = [P1.pg, P2.pg];
+      function put(el, y, z) {
+        el.style.transition = "none";
+        el.style.transform = "translate3d(0," + y + "px,0)";
+        el.style.zIndex = String(z);
+      }
       function settle(noAnim) {
         track.style.transition = "none";
-        track.style.transform = "translate3d(0," + (-page * H) + "px,0)";
+        track.style.transform = "none";
+        // 目前這頁在原位、在上層；另一頁藏在它後面（不可見）
+        put(PG[page], 0, 1);
+        // 另一頁停在原本上下相鄰的位置（第 2 頁在下方、第 1 頁在上方）並隱藏
+        put(PG[1 - page], page === 0 ? H : -H, 0);
         vp.scrollTop = 0; vp.scrollLeft = 0; track.scrollTop = 0;
       }
       function updateDots() {
@@ -3771,26 +3792,42 @@
         P2.pg.setAttribute("aria-hidden", page !== 1 ? "true" : "false");
         updateDots();
       }
+      let animSeq = 0;
       function go(n, instant) {
         n = Math.max(0, Math.min(1, n));
         if (!on) return;
         if (animating) return;
         if (n === page) { settle(); return; }
         const from = pages[page].parentNode;
+        const prev = page;
         page = n;
         animating = true;
+        const seq = ++animSeq;
         const ms = (instant || reduce.matches) ? 0 : DUR;
         // 動畫期間兩頁都可見，但離開的那頁先不接受焦點
         updateInert();
         const ae = document.activeElement;
         if (ae && from.contains(ae) && ae !== document.body) ae.blur();
-        track.style.transition = ms ? ("transform " + ms + "ms cubic-bezier(.3,.7,.3,1)") : "none";
-        track.style.transform = "translate3d(0," + (-page * H) + "px,0)";
+        const incoming = PG[n], outgoing = PG[prev];
+        const done = () => { if (seq !== animSeq) return; animating = false; settle(); };
+        if (!ms) { done(); return; }
+        // 進來的那頁放在上層，從下方（往第 2 頁）或上方（回第 1 頁）整屏外開始
+        const startY = n > prev ? H : -H;
+        const backY = n > prev ? -RETREAT * H : RETREAT * H;
+        put(outgoing, 0, 1);
+        put(incoming, startY, 2);
+        void incoming.offsetHeight; // 讓起始位置先生效，再開始過渡
+        const tr = "transform " + ms + "ms " + EASE;
+        incoming.style.transition = tr;
+        outgoing.style.transition = tr;
+        incoming.style.transform = "translate3d(0,0px,0)";
+        outgoing.style.transform = "translate3d(0," + backY + "px,0)";
         clearTimeout(animTimer);
-        animTimer = setTimeout(() => { animating = false; settle(); }, ms + 30);
+        animTimer = setTimeout(done, ms + 40);
       }
       function setPageInstant(n) {
         page = Math.max(0, Math.min(1, n));
+        animSeq++;
         animating = false;
         clearTimeout(animTimer);
         settle();
@@ -3833,6 +3870,18 @@
         }
         if (!decided && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) decided = 3;
         if (decided === 1 && e.cancelable) e.preventDefault();
+        // 滑動一旦判定成立（超過門檻）就開始切換，不必等手指離開；動畫自己播完，之後手指怎麼動都不影響
+        if (decided === 1 && !t0.fired && !animating && pagingActive()) {
+          const dt = Math.max(1, performance.now() - t0.t);
+          const v = Math.abs(dy) / dt;
+          const flick = Math.abs(dy) >= 24 && v >= 0.45;
+          const drag = Math.abs(dy) >= 56;
+          if ((flick || drag) && Math.abs(dy) >= Math.abs(dx)) {
+            t0.fired = true;
+            suppressUntil = performance.now() + 700;
+            go(dy < 0 ? t0.page + 1 : t0.page - 1);
+          }
+        }
       }, { passive: false });
       function endTouch(e) {
         if (!t0) return;
@@ -3841,7 +3890,9 @@
         const dx = t ? t.clientX - t0.x : 0;
         const dt = Math.max(1, performance.now() - t0.t);
         const mode = decided;
+        const fired = !!t0.fired;
         t0 = null;
+        if (fired) return; // 已在 touchmove 開始切換
         if (!pagingActive() || animating) return;
         if (mode === 2) return;
         if (Math.abs(dy) < 12 || Math.abs(dy) < Math.abs(dx)) return;
