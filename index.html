@@ -3295,8 +3295,10 @@
         }
       }
       deskContinueTarget = { target, focus };
-      const shown = focus || words[0];
-      nextLabel.textContent = focus ? "下一個字" : "第一個字";
+      // 有標成「不會」的字時，綠色按鈕會進入只刷不會；綠卡顯示這次實際打開的第一個「不會」。
+      const firstUnknown = words.find((w) => mastery[wordKey(w)] === "unknown") || null;
+      const shown = firstUnknown || focus || words[0];
+      nextLabel.textContent = firstUnknown ? "下一個不會" : focus ? "下一個字" : "第一個字";
       wordEl.textContent = shown ? shown.en : "";
       wordEl.classList.toggle("long", !!shown && shown.en.length > 12);
       wordEl.classList.toggle("phrase", !!shown && shown.en.includes(" "));
