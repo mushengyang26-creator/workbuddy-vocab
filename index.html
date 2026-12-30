@@ -3295,8 +3295,10 @@
         }
       }
       deskContinueTarget = { target, focus };
-      const shown = focus || words[0];
-      nextLabel.textContent = focus ? "下一個字" : "第一個字";
+      // 有標成「不會」的字時，綠色按鈕會進入只刷不會；綠卡顯示這次實際打開的第一個「不會」。
+      const firstUnknown = words.find((w) => mastery[wordKey(w)] === "unknown") || null;
+      const shown = firstUnknown || focus || words[0];
+      nextLabel.textContent = firstUnknown ? "下一個不會" : focus ? "下一個字" : "第一個字";
       wordEl.textContent = shown ? shown.en : "";
       wordEl.classList.toggle("long", !!shown && shown.en.length > 12);
       wordEl.classList.toggle("phrase", !!shown && shown.en.includes(" "));
@@ -3579,8 +3581,12 @@
       const { target, focus } = deskContinueTarget;
       const fw = focus ? { en: focus.en, zh: focus.zh } : undefined;
       switchMode("card");
-      if (target.kind === "gsat") selectGsat(target.id, fw);
-      else selectWeek(target.week, fw);
+      // 綠色「繼續」：上次那一組若還有標成「不會」的字，只刷這些「不會」（只刷不會模式，從第一個開始）；
+      // 沒有「不會」時維持原本做法。只影響這個按鈕，直接點某一週或某一組不變。
+      const onlyUnknown = deskDeckWords(target).some((w) => mastery[wordKey(w)] === "unknown");
+      if (target.kind === "gsat") selectGsat(target.id, onlyUnknown ? undefined : fw);
+      else selectWeek(target.week, onlyUnknown ? undefined : fw);
+      if (onlyUnknown) startCards(false, "unknown");
     });
 
     let cxDrawerOpen = false;
