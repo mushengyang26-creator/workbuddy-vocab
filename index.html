@@ -3579,8 +3579,12 @@
       const { target, focus } = deskContinueTarget;
       const fw = focus ? { en: focus.en, zh: focus.zh } : undefined;
       switchMode("card");
-      if (target.kind === "gsat") selectGsat(target.id, fw);
-      else selectWeek(target.week, fw);
+      // 綠色「繼續」：上次那一組若還有標成「不會」的字，只刷這些「不會」（只刷不會模式，從第一個開始）；
+      // 沒有「不會」時維持原本做法。只影響這個按鈕，直接點某一週或某一組不變。
+      const onlyUnknown = deskDeckWords(target).some((w) => mastery[wordKey(w)] === "unknown");
+      if (target.kind === "gsat") selectGsat(target.id, onlyUnknown ? undefined : fw);
+      else selectWeek(target.week, onlyUnknown ? undefined : fw);
+      if (onlyUnknown) startCards(false, "unknown");
     });
 
     let cxDrawerOpen = false;
