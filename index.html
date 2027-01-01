@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("vocab-theme-v1");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        }
+      } catch (err) {}
+    })();
+  </script>
   <title>英文單字學習</title>
   <style>
     :root {
@@ -848,9 +859,9 @@
       .cx-a .confused-note { margin-top: 7px; }
       .cx-a .confused-sense { font-size: 0.86rem; }
     }
-    /* 深色版：暖棕，跟著系統自動切換 */
+    /* 深色版：暖棕。沒選過時跟系統；選過則用 data-theme */
     @media (prefers-color-scheme: dark) {
-      :root {
+      html:not([data-theme="light"]) {
         --bg: #403a2d;
         --paper: #38342d;
         --ink: #fcf6f0;
@@ -889,8 +900,48 @@
         --accent-soft: #443f33;
         --bad-strong: #e8a59b;
       }
-      .weeks button.active { background: #1f5a43; border-color: #3b7f64; color: #fcf6f0; }
+      html:not([data-theme="light"]) .weeks button.active { background: #1f5a43; border-color: #3b7f64; color: #fcf6f0; }
     }
+    html[data-theme="dark"] {
+        --bg: #403a2d;
+        --paper: #38342d;
+        --ink: #fcf6f0;
+        --muted: #b3aaa0;
+        --line: #4f4330;
+        --accent: #a2d6c5;
+        --accent-deep: #a2d6c5;
+        --ok: #92e1ba;
+        --ok-bg: #1f5a43;
+        --bad: #d6847a;
+        --bad-bg: #3e1517;
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        --on-accent: #29251e;
+        --page-glow-1: rgba(255, 236, 200, 0.04);
+        --page-glow-2: rgba(162, 214, 197, 0.05);
+        --week-bg: #322f25;
+        --tabs-bg: #322f25;
+        --tabs-border: #4f4330;
+        --tab-active-bg: #29251e;
+        --tab-active-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        --focus-ring: rgba(162, 214, 197, 0.3);
+        --progress-track: #4f4330;
+        --progress-fill-1: #a2d6c5;
+        --progress-fill-2: #a2d6c5;
+        --card-sheen: rgba(255, 255, 255, 0.03);
+        --card-border: #4f4330;
+        --back-sheen: rgba(162, 214, 197, 0.06);
+        --back-bg: #38342d;
+        --pulse-ring: rgba(146, 225, 186, 0.18);
+        --mark-bg: #38342d;
+        --mark-answered-bg: rgba(0, 0, 0, 0.22);
+        --bad-border: #7a3634;
+        --ok-border: #3b7f64;
+        --gsat-bg: #38342d;
+        --cx-bar-bg: #38342d;
+        --accent-soft: #443f33;
+        --bad-strong: #e8a59b;
+    }
+    html[data-theme="dark"] .weeks button.active { background: #1f5a43; border-color: #3b7f64; color: #fcf6f0; }
     /* 桌機首頁（1024 以上）：mine/ 草圖 */
     .desk-home, .cx-shade, .cx-drawer-head, .cx-drawer-tip { display: none; }
     @media (min-width: 1024px) {
@@ -973,7 +1024,10 @@
       body.cx-locked { overflow: hidden; }
     }
     @media (min-width: 1024px) and (prefers-color-scheme: dark) {
-      :root { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; }
+      html:not([data-theme="light"]) { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; }
+    }
+    @media (min-width: 1024px) {
+      html[data-theme="dark"] { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; }
     }
 
     /* 手機／平板首頁（1024 以下）：mine-phone/ 設計稿 */
@@ -1082,7 +1136,10 @@
       body.cx-locked { overflow: hidden; }
     }
     @media (max-width: 1023px) and (prefers-color-scheme: dark) {
-      :root { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; --ph-shade: rgba(10, 8, 4, 0.55); --ph-hdl: #6a5f4a; }
+      html:not([data-theme="light"]) { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; --ph-shade: rgba(10, 8, 4, 0.55); --ph-hdl: #6a5f4a; }
+    }
+    @media (max-width: 1023px) {
+      html[data-theme="dark"] { --dk-soft: #38342d; --dk-mut: #b3aaa0; --dk-ln: #544a38; --dk-hero: #1f4a3b; --dk-hi: #fcf6f0; --dk-him: #a9cdbd; --dk-btn: #a2d6c5; --dk-btx: #1c2e26; --dk-track: #4f4330; --ph-shade: rgba(10, 8, 4, 0.55); --ph-hdl: #6a5f4a; }
     }
     @media (max-width: 1023px) {
       .desk-hero-word.phrase { font-size: 30px; line-height: 1.08; }
@@ -1233,9 +1290,53 @@
   }
   @media not all and (min-width: 1024px) {
     @media (prefers-color-scheme: dark) {
-      body.tp-on.home-desk .desk-cf-drill { color: #1c2e26; }
+      html:not([data-theme="light"]) body.tp-on.home-desk .desk-cf-drill { color: #1c2e26; }
     }
+    html[data-theme="dark"] body.tp-on.home-desk .desk-cf-drill { color: #1c2e26; }
   }
+
+    .header-tools { display: none; align-items: center; gap: 8px; }
+    .theme-toggle {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      cursor: pointer; display: grid; place-items: center; padding: 0; flex: none;
+    }
+    .theme-toggle svg { display: block; }
+    .theme-toggle .theme-icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .theme-icon-moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .theme-icon-sun { display: block; }
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) .theme-toggle .theme-icon-moon { display: none; }
+      html:not([data-theme="light"]) .theme-toggle .theme-icon-sun { display: block; }
+    }
+    .theme-toggle-search, .theme-toggle-p2 { display: none; }
+    .p2-tools { display: none; }
+    .progress-tools {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      margin: 14px 0 0;
+    }
+    .progress-tools button {
+      font: inherit; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+      border-radius: 999px; padding: 8px 14px; min-height: 44px;
+    }
+    .progress-tools button:hover { background: var(--accent-soft); }
+    .progress-tools-msg { margin: 0; flex: 1 1 100%; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .progress-tools-msg.bad { color: var(--bad); }
+    .progress-tools-msg.ok { color: var(--ok); }
+    .study-bar .theme-toggle { margin-left: auto; }
+    @media (min-width: 1024px) {
+      body.home-desk #page-header { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+      body.home-desk .header-tools { display: flex; }
+    }
+    @media (max-width: 1023px) {
+      body.home-desk .header-tools { display: flex; }
+      body.home-desk.ph-search-open .theme-toggle-search { display: grid; }
+      body.tp-on.home-desk .p2-tools { display: flex; justify-content: flex-end; flex: none; }
+      body.tp-on.home-desk .theme-toggle-p2 { display: grid; }
+      body.tp-on.home-desk .progress-tools { flex: none; justify-content: center; margin: 0; }
+      body.tp-on.home-desk .progress-tools button { padding: 8px 12px; font-size: 0.92rem; }
+    }
   /* ===== PHONE-2PAGE CSS END ===== */
   </style>
 </head>
@@ -1245,11 +1346,15 @@
       <div class="badge">VOCAB</div>
       <h1>英文單字學習</h1>
       <p class="sub">學測模擬試題必備詞彙，選一週開始刷</p>
-      <button type="button" class="ph-search-btn" id="ph-search-btn" aria-label="搜尋" aria-expanded="false" aria-controls="home-search"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4 20 20"/></svg></button>
+      <div class="header-tools">
+        <button type="button" class="theme-toggle theme-toggle-header" aria-label="切換為深色" title="切換淺色或深色"><svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" class="ph-search-btn" id="ph-search-btn" aria-label="搜尋" aria-expanded="false" aria-controls="home-search"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4 20 20"/></svg></button>
+      </div>
     </header>
 
     <div class="home-search" id="home-search">
       <label class="search-label" for="word-search">搜尋英文或中文</label>
+      <button type="button" class="theme-toggle theme-toggle-search" aria-label="切換為深色" title="切換淺色或深色"><svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <input id="word-search" type="search" placeholder="輸入單字或片語" autocomplete="off" enterkeyhint="search">
       <button type="button" class="ph-search-close" id="ph-search-close" aria-label="關閉搜尋">✕</button>
       <div id="search-results" class="search-results" hidden></div>
@@ -1294,6 +1399,15 @@
         <button type="button" class="desk-cf-drill" id="desk-cf-drill">開始練習</button>
       </div>
       <p class="desk-note" id="desk-note"></p>
+      <div class="p2-tools" id="p2-tools">
+        <button type="button" class="theme-toggle theme-toggle-p2" aria-label="切換為深色" title="切換淺色或深色"><svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      </div>
+      <div class="progress-tools" id="progress-tools">
+        <button type="button" id="export-progress">匯出進度</button>
+        <button type="button" id="import-progress">匯入進度</button>
+        <input type="file" id="import-progress-file" accept="application/json,.json" hidden>
+        <p class="progress-tools-msg" id="progress-tools-msg" hidden></p>
+      </div>
     </div>
     <div class="cx-shade" id="cx-shade" hidden></div>
 
@@ -1477,6 +1591,7 @@
     <div class="study-bar">
       <button type="button" class="ghost" id="back-weeks">← 換一週</button>
       <span class="week-now" id="week-label"></span>
+      <button type="button" class="theme-toggle" aria-label="切換為深色" title="切換淺色或深色"><svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </div>
 
     <div class="tabs">
@@ -1556,6 +1671,7 @@
       <div class="study-bar">
         <button type="button" class="ghost" id="drill-back">← 回單字表</button>
         <span class="week-now">易混淆單字練習</span>
+        <button type="button" class="theme-toggle" aria-label="切換為深色" title="切換淺色或深色"><svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       </div>
       <section id="drill-play">
         <div class="meta">
@@ -2679,6 +2795,7 @@
     }
 
     function resetMastery() {
+      if (!window.confirm("要清掉這一組的「會」和「不會」嗎？取消就不會清除。")) return;
       const keys = weekWords.map(wordKey);
       rereadMastery();
       keys.forEach((k) => { delete mastery[k]; });
@@ -2690,6 +2807,19 @@
     function startUnknownOnly() {
       if (pileCounts().unknown === 0) return;
       startCards(true, "unknown");
+    }
+
+    function nextCard() {
+      if ($("card-play").classList.contains("empty") || !runQueue.length) return;
+      cardIndex = (cardIndex + 1) % runQueue.length;
+      flipped = false;
+      showCard();
+    }
+
+    function isTypingTarget(el) {
+      if (!el || el === document.body || el === document.documentElement) return false;
+      if (el.closest && el.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) return true;
+      return !!el.isContentEditable;
     }
 
     function gsatMeaningKey(zh) {
@@ -2850,10 +2980,27 @@
 
     document.addEventListener("keydown", (e) => {
       if ($("study").hidden || !$("panel-card").classList.contains("active")) return;
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (isTypingTarget(e.target)) return;
+      if ($("card-play").classList.contains("empty")) return;
       if (e.key === " " || e.key === "Enter") {
         e.preventDefault();
         flipCard();
+        return;
+      }
+      if (e.key === "1") {
+        e.preventDefault();
+        markCard("unknown");
+        return;
+      }
+      if (e.key === "2") {
+        e.preventDefault();
+        markCard("know");
+        return;
+      }
+      if (e.key === "n" || e.key === "N" || e.key === "ArrowRight") {
+        e.preventDefault();
+        nextCard();
       }
     });
 
@@ -3575,6 +3722,176 @@
       if (e.key === null || e.key === LAST_DECK_KEY || e.key === MASTERY_KEY) refreshDeskHomeIfShown();
     });
 
+    const THEME_KEY = "vocab-theme-v1";
+    const PROGRESS_FORMAT = "workbuddy-vocab-progress";
+    function storedThemeChoice() {
+      try {
+        const t = localStorage.getItem(THEME_KEY);
+        return t === "light" || t === "dark" ? t : null;
+      } catch (err) { return null; }
+    }
+    function systemPrefersDark() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function effectiveTheme() {
+      return storedThemeChoice() || (systemPrefersDark() ? "dark" : "light");
+    }
+    function applyTheme() {
+      const choice = storedThemeChoice();
+      const theme = choice || (systemPrefersDark() ? "dark" : "light");
+      if (choice) document.documentElement.setAttribute("data-theme", choice);
+      else document.documentElement.removeAttribute("data-theme");
+      document.documentElement.style.colorScheme = theme;
+      document.querySelectorAll(".theme-toggle").forEach((btn) => {
+        btn.setAttribute("aria-label", theme === "dark" ? "切換為淺色" : "切換為深色");
+        btn.title = theme === "dark" ? "目前深色，點一下改淺色" : "目前淺色，點一下改深色";
+      });
+    }
+    function toggleTheme() {
+      const next = effectiveTheme() === "dark" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, next); } catch (err) { /* 儲存被封鎖時仍可切這一次 */ }
+      document.documentElement.setAttribute("data-theme", next);
+      applyTheme();
+    }
+    document.querySelectorAll(".theme-toggle").forEach((btn) => {
+      btn.addEventListener("click", toggleTheme);
+    });
+    applyTheme();
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (!storedThemeChoice()) applyTheme();
+    });
+
+    function setProgressMsg(text, kind) {
+      const el = $("progress-tools-msg");
+      if (!el) return;
+      el.hidden = !text;
+      el.textContent = text || "";
+      el.classList.toggle("ok", kind === "ok");
+      el.classList.toggle("bad", kind === "bad");
+      if (text) el.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+    function currentMasterySnapshot() {
+      rereadMastery();
+      const out = {};
+      Object.keys(mastery).forEach((k) => {
+        const v = mastery[k];
+        if (v === "know" || v === "unknown") out[k] = v;
+      });
+      return out;
+    }
+    function currentLastDeckValue() {
+      try {
+        const v = localStorage.getItem(LAST_DECK_KEY);
+        return typeof v === "string" ? v : null;
+      } catch (err) { return null; }
+    }
+    function validLastDeckValue(v) {
+      if (v === null) return true;
+      if (typeof v !== "string") return false;
+      const m = /^week:(\d{1,2})$/.exec(v);
+      if (m && weekList().includes(Number(m[1]))) return true;
+      return !!gsatDeck(v);
+    }
+    function parseProgressFile(text) {
+      let data;
+      try { data = JSON.parse(text); }
+      catch (err) { return { ok: false, reason: "這個檔案不是有效的進度檔，沒有匯入。" }; }
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return { ok: false, reason: "不認得這個進度檔，沒有匯入。" };
+      }
+      if (data.format !== PROGRESS_FORMAT || data.version !== 1) {
+        return { ok: false, reason: "不認得這個進度檔，沒有匯入。" };
+      }
+      if (!data.mastery || typeof data.mastery !== "object" || Array.isArray(data.mastery)) {
+        return { ok: false, reason: "進度檔裡的會／不會資料不正確，沒有匯入。" };
+      }
+      const masteryOut = {};
+      const keys = Object.keys(data.mastery);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const v = data.mastery[k];
+        if (typeof k !== "string" || !k || (v !== "know" && v !== "unknown")) {
+          return { ok: false, reason: "進度檔裡的會／不會資料不正確，沒有匯入。" };
+        }
+        masteryOut[k] = v;
+      }
+      if (!Object.prototype.hasOwnProperty.call(data, "lastDeck") || !validLastDeckValue(data.lastDeck)) {
+        return { ok: false, reason: "進度檔裡的上次那一組不正確，沒有匯入。" };
+      }
+      return { ok: true, mastery: masteryOut, lastDeck: data.lastDeck };
+    }
+    function exportProgress() {
+      const payload = {
+        format: PROGRESS_FORMAT,
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        mastery: currentMasterySnapshot(),
+        lastDeck: currentLastDeckValue()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vocab-progress.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setProgressMsg("已匯出目前這個瀏覽器裡的會／不會和上次那一組。", "ok");
+    }
+    function applyImportedProgress(parsed) {
+      mastery = parsed.mastery;
+      try { localStorage.setItem(MASTERY_KEY, JSON.stringify(mastery)); }
+      catch (err) {
+        setProgressMsg("無法寫入進度，沒有匯入。", "bad");
+        return false;
+      }
+      try {
+        if (parsed.lastDeck === null) localStorage.removeItem(LAST_DECK_KEY);
+        else localStorage.setItem(LAST_DECK_KEY, parsed.lastDeck);
+      } catch (err) {
+        setProgressMsg("會／不會已匯入，但上次那一組沒有寫入。", "bad");
+        renderDeskHome();
+        return false;
+      }
+      renderDeskHome();
+      if (!$("study").hidden) {
+        updatePileNote();
+        if (!$("card-play").classList.contains("empty")) showCard();
+      }
+      setProgressMsg("已匯入會／不會和上次那一組。", "ok");
+      return true;
+    }
+    function importProgressText(text) {
+      const parsed = parseProgressFile(text);
+      if (!parsed.ok) {
+        setProgressMsg(parsed.reason, "bad");
+        window.alert(parsed.reason);
+        return;
+      }
+      if (!window.confirm("匯入會蓋掉目前這個瀏覽器裡的「會／不會」和上次那一組。要匯入嗎？")) {
+        setProgressMsg("已取消匯入，進度沒有變更。", "");
+        return;
+      }
+      applyImportedProgress(parsed);
+    }
+    $("export-progress").addEventListener("click", exportProgress);
+    $("import-progress").addEventListener("click", () => $("import-progress-file").click());
+    $("import-progress-file").addEventListener("change", () => {
+      const input = $("import-progress-file");
+      const file = input.files && input.files[0];
+      input.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => importProgressText(String(reader.result || ""));
+      reader.onerror = () => {
+        const msg = "讀不到這個檔案，沒有匯入。";
+        setProgressMsg(msg, "bad");
+        window.alert(msg);
+      };
+      reader.readAsText(file);
+    });
+
     $("desk-continue").addEventListener("click", () => {
       if (!deskContinueTarget) return;
       renderDeskHome(); // 按下前重讀進度，另一分頁剛存的標記也算進去
@@ -3678,6 +3995,7 @@
       const header = $("page-header"), search = $("home-search");
       const hero = $("desk-hero"), gsat = home.querySelector(".desk-gsat"), h3w = home.querySelector(".desk-h");
       const weeks = $("desk-weeks"), cf = home.querySelector(".desk-cf"), note = $("desk-note");
+      const p2tools = $("p2-tools"), progressTools = $("progress-tools");
       const study = $("study"), drill = $("drill");
       const phoneNow = () => !deskMq.matches;
 
@@ -3700,7 +4018,7 @@
 
       // 原位置記號
       const anchors = new Map();
-      [header, search, hero, gsat, h3w, weeks, cf, note].forEach((n) => {
+      [header, search, hero, gsat, h3w, weeks, cf, note, p2tools, progressTools].forEach((n) => {
         const c = document.createComment("tp"); n.parentNode.insertBefore(c, n); anchors.set(n, c);
       });
       let phraseAnchor = null;
@@ -3712,7 +4030,7 @@
         on = true;
         home.appendChild(vp);
         P1.inner.append(header, search, hero, h3w, weeks);
-        P2.inner.append(gsat, cf, note);
+        P2.inner.append(p2tools, gsat, cf, note, progressTools);
         document.body.classList.add("tp-on");
         placePhrase();
         applySize(true);
@@ -3737,7 +4055,7 @@
         if (ph && phraseAnchor && phraseAnchor.parentNode === weeks) weeks.insertBefore(ph, phraseAnchor);
         if (phraseAnchor && phraseAnchor.parentNode) phraseAnchor.parentNode.removeChild(phraseAnchor);
         phraseAnchor = null;
-        [header, search, hero, gsat, h3w, weeks, cf, note].forEach((n) => {
+        [header, search, hero, gsat, h3w, weeks, cf, note, p2tools, progressTools].forEach((n) => {
           const c = anchors.get(n); c.parentNode.insertBefore(n, c);
         });
         if (vp.parentNode) vp.parentNode.removeChild(vp);
